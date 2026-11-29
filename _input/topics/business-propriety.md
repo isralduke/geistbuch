@@ -96,3 +96,5 @@ verses:
         file: 47-corinthians-2/06
         fragment: '6:14'
 ---
+
+Refer also to [Dishonest Scales](/input/topics/dishonest-scales.md).
