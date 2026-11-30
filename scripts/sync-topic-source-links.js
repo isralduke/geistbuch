@@ -149,7 +149,10 @@ function updateTopicFile(filePath, originalVerses, books) {
   if (!innerMatch || !VERSES_KEY_PATTERN.test(innerMatch[1])) return false;
 
   const versesYaml = buildVersesYaml(enrichVerses(originalVerses, books));
-  const newInner = innerMatch[1].replace(VERSES_KEY_PATTERN, versesYaml);
+  // Keep the newline the match consumed so keys after verses: stay on their own line.
+  const newInner = innerMatch[1].replace(VERSES_KEY_PATTERN, (match) =>
+    versesYaml + (match.endsWith("\n") ? "\n" : "")
+  );
   const newHeader = `---\n${newInner}\n---\n`;
   if (newHeader === split.header) return false;
 
