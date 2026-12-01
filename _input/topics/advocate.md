@@ -8,7 +8,7 @@ verses:
         file: 01-genesis/18
         fragment: '18:16'
       - ref: Genesis 19:29
-        note: God honored Abraham's request to rescue Lot
+        note: God honored Abraham’s request to rescue Lot
         file: 01-genesis/19
         fragment: '19:29'
       - ref: Exodus 32:11-14

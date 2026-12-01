@@ -93,4 +93,4 @@ verses:
         fragment: '1:24'
 ---
 
-Refer also to [Don’t Move the Ancient Boundary](/input/topics/dont-move-the-ancient-boundary.md).
+Refer also to [Don’t Move the Ancient Boundary](/topics/dont-move-the-ancient-boundary).

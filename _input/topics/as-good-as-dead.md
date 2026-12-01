@@ -4,7 +4,7 @@ verses:
   - key_verses: []
   - all_verses:
       - ref: Genesis 20:3
-        note: God rescuing Abimelech from Abraham's deception
+        note: God rescuing Abimelech from Abraham’s deception
         file: 01-genesis/20
         fragment: '20:3'
       - ref: 1 Samuel 20:31
@@ -20,7 +20,7 @@ verses:
         file: 23-isaiah/05
         fragment: '5:8'
       - ref: Isaiah 5:11
-        note: people making drunkenness their day's goals
+        note: people making drunkenness their day’s goals
         file: 23-isaiah/05
         fragment: '5:11'
       - ref: Isaiah 5:20–22
@@ -28,7 +28,7 @@ verses:
         file: 23-isaiah/05
         fragment: '5:20'
       - ref: Isaiah 10:1–4
-        note: people who scheme to steal others' property
+        note: people who scheme to steal others’ property
         file: 23-isaiah/10
         fragment: '10:1'
       - ref: Isaiah 10:5

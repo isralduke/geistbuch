@@ -80,7 +80,7 @@ verses:
         file: 05-deuteronomy/21
         fragment: '21:18'
       - ref: Deuteronomy 23:19–25
-        note: eating from someone else's tree while on a journey
+        note: eating from someone else’s tree while on a journey
         file: 05-deuteronomy/23
         fragment: '23:19'
       - ref: Deuteronomy 22:1–4
@@ -88,7 +88,7 @@ verses:
         file: 05-deuteronomy/22
         fragment: '22:1'
       - ref: Deuteronomy 22:8
-        note: protective installations at one's own house
+        note: protective installations at one’s own house
         file: 05-deuteronomy/22
         fragment: '22:8'
       - ref: Deuteronomy 22:9–12
@@ -172,7 +172,7 @@ verses:
         file: 20-proverbs/03
         fragment: '3:27'
       - ref: Proverbs 14:31
-        note: Don't despise or mistreat the poor
+        note: Don’t despise or mistreat the poor
         file: 20-proverbs/14
         fragment: '14:31'
       - ref: Proverbs 19:17
@@ -184,15 +184,15 @@ verses:
         file: 20-proverbs/21
         fragment: '21:13'
       - ref: Proverbs 22:16
-        note: Don't despise or mistreat the poor
+        note: Don’t despise or mistreat the poor
         file: 20-proverbs/22
         fragment: '22:16'
       - ref: Proverbs 22:23
-        note: Don't despise or mistreat the poor
+        note: Don’t despise or mistreat the poor
         file: 20-proverbs/22
         fragment: '22:23'
       - ref: Proverbs 23:10
-        note: Don't exploit the orphan
+        note: Don’t exploit the orphan
         file: 20-proverbs/23
         fragment: '23:10'
       - ref: Proverbs 24:11
@@ -200,11 +200,11 @@ verses:
         file: 20-proverbs/24
         fragment: '24:11'
       - ref: Proverbs 25:17
-        note: Don't bother people too much and respect their personal space
+        note: Don’t bother people too much and respect their personal space
         file: 20-proverbs/25
         fragment: '25:17'
       - ref: Proverbs 27:14
-        note: Don't bother people too much and respect their personal space
+        note: Don’t bother people too much and respect their personal space
         file: 20-proverbs/27
         fragment: '27:14'
       - ref: Proverbs 31:8–9
@@ -212,7 +212,7 @@ verses:
         file: 20-proverbs/31
         fragment: '31:8'
       - ref: Isaiah 1:17
-        note: One of God's many grievances against Judah was their mistreatment of people
+        note: One of God’s many grievances against Judah was their mistreatment of people
         file: 23-isaiah/01
         fragment: '1:17'
       - ref: Isaiah 32:1–17
@@ -220,7 +220,7 @@ verses:
         file: 23-isaiah/32
         fragment: '32:1'
       - ref: Isaiah 58:3
-        note: Oppressing workers isn't associated with obedience to The Lord
+        note: Oppressing workers isn’t associated with obedience to The Lord
         file: 23-isaiah/58
         fragment: '58:3'
       - ref: Jeremiah 5:21–31
@@ -272,15 +272,15 @@ verses:
         file: 28-hosea/07
         fragment: '7:1'
       - ref: Amos 2:7–8
-        note: God describes some of Israel's sins towards others in their nation
+        note: God describes some of Israel’s sins towards others in their nation
         file: 30-amos/02
         fragment: '2:7'
       - ref: Micah 2:1–9
-        note: God lists leaders' crimes of stealing property from the people
+        note: God lists leaders’ crimes of stealing property from the people
         file: 33-micah/02
         fragment: '2:1'
       - ref: Habakkuk 2:6–13
-        note: One who accumulates what isn't theirs is guilty
+        note: One who accumulates what isn’t theirs is guilty
         file: 35-habakkuk/02
         fragment: '2:6'
       - ref: Zechariah 7:8–10
@@ -344,7 +344,7 @@ verses:
         file: 60-peter-1/03
         fragment: '3:1'
       - ref: 1 John 2:7–11
-        note: Don't hate your fellow believer
+        note: Don’t hate your fellow believer
         file: 62-john-1/02
         fragment: '2:7'
       - ref: 1 John 3:17

@@ -20,7 +20,7 @@ verses:
         file: 19-psalms/014
         fragment: '14:1'
       - ref: Psalms 14:3
-        note: everyone morally corrupt and doesn't seek God
+        note: everyone morally corrupt and doesn’t seek God
         file: 19-psalms/014
         fragment: '14:3'
       - ref: Psalms 53:1-5

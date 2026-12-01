@@ -4,7 +4,7 @@ verses:
   - key_verses: []
   - all_verses:
       - ref: Genesis 7:17
-        note: Rainfall during Noah's flood
+        note: Rainfall during Noah’s flood
         file: 01-genesis/07
         fragment: '7:17'
       - ref: Exodus 24:18
@@ -36,7 +36,7 @@ verses:
         file: 09-samuel-1/17
         fragment: '17:16'
       - ref: 1 Kings 19:8
-        note: Elijah's flight from Jezebel
+        note: Elijah’s flight from Jezebel
         file: 11-kings-1/19
         fragment: '19:8'
       - ref: Matthew 4:1-11

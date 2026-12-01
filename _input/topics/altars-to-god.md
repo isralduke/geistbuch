@@ -12,11 +12,11 @@ verses:
         file: 01-genesis/33
         fragment: '33:20'
       - ref: Genesis 35:3
-        note: Jacob's altar when he told his family to get ride of their idols
+        note: Jacob’s altar when he told his family to get ride of their idols
         file: 01-genesis/35
         fragment: '35:3'
       - ref: Genesis 35:14
-        note: Israel's altar named Bethel
+        note: Israel’s altar named Bethel
         file: 01-genesis/35
         fragment: '35:14'
       - ref: Exodus 17:14-16

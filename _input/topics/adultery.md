@@ -20,7 +20,7 @@ verses:
         file: 04-numbers/11
         fragment: '11:31'
       - ref: Deuteronomy 5:18
-        note: Don't commit adultery
+        note: Don’t commit adultery
         file: 05-deuteronomy/05
         fragment: '5:18'
       - ref: Deuteronomy 22:13-22
@@ -40,7 +40,7 @@ verses:
         file: 10-samuel-2/11
         fragment: '11:1'
       - ref: 2 Samuel 12:10
-        note: God says He is despised by David committing adultery with Uriah's wife
+        note: God says He is despised by David committing adultery with Uriah’s wife
         file: 10-samuel-2/12
         fragment: '12:10'
       - ref: Proverbs 2
@@ -54,7 +54,7 @@ verses:
       - ref: Proverbs 7
         note: Consequences of adultery
       - ref: Proverbs 22:14
-        note: Adulterers have God's wrath
+        note: Adulterers have God’s wrath
         file: 20-proverbs/22
         fragment: '22:14'
       - ref: Proverbs 23:26-28
@@ -62,7 +62,7 @@ verses:
         file: 20-proverbs/23
         fragment: '23:26'
       - ref: Proverbs 30:20
-        note: adulterous peoples' self-estimation
+        note: adulterous peoples’ self-estimation
         file: 20-proverbs/30
         fragment: '30:20'
       - ref: Isaiah 50:1
@@ -94,7 +94,7 @@ verses:
         file: 24-jeremiah/13
         fragment: '13:22'
       - ref: Jeremiah 13:26-27
-        note: Israel and Judah's worship of other gods likened to adultery
+        note: Israel and Judah’s worship of other gods likened to adultery
         file: 24-jeremiah/13
         fragment: '13:26'
       - ref: Ezekiel 16:32-42
