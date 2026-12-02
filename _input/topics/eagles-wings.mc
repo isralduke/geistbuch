@@ -1,0 +1,6 @@
+- Exodus 19:4
+- Deuteronomy 32:11
+- Isaiah 40:31
+- Jeremiah 48:40
+- Jeremiah 49:16
+- Jeremiah 49:22
