@@ -68,3 +68,5 @@ verses:
         file: 66-revelation/03
         fragment: '3:14'
 ---
+
+Refer also to [God Disciplines Us](/topics/god-disciplines-us).

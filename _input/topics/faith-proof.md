@@ -119,4 +119,4 @@ verses:
 
 Faith is being sure of what one hopes for, that it will happen. Faith is being convinced that the pattern of God’s actions in the past will continue in the future. Faith is being sure that God will do something because we can see what He’s done in the past. The form of God’s next action is unknown, but one is sure His action will continue. Faith is a placeholder for the next instance of God’s actions.
 
-Refer also to Parable of the Good Seed
+Refer also to [Parable of the Good Seed](/topics/parable-of-the-good-seed)
