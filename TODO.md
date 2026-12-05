@@ -175,3 +175,7 @@ Verse-numbering choices are accepted and are not tracked as concerns here.
 - [ ] Replace `Esther 1–10` with specific chapter and verse references; a chapter-only range cannot generate a verse link.
 - [ ] Review `Psalm 68:11`: the book title is `Psalms` in this project, so this reference cannot generate a verse link as written.
 - [ ] Review the range ending in `2 Kings 4:8–47`: the referenced chapter has no `4:47` verse anchor.
+
+### [one-day-one-thousand-years-alike-god.md](_input/topics/one-day-one-thousand-years-alike-god.md)
+
+- [ ] Review `Psalm 90:4`: the book title is `Psalms` in this project, so this reference cannot generate a verse link or chapter back-reference as written.
