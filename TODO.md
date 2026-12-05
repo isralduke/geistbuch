@@ -179,3 +179,37 @@ Verse-numbering choices are accepted and are not tracked as concerns here.
 ### [one-day-one-thousand-years-alike-god.md](_input/topics/one-day-one-thousand-years-alike-god.md)
 
 - [ ] Review `Psalm 90:4`: the book title is `Psalms` in this project, so this reference cannot generate a verse link or chapter back-reference as written.
+
+### [personal-responsibility.md](_input/topics/personal-responsibility.md)
+
+- [ ] Replace `Psalm 101` with a specific chapter and verse reference using the project book title `Psalms`; this chapter-only placeholder cannot generate a verse link or chapter back-reference.
+- [ ] Replace `Ezekiel 14` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link or chapter back-reference.
+
+### [poor-or-rich.md](_input/topics/poor-or-rich.md)
+
+- [ ] Review `Psalm 9:18`, `Psalm 10:14`, `Psalm 41:1`, and `Psalm 146:9`: the project book title is `Psalms`, so these references cannot generate verse links as written.
+- [ ] Replace `Psalm 116` with a specific chapter and verse reference using the project book title `Psalms`; this chapter-only placeholder cannot generate a verse link.
+- [ ] Review `Refer to Amos 3:15` and `Refer to James 5:1–6`: the introductory “Refer to” text prevents book-title matching.
+- [ ] Review `Joel 4:1–3` and `Joel 6:1–7`: this project has no Joel chapter 4 or 6.
+
+### [potter-clay.md](_input/topics/potter-clay.md)
+
+- [ ] Replace the whole-book placeholder `Habakkuk` with specific chapter and verse references; it cannot generate a verse link as written.
+- [ ] Review `Refer to Zechariah 11:12–13`: the introductory “Refer to” text prevents book-title matching.
+
+### [prayer.md](_input/topics/prayer.md)
+
+- [ ] Review `Psalm 4:1`, `Psalm 5:3`, `Psalm 16:8–9`, `Psalm 20:9`, `Psalm 27:8`, `Psalm 28:6`, `Psalm 32:6`, `Psalm 39:12`, `Psalm 42:9`, `Psalm 54:2`, `Psalm 116:6`, and `Psalm 141:2–6`: the project book title is `Psalms`, so these references cannot generate verse links as written.
+
+### [pride-before-fall.md](_input/topics/pride-before-fall.md)
+
+- [ ] Review `Psalm 30:6`, `Psalm 59:12`, and `Psalm 138:6`: the project book title is `Psalms`, so these references cannot generate verse links as written.
+- [ ] Review `Luke 18:9–4`: the verse range ends before it starts.
+
+### [prophets-prophecy.md](_input/topics/prophets-prophecy.md)
+
+- [ ] Replace `Deuteronomy 13`, `1 Samuel 28`, `2 Samuel 12`, and `1 Kings 17` with specific chapter and verse references; these chapter-only placeholders cannot generate verse links.
+- [ ] Review `1 King 20:22` and `2 King 4:1`: the project book titles are `1 Kings` and `2 Kings`, so these references cannot generate verse links as written.
+- [ ] Review `2 Chronicles 16:17`: the referenced chapter has no `16:17` verse anchor.
+- [ ] Review `Psalm 74:9` and `Psalm 105:15`: the project book title is `Psalms`, so these references cannot generate verse links as written.
+- [ ] Replace the whole-book placeholder `Jeremiah` with specific chapter and verse references; it cannot generate a verse link as written.
