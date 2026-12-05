@@ -63,7 +63,8 @@ you first adapt the URL handling for subdirectory hosting.
   topic grouping. [The architecture report](./architecture-report.md) explains
   how the information architecture follows the data model.
 
-After adding or editing topic references, synchronize source metadata:
+After adding, formatting, or editing topic references, run the full source
+metadata synchronization:
 
 ```sh
 npm run topics:sync-links
@@ -71,7 +72,9 @@ npm run topics:sync-links
 
 This command **modifies source files**: it regenerates topic-entry `file` and
 `fragment` fields and chapter `topics` lists. It preserves content bodies.
-Review its changes before committing. The published site computes its links
+Generating only per-topic link fields does not update chapter `topics` lists;
+a build does not update them either. Review synchronization changes before
+committing. The published site computes its links
 independently during every build, so this is not a prerequisite for running it.
 
 ## Validation and known limitations
