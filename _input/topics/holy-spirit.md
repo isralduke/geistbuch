@@ -763,8 +763,4 @@ verses:
         fragment: '22:17'
 ---
 
-## TODO
-
-- Correct `2 Corinthians 15:13`: 2 Corinthians has no chapter 15. Check `2 Corinthians 13:13` for the fellowship of the Holy Spirit in this repository’s verse numbering.
-
 Refer also to [Blaspheming The Holy spirit is The Unforgiveable Sin](/topics/blaspheming-holy-spirit-unforgiveable-sin)

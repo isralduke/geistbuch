@@ -53,3 +53,125 @@ Verse-numbering choices are accepted and are not tracked as concerns here.
 - [ ] Expand [readme.md](readme.md) with install/build commands, the content schema, anchor markup, topic-reference format, and the validation workflow.
 - [ ] Archive or update [wrong-titles.md](wrong-titles.md): it still describes the 33 corrected titles as current defects.
 - [ ] Rerun the build and content/link checks after fixes. Current baseline: 73 chapter-navigation mismatches, one duplicated heading ID, one duplicated verse name, and one verse anchor without a name. No missing generated link destinations were found, but existence checks alone do not detect these semantic or uniqueness defects.
+
+## Topic TODOs
+
+### [healings.md](_input/topics/healings.md)
+
+- [ ] Correct `Luke 4:38–29`: the verse range ends before it starts. Check `Luke 4:38–39`.
+
+### [heart-affects-perception-god.md](_input/topics/heart-affects-perception-god.md)
+
+- [ ] Replace `Job (latter)` with a specific chapter and verse reference; this placeholder cannot generate a verse link.
+
+### [holy-spirit.md](_input/topics/holy-spirit.md)
+
+- [ ] Correct `2 Corinthians 15:13`: 2 Corinthians has no chapter 15. Check `2 Corinthians 13:13` for the fellowship of the Holy Spirit in this repository’s verse numbering.
+
+### [hygiene-matters.md](_input/topics/hygiene-matters.md)
+
+- [ ] Correct `Exodus 11:1–47`: Exodus 11 ends at verse 10. Check whether Leviticus 11 was intended.
+- [ ] Correct `Exodus 13:1–59`: Exodus 13 ends at verse 22. Check whether Leviticus 13 was intended.
+- [ ] Correct `Exodus 14:33–47`: Exodus 14 ends at verse 31, so the starting verse does not exist. Check whether Leviticus 14 was intended.
+- [ ] Correct `Exodus 15:1–30`: Exodus 15 ends at verse 27. Check whether Leviticus 15 was intended.
+- [ ] Add verse ranges to `Leviticus 12`, `Leviticus 13`, `Leviticus 14`, and `Leviticus 15`; chapter-only references cannot generate verse links.
+
+### [ig-god-for-who-against-me.md](_input/topics/ig-god-for-who-against-me.md)
+
+- [ ] Review `Psalm 35:3`, `Psalm 56:11`, and `Psalm 64:1–10`: the book title is `Psalms` in this project, so these references cannot generate verse links as written.
+- [ ] Replace `Psalm 62` and `Psalm 118` with specific chapter and verse references using the project’s book title; these chapter-only placeholders cannot generate verse links.
+
+### [jesus-physically-flawless.md](_input/topics/jesus-physically-flawless.md)
+
+- [ ] Review `Psalm 16:10`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+
+### [jesus-references-old-testament.md](_input/topics/jesus-references-old-testament.md)
+
+- [ ] Identify the target passage for `Matthew 15:8–9`; the original entry names Isaiah without a specific reference.
+- [ ] Identify the target passage for `Luke 6:1–5`; the original entry describes David eating the showbread without a specific reference.
+- [ ] Identify the target passage for `Luke 17:11–19`; the original entry describes the priests reviewing the lepers without a specific reference.
+- [ ] Review `Psalm 118:22–23` and `Psalm 110:1`: the book title is `Psalms` in this project, so these targets cannot generate verse links as written.
+- [ ] Replace `Luke 19` and `John 2` with specific chapter and verse references; these chapter-only referrers cannot generate verse links.
+
+### [justice-revenge.md](_input/topics/justice-revenge.md)
+
+- [ ] Review `Deuteronomy 19`: Replace this chapter-only placeholder with a specific chapter and verse reference.
+- [ ] Review `Psalm 9:7–8`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+- [ ] Review `Psalm 15:5`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+- [ ] Review `Psalm 35:28`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+- [ ] Review `Psalm 36:1–12`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+- [ ] Review `Psalm 94:7`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+- [ ] Review `Psalm 97:6`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+- [ ] Review `Psalm 98`: Replace this chapter-only placeholder with a specific chapter and verse reference using the project book title `Psalms`.
+- [ ] Review `Psalm 99:4`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+- [ ] Review `Psalm 103:6`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+- [ ] Review `Psalm 106:3`: The book title is `Psalms` in this project; this reference cannot generate a verse link as written.
+- [ ] Review `Joel`: Replace this whole-book placeholder with specific chapter and verse references.
+- [ ] Review `Joel 4:1–3`: Review the chapter numbering: this project has no Joel chapter 4, so this reference cannot generate a verse link as written.
+
+### [kidnapping.md](_input/topics/kidnapping.md)
+
+- [ ] Supply the missing reference for the original empty list item.
+
+### [land-real-estate-grants-purchases.md](_input/topics/land-real-estate-grants-purchases.md)
+
+- [ ] Replace `Genesis 40`, both `Leviticus 25` entries, both `Numbers 36` entries, `Deuteronomy 2`, and `Deuteronomy 3` with specific chapter and verse references; these chapter-only placeholders cannot generate verse links.
+- [ ] Review `Psalm 105:8–11`: the book title is `Psalms` in this project, so this reference cannot generate a verse link as written.
+
+### [law-medes-persians.md](_input/topics/law-medes-persians.md)
+
+- [ ] Review `Daniel 27` and supply a specific chapter and verse reference; this project has no Daniel chapter 27, and chapter-only references cannot generate verse links.
+
+### [leviathan.md](_input/topics/leviathan.md)
+
+- [ ] Replace `Job 41` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+- [ ] Review `Psalm 74:14` and `Psalm 89:10`: the book title is `Psalms` in this project, so these references cannot generate verse links as written.
+
+### [love-god-all-your-heart-mind-neighbor-yourself.md](_input/topics/love-god-all-your-heart-mind-neighbor-yourself.md)
+
+- [ ] Review `Psalm 15:1–5`: the book title is `Psalms` in this project, so this reference cannot generate a verse link as written.
+
+### [messianic-references.md](_input/topics/messianic-references.md)
+
+- [ ] Review all 24 references using the book title `Psalm`: the book title is `Psalms` in this project, so these references cannot generate verse links as written.
+- [ ] Replace `Isaiah 53` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+- [ ] Review `Isaiah 57:!4`: the verse number contains a nonnumeric character, so this reference cannot generate a verse link as written.
+- [ ] Review `Isaiah 56:37`: the referenced chapter has no `56:37` verse anchor.
+- [ ] Review `Zechariah 13:17`: the referenced chapter has no `13:17` verse anchor.
+
+### [miracles.md](_input/topics/miracles.md)
+
+- [ ] Supply a reference for the entry describing “Red Sea parts”; its original reference field is empty.
+- [ ] Supply a reference for the entry describing “Manna from heaven”; its original reference field is empty.
+- [ ] Supply a reference for the entry describing “Jordan River parts”; its original reference field is empty.
+- [ ] Supply a reference for the entry describing “Jericho falls”; its original reference field is empty.
+- [ ] Supply a reference for the entry describing “GOD consumes Elijah’s water-drenched offering”; its original reference field is empty.
+- [ ] Review `Psalm 77:19`: the book title is `Psalms` in this project, so this reference cannot generate a verse link as written.
+- [ ] Review `Mathew 4:23`: the book title is `Matthew` in this project, so this reference cannot generate a verse link as written.
+- [ ] Replace `Matthew 15` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+- [ ] Review the format of `Acts 13:9–13:11`: the resolver expects a same-chapter range in the form `Acts 13:9–11`.
+- [ ] Review the range ending in `Acts 28:28–29`: the chapter has no `28:29` anchor; confirm the intended passage without changing accepted verse-numbering conventions.
+
+### [nineveh.md](_input/topics/nineveh.md)
+
+- [ ] Replace the whole-book placeholder `Jonah` with specific chapter and verse references; it cannot generate a verse link as written.
+- [ ] Replace `Nahum 3` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+
+### [no-other-god.md](_input/topics/no-other-god.md)
+
+- [ ] Review `Psalm 16:4`, `Psalm 81:9`, and `Psalm 115:4–8`: the book title is `Psalms` in this project, so these references cannot generate verse links as written.
+- [ ] Replace `Acts 17` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+
+### [not-sacrifice.md](_input/topics/not-sacrifice.md)
+
+- [ ] Replace `1 Samuel 5–6` with specific chapter and verse references; a chapter-only range cannot generate a verse link.
+- [ ] Review `Psalm 40:6`, `Psalm 50:9`, `Psalm 50:23`, `Psalm 51:16–17`, and `Psalm 69:30–31`: the book title is `Psalms` in this project, so these references cannot generate verse links as written.
+
+### [notable-women.md](_input/topics/notable-women.md)
+
+- [ ] Replace `Judges 13` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+- [ ] Replace `Ruth 1–4` with specific chapter and verse references; a chapter-only range cannot generate a verse link.
+- [ ] Replace `1 Samuel 25` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+- [ ] Replace `Esther 1–10` with specific chapter and verse references; a chapter-only range cannot generate a verse link.
+- [ ] Review `Psalm 68:11`: the book title is `Psalms` in this project, so this reference cannot generate a verse link as written.
+- [ ] Review the range ending in `2 Kings 4:8–47`: the referenced chapter has no `4:47` verse anchor.

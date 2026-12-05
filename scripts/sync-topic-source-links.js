@@ -10,8 +10,10 @@
 // item, e.g. `- key_verses: [...]` / `- all_verses: [...]`, for an
 // explicit/unambiguous group order) - see lib/verseRefs.js's
 // classifyVerses/groupVerses/flattenVerseGroups. Each list item may be a
-// plain reference string or an { ref, note } object carrying a short
-// annotation - see normalizeVerseEntry. Every form goes through the same
+// plain reference string or an { ref, note, targets? } object carrying a short
+// annotation and optional referenced passages - see normalizeVerseEntry.
+// Targets receive their own file/fragment fields and chapter back-links.
+// Every form goes through the same
 // code everywhere a topic's verses are read (here, and in .eleventy.js's
 // chapterTopics collection and topic.njk). Grouping and notes are purely
 // organizational; every ref in every form is resolved, validated, and
@@ -50,7 +52,7 @@ const getBooks = require("../_input/_data/books.js");
 const {
   resolveVerseRefToFile,
   classifyVerses,
-  flattenVerseGroups,
+  flattenVerseReferences,
   normalizeVerseEntry,
 } = require("../lib/verseRefs.js");
 
@@ -75,9 +77,7 @@ function splitFrontmatter(raw) {
 // `---`).
 const VERSES_KEY_PATTERN = /\nverses:\n(?:[ \t].*\n?)*/;
 
-function enrichVerseItem(item, books) {
-  const { ref, note } = normalizeVerseEntry(item);
-
+function resolveSourceLink(ref, books) {
   // A ref that doesn't parse/resolve yet (e.g. a chapter-only placeholder
   // like "Proverbs 2", or a typo) is left as just { ref, note } - no
   // file/fragment - rather than aborting enrichment for every other entry
@@ -88,7 +88,7 @@ function enrichVerseItem(item, books) {
     resolved = resolveVerseRefToFile(ref, books, BOOKS_DIR);
   } catch (err) {
     console.warn(`  Leaving "${ref}" unresolved: ${err.message}`);
-    return { ref, note: note ?? "" };
+    return {};
   }
 
   // Relative to _input/books/ (e.g. "55-timothy-2/02") - a plain
@@ -102,12 +102,19 @@ function enrichVerseItem(item, books) {
     .join("/")
     .replace(/\.md$/, "");
 
-  // Every entry always gets all four fields, in the same order, even when
-  // there's no note - so every topic file's verses: entries share one
-  // consistent shape (ref, note, file, fragment) whether or not that
-  // particular topic uses notes. An empty note is falsy in topic.njk, so
-  // it's never displayed.
-  return { ref, note: note ?? "", file: bookRelPath, fragment: resolved.fragment };
+  return { file: bookRelPath, fragment: resolved.fragment };
+}
+
+function enrichVerseItem(item, books) {
+  const { ref, note, targets } = normalizeVerseEntry(item);
+  const entry = { ref, note: note ?? "", ...resolveSourceLink(ref, books) };
+  if (targets !== undefined) {
+    entry.targets = targets.map(target => ({
+      ref: target.ref,
+      ...resolveSourceLink(target.ref, books),
+    }));
+  }
+  return entry;
 }
 
 // Rebuilds a topic's `verses:` value with every entry enriched, preserving
@@ -253,7 +260,7 @@ function main() {
       process.exitCode = 1;
       continue;
     }
-    const flatRefs = flattenVerseGroups(data.verses);
+    const flatRefs = flattenVerseReferences(data.verses);
     if (!flatRefs.length) continue;
 
     for (const { ref } of flatRefs) {
@@ -300,4 +307,6 @@ function main() {
   }
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { enrichVerses, updateTopicFile };

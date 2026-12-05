@@ -62,7 +62,3 @@ verses:
         file: 56-titus/01
         fragment: '1:15'
 ---
-
-## TODO
-
-- Replace `Job (latter)` with a specific chapter and verse reference; this placeholder cannot generate a verse link.

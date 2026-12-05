@@ -2,7 +2,7 @@ const getBooks = require("./_input/_data/books.js");
 const {
   resolveVerseRef,
   groupVerses,
-  flattenVerseGroups,
+  flattenVerseReferences,
   normalizeVerseEntry,
 } = require("./lib/verseRefs.js");
 
@@ -69,7 +69,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("groupVerses", groupVerses);
 
   // Normalizes one verses: list item - a plain reference string, or an
-  // { ref, note } object - into { ref, note } (note undefined if absent).
+  // { ref, note, targets? } object - preserving optional directed targets.
   eleventyConfig.addFilter("normalizeVerseEntry", normalizeVerseEntry);
 
   // Add split filter - splits a string into an array
@@ -121,7 +121,7 @@ module.exports = function(eleventyConfig) {
 
     const entries = [];
     for (const topic of topics) {
-      for (const { ref } of flattenVerseGroups(topic.data.verses)) {
+      for (const { ref } of flattenVerseReferences(topic.data.verses)) {
         let resolved;
         try {
           resolved = resolveVerseRef(ref, books, tag => collectionApi.getFilteredByTag(tag));

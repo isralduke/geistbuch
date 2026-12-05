@@ -36,11 +36,3 @@ verses:
         file: 05-deuteronomy/23
         fragment: '23:9'
 ---
-
-## TODO
-
-- Correct `Exodus 11:1–47`: Exodus 11 ends at verse 10. Check whether Leviticus 11 was intended.
-- Correct `Exodus 13:1–59`: Exodus 13 ends at verse 22. Check whether Leviticus 13 was intended.
-- Correct `Exodus 14:33–47`: Exodus 14 ends at verse 31, so the starting verse does not exist. Check whether Leviticus 14 was intended.
-- Correct `Exodus 15:1–30`: Exodus 15 ends at verse 27. Check whether Leviticus 15 was intended.
-- Add verse ranges to `Leviticus 12`, `Leviticus 13`, `Leviticus 14`, and `Leviticus 15`; chapter-only references cannot generate verse links.

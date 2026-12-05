@@ -148,7 +148,3 @@ verses:
         file: 44-acts/28
         fragment: '28:7'
 ---
-
-## TODO
-
-- Correct `Luke 4:38–29`: the verse range ends before it starts. Check `Luke 4:38–39`.

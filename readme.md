@@ -1,1 +1,92 @@
+# Geistbuch
+
+A static Bible-reading and topical-study site built with Eleventy. The home
+page is titled Mountain Tablets. Content is Markdown with YAML front matter;
+Nunjucks templates turn it into linked book, chapter, and topic pages.
+
+## Requirements
+
+- Node.js and npm. Eleventy 3 requires Node.js 18 or newer; use a currently
+  supported Node.js LTS release. Build and development-server checks were run
+  with Node.js 22.15.1 and npm 10.9.2.
+- Git, if cloning the repository.
+
+No database, API keys, or environment variables are required.
+
+## Install
+
+```sh
+git clone https://github.com/isralduke/geistbuch.git
+cd geistbuch
+npm ci
+```
+
+Run commands from the repository root. `npm ci` installs the locked dependencies,
+including the development dependencies needed to build the site.
+
+## Run locally
+
+```sh
 npm run dev
+```
+
+Open <http://localhost:8080>. Eleventy watches source files and rebuilds when
+they change. Stop the server with `Ctrl+C`. `npm start` runs the same command.
+To choose a different port:
+
+```sh
+npm run dev -- --port=8097
+```
+
+## Build
+
+```sh
+npm run build
+```
+
+Eleventy reads [_input/](./_input/) and writes the generated site to
+[_output/](./_output/). Publish that directory with a static web server.
+The templates use root-relative links, so serve it at the domain root unless
+you first adapt the URL handling for subdirectory hosting.
+
+## Content and maintenance
+
+- [Book content](./_input/books/) is organized into numbered book folders,
+  each containing a book index, directory-level JSON metadata, and numbered
+  chapter Markdown files.
+- [Topics](./_input/topics/) contain a title, verse references, optional notes,
+  and optional longform Markdown. Edit `ref` and `note`; the other link fields
+  are generated.
+- [Templates](./_input/_layouts/) and [navigation includes](./_input/_includes/)
+  render the pages. [CSS](./_input/css/styles.css) is copied into the output.
+- [The content guide](./_input/legend.txt) explains reference formats and
+  topic grouping. [The architecture report](./architecture-report.md) explains
+  how the information architecture follows the data model.
+
+After adding or editing topic references, synchronize source metadata:
+
+```sh
+npm run topics:sync-links
+```
+
+This command **modifies source files**: it regenerates topic-entry `file` and
+`fragment` fields and chapter `topics` lists. It preserves content bodies.
+Review its changes before committing. The published site computes its links
+independently during every build, so this is not a prerequisite for running it.
+
+## Validation and known limitations
+
+```sh
+npm test
+npm run build -- --quiet
+```
+
+`npm test` runs focused tests for topic reference normalization, directed targets,
+source synchronization, and chapter topic membership. The build check is not a
+complete content or link validator.
+
+The analyzed snapshot builds 1,365 HTML pages. It reports 17 unresolved topic
+reference entries, including chapter-only placeholders and nonexistent chapters.
+These render as plain text and do not produce chapter back-links. Successful
+reference resolution also does not verify that a verse anchor exists in the
+chapter body. See [the report](./architecture-report.md) for details.

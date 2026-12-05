@@ -34,7 +34,7 @@ verses:
 Longform prose about the topic goes here, written by hand.
 ```
 
-Only `ref` (and optionally `note`) are meant to be hand-written; `file` and `fragment` are generated (see the sync script below) - write a new entry as just `- 2 Timothy 2:25` and run the script, which promotes it to the full shape.
+Only `ref`, optional `note`, and optional `targets` are meant to be hand-written; `file` and `fragment` are generated (see the sync script below) - write a new entry as just `- 2 Timothy 2:25` and run the script, which promotes it to the full shape.
 
 Each `ref` is `"<Book Title> <chapter>:<verse>"`, or `"<Book Title> <chapter>:<verseStart>-<verseEnd>"` for a range (a plain hyphen or en dash both work). `<Book Title>` must match a book's `title` exactly as it appears in that book's `index.md` (e.g. "2 Timothy", "Song of Songs").
 
@@ -48,13 +48,30 @@ Grouping is purely organizational, regardless of shape - every reference in ever
 
 `note` is a short annotation for why that verse belongs to the topic. It's always present (empty string when unused) so every entry shares one consistent shape. It's resolved alongside its reference and shown next to the link on the topic page - but it is not copied into the referenced chapter's `topics:` frontmatter, which stays identical either way.
 
+### Directed references
+
+An entry may also identify passages that its `ref` refers to:
+
+```yaml
+- ref: Matthew 8:4
+  note: Jesus tells the healed leper to follow Moses’ command
+  targets:
+    - ref: Leviticus 14:4–8
+```
+
+`targets` is an optional ordered list of objects with a `ref`. It can contain multiple targets or be empty; omit it when no target is known. Targets cannot themselves contain nested `targets`. The entry’s `note` explains the relationship. Existing entries without targets render exactly as before.
+
+The topic page displays the referrer followed by “references” and its target links. Every endpoint resolves independently: an unresolved referrer does not prevent a valid target from linking, and an unresolved target does not prevent the referrer from linking. Unresolved references remain visible as plain text. Preserve editorial placeholders and track correction tasks in [TODO.md](../TODO.md), linking each group of tasks to its source topic, rather than inventing references or adding TODO sections to topic content.
+
+The sync script generates `file` and `fragment` on both the referrer and each resolvable target, preserving the relationship even when either endpoint cannot resolve. Both endpoints also contribute to chapter topic membership and source back-references. The chapter’s general “also in” links describe shared topic membership, not a claim that every listed chapter directly cites every other one.
+
 At build time, `lib/verseRefs.js` resolves each `ref` to the matching chapter page and verse anchor automatically - book folder names and chapter-filename zero-padding (which varies by book, e.g. Genesis uses `01.md` but Psalms uses `001.md`) are never written by hand, and the live site never reads `file`/`fragment` back as authoritative - it always re-resolves `ref` itself. For example, "2 Timothy 2:25" resolves to the chapter page for 2 Timothy 2 (`/books/55-timothy-2/02/`) with the verse anchor `#2:25`.
 
 Topic pages are published under `/topics/<topic-filename>/`, listed at `/topics/` (linked from the home page). Every chapter that a topic touches shows a "Topics in this chapter" block (`_input/_includes/chapter-topics.njk`) listing that topic and any other chapters sharing it - this cross-linking is computed at build time by the `chapterTopics` collection in `.eleventy.js`, from the `verses` lists across all topic files; it is never hand-maintained on the chapter side.
 
 After adding or editing a topic file's `verses` list, run `npm run topics:sync-links` once ([scripts/sync-topic-source-links.js](../scripts/sync-topic-source-links.js)). It only ever touches frontmatter - never a topic file's content area - computed from `verses`, never hand-written on either side:
 
-- In the topic file's own `verses` frontmatter, it enriches every entry in place with `file` (the chapter's path, relative to `_input/books/`, with no `.md` extension) and `fragment` (chapter:verse anchor), promoting a bare string to the full object shape if needed. Edit `ref`/`note` and re-run the script rather than touching `file`/`fragment` directly - they're overwritten from scratch on every run, and whichever of the three `verses:` shapes above you used is preserved, not silently converted to a different one.
+- In the topic file's own `verses` frontmatter, it enriches every entry and target in place with `file` (the chapter's path, relative to `_input/books/`, with no `.md` extension) and `fragment` (chapter:verse anchor), promoting a bare string to the full object shape if needed. Edit `ref`/`note`/`targets` and re-run the script rather than touching `file`/`fragment` directly - they're overwritten from scratch on every run, and whichever of the three `verses:` shapes above you used is preserved, not silently converted to a different one.
 - In each referenced chapter file's frontmatter, it writes a `topics:` list naming every topic verse that touches that chapter, one entry per `"<topic-slug> <chapter>:<verse>"` (e.g. `topics:\n  - answer-with-gentleness 2:25`) - using the chapter's own anchor format, so a chapter with several verses tied to the same topic (like 1 Peter 3's `3:8` and `3:15-16`) gets one entry per verse rather than one ambiguous slug. Entries are removed once their topic/verse is no longer referenced. Metadata only - it never touches a chapter's scripture text, and isn't rendered on the site either (the "Topics in this chapter" block there is computed independently, at build time, as described above). It exists purely so the association is visible when reading a chapter file's own frontmatter directly.
 
 Re-running the script at any time is always safe - it produces no diff when nothing has changed.
