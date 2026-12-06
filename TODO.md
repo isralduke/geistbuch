@@ -213,3 +213,97 @@ Verse-numbering choices are accepted and are not tracked as concerns here.
 - [ ] Review `2 Chronicles 16:17`: the referenced chapter has no `16:17` verse anchor.
 - [ ] Review `Psalm 74:9` and `Psalm 105:15`: the project book title is `Psalms`, so these references cannot generate verse links as written.
 - [ ] Replace the whole-book placeholder `Jeremiah` with specific chapter and verse references; it cannot generate a verse link as written.
+
+### [rapture.md](_input/topics/rapture.md)
+
+- [ ] Replace `2 Peter 3` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+- [ ] Review `Refer to Day of The Lord Second Coming`: this names a related topic rather than a verse; confirm the intended topic link and move it to the content area.
+
+### [repeated-emphasis-messages.md](_input/topics/repeated-emphasis-messages.md)
+
+- [ ] Replace the whole-book placeholders `Genesis` and `Daniel` with specific chapter and verse references; they cannot generate verse links as written.
+
+### [repentance-obedience-brings-blessing.md](_input/topics/repentance-obedience-brings-blessing.md)
+
+- [ ] Replace `Genesis 20` and `Deuteronomy 30` with specific chapter and verse references; these chapter-only placeholders cannot generate verse links.
+- [ ] Replace `Psalm 1`, `Psalm 81`, `Psalm 91`, `Psalm 92`, `Psalm 87`, and `Psalm 144` with specific chapter and verse references using the project book title `Psalms`; these chapter-only placeholders cannot generate verse links.
+- [ ] Review `Ezekiel 55:7`: this project has no Ezekiel chapter 55.
+- [ ] Review `Habukkuk 3:16-19`: the project book title is `Habakkuk`, so this reference cannot generate a verse link as written.
+
+### [resident-foreigners.md](_input/topics/resident-foreigners.md)
+
+- [ ] Replace `Deuteronomy 14` and `Acts 10` with specific chapter and verse references; these chapter-only placeholders cannot generate verse links.
+- [ ] Review `Psalm 119:19`: the project book title is `Psalms`, so this reference cannot generate a verse link as written.
+
+### [resurrections.md](_input/topics/resurrections.md)
+
+- [ ] Supply the missing reference for “Jesus resurrects the temple official’s daughter”; the original reference field is empty.
+
+### [rights-servant.md](_input/topics/rights-servant.md)
+
+- [ ] Replace `Numbers 18` and `1 Corinthians 9` with specific chapter and verse references; these chapter-only placeholders cannot generate verse links.
+
+### [rock-water.md](_input/topics/rock-water.md)
+
+- [ ] Review `Numbers 20:!7`: the verse number contains a nonnumeric character, so this reference cannot generate a verse link as written.
+
+### [rules-for-kings.md](_input/topics/rules-for-kings.md)
+
+- [ ] Review `Ecclesiates 2:9`: the project book title is `Ecclesiastes`, so this reference cannot generate a verse link as written.
+- [ ] Review `Ezekiel 46:!6–18`: the starting verse contains a nonnumeric character, so this reference cannot generate a verse link as written.
+
+### [sabbath.md](_input/topics/sabbath.md)
+
+- [ ] Replace the whole-book placeholder `Genesis` with a specific chapter and verse reference for the seventh-day rest; it cannot generate a verse link as written.
+
+### [see-the-lord.md](_input/topics/see-the-lord.md)
+
+- [ ] Review `Number 7:89`: the project book title is `Numbers`, so this reference cannot generate a verse link as written.
+- [ ] Review `Psalm 27:4`: the project book title is `Psalms`, so this reference cannot generate a verse link as written.
+- [ ] Review the range ending in `Ezekiel 10:1–24`: the referenced chapter has no `10:24` verse anchor.
+
+### [sexual-stuff.md](_input/topics/sexual-stuff.md)
+
+- [ ] Replace `Proverbs 5`, `Proverbs 6`, and `Proverbs 7` with specific chapter and verse references; these chapter-only placeholders cannot generate verse links.
+- [ ] Replace the whole-book placeholder `Song of Songs` with specific chapter and verse references; it cannot generate a verse link as written.
+
+### [shadow-of-things-to-come.md](_input/topics/shadow-of-things-to-come.md)
+
+- [ ] Replace the whole-book placeholder `Ezekiel` with specific chapter and verse references; it cannot generate a verse link as written.
+
+### [stars-constellations.md](_input/topics/stars-constellations.md)
+
+- [ ] Review `Psalm 19:1–6`, `Psalm 33:6`, `Psalm 74:16`, `Psalm 89:36–37`, `Psalm 104:19`, `Psalm 137:7–9`, `Psalm 147:4`, and `Psalm 148:3`: the project book title is `Psalms`, so these references cannot generate verse links as written.
+
+### [spiritual-gifts.md](_input/topics/spiritual-gifts.md)
+
+- [ ] Replace `1 Corinthians 12` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+
+### [sin-of-sodom.md](_input/topics/sin-of-sodom.md)
+
+- [ ] Supply the missing reference for “Sodom used a parallel to Israel’s ruin”; the original reference field is empty.
+- [ ] Replace `Ezekiel 14` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+
+### [sin-must-be-suppressed.md](_input/topics/sin-must-be-suppressed.md)
+
+- [ ] Supply the missing reference for the original empty list item.
+
+### [surging-waves.md](_input/topics/surging-waves.md)
+
+- [ ] Review `Psalm 93:4`: the project book title is `Psalms`, so this reference cannot generate a verse link as written.
+
+### [strange-fire.md](_input/topics/strange-fire.md)
+
+- [ ] Replace `Malachi 1` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+
+### [steal-from-the-lord.md](_input/topics/steal-from-the-lord.md)
+
+- [ ] Replace `Joshua 7` with a specific chapter and verse reference; this chapter-only placeholder cannot generate a verse link.
+
+### [temples-of-the-lord.md](_input/topics/temples-of-the-lord.md)
+
+- [ ] Review `2 Samuel 1–17` and supply a specific chapter and verse reference; this chapter-only range cannot generate a verse link as written.
+
+### [torn-curtain.md](_input/topics/torn-curtain.md)
+
+- [ ] Review `Hebrew 9:1–9`: the project book title is `Hebrews`, so this reference cannot generate a verse link as written.
