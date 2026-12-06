@@ -307,3 +307,43 @@ Verse-numbering choices are accepted and are not tracked as concerns here.
 ### [torn-curtain.md](_input/topics/torn-curtain.md)
 
 - [ ] Review `Hebrew 9:1–9`: the project book title is `Hebrews`, so this reference cannot generate a verse link as written.
+
+### [urim-thummin-ephod.md](_input/topics/urim-thummin-ephod.md)
+
+- [ ] Review `1 Samuel 28:27–28`: the referenced chapter has neither a `28:27` nor a `28:28` verse anchor; confirm the intended passage.
+
+### [vows-oaths.md](_input/topics/vows-oaths.md)
+
+- [ ] Review `Psalm 61:8`, `Psalm 89:35`, `Psalm 95:11`, `Psalm 110:4`, `Psalm 116:14`, and `Psalm 132:2`: the project book title is `Psalms`, so these references cannot generate verse links as written.
+
+### [people-trapped-in-waterless-pits.md](_input/topics/people-trapped-in-waterless-pits.md)
+
+- [ ] Replace `Jeremiah` and `Joseph` with specific chapter and verse references; these placeholders cannot generate verse links as written.
+
+### [wait-on-the-lord.md](_input/topics/wait-on-the-lord.md)
+
+- [ ] Review `1 Samuel 7:18–29`: the referenced chapter has neither a `7:18` nor a `7:29` verse anchor; confirm the intended passage.
+- [ ] Review `Ecclesiates 7:14`: the project book title is `Ecclesiastes`, so this reference cannot generate a verse link as written.
+
+### [what-is-humanity.md](_input/topics/what-is-humanity.md)
+
+- [ ] Review `Psalm 8:4`: the project book title is `Psalms`, so this reference cannot generate a verse link as written.
+
+### [wheat-and-tares.md](_input/topics/wheat-and-tares.md)
+
+- [ ] Review `Psalm 26:9`: the project book title is `Psalms`, so this reference cannot generate a verse link as written.
+
+### [will-of-god.md](_input/topics/will-of-god.md)
+
+- [ ] Review `Psalm 123:2`: the project book title is `Psalms`, so this reference cannot generate a verse link as written.
+- [ ] Review `Philippians 19–10` and supply a specific chapter and verse reference; its format cannot generate a verse link.
+
+### [wisdom.md](_input/topics/wisdom.md)
+
+- [ ] Review `Psalm 110:10`, `Psalm 119:9`, and `Psalm 136:5`: the project book title is `Psalms`, so these references cannot generate verse links as written.
+- [ ] Replace `Proverbs 1`, `Proverbs 2`, and `Proverbs 4` with specific chapter and verse references; these chapter-only placeholders cannot generate verse links.
+- [ ] Review `Ecclesiates 3:11`: the project book title is `Ecclesiastes`, so this reference cannot generate a verse link as written.
+
+### [worship-god-only.md](_input/topics/worship-god-only.md)
+
+- [ ] Review `Psalm 2:7–8`: the project book title is `Psalms`, so this reference cannot generate a verse link as written.

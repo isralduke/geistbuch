@@ -1,0 +1,2 @@
+- Psalm 19:14 :: pleasing thoughts and words
+- Psalm 94:11 :: Peoples’ thoughts are morally bankrupt
