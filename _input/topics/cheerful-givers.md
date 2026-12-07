@@ -140,7 +140,5 @@ verses:
         file: 64-john-3/01
         fragment: '1:5'
 resources:
-  - title: It Pays to be Generous
-    source: Notre Dame
-    link: https://ethicalleadership.nd.edu/thought-leadership/it-pays-to-be-generous
+  - uuid: c6bdfb72-5a66-4daa-a88f-f06580653d44
 ---

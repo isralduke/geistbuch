@@ -44,9 +44,19 @@ Each `ref` is `"<Book Title> <chapter>:<verse>"`, or `"<Book Title> <chapter>:<v
 - A mapping of group name to a list: `verses: { "Key Verses": [...], "All Verses": [...] }`.
 - An array of single-key group-wrapper objects, one group per array item - what both current topic files use (see the example above, and `_input/topics/church-discipline.md`): `verses: [ { key_verses: [...] }, { all_verses: [...] } ]`. This form keeps an explicit, unambiguous group order (a plain mapping's key order is conventional, not YAML-spec-guaranteed) and reads naturally as `- key_verses:` / `- all_verses:` in the file.
 
-Grouping is purely organizational, regardless of shape - every reference in every group is resolved, validated, and cross-linked exactly the same as a flat list's; the topic page renders each non-empty group under its own heading (literally the group's key, e.g. "key_verses" - not auto-formatted into "Key Verses") instead of one combined list. An empty group (`key_verses: []`) is valid - a placeholder for later - and is simply skipped when rendering.
+Grouping is purely organizational, regardless of shape - every reference in every group is resolved, validated, and cross-linked exactly the same as a flat list's; the topic page renders each non-empty group under its own heading instead of one combined list. The `group_titles` mapping in `_input/_data/site.yaml` defines the display labels used by `_input/_layouts/topic.njk`, currently "Key Verses" for `key_verses` and "All Verses" for `all_verses`; other group names are displayed unchanged, and ungrouped entries use "Verses". An empty group (`key_verses: []`) is valid - a placeholder for later - and is simply skipped when rendering.
 
 `note` is a short annotation for why that verse belongs to the topic. It's always present (empty string when unused) so every entry shares one consistent shape. It's resolved alongside its reference and shown next to the link on the topic page - but it is not copied into the referenced chapter's `topics:` frontmatter, which stays identical either way.
+
+### Resources
+
+Supporting resources can be stored individually in `_input/resources/<title-slug>.md`.
+Each resource has YAML frontmatter containing a stable `uuid`, `title`, external
+`url`, `source`, and optional `note`. Keep the UUID unchanged when renaming a file.
+Topics reference these records using `resources: [{ uuid: "<resource UUID>" }]`.
+Existing inline resource entries in other topics have not yet been migrated.
+Resources do not contribute chapter-topic backlinks and are not currently rendered
+by the topic template.
 
 ### Directed references
 

@@ -5,11 +5,12 @@ layout: _base.njk
 {{ content | safe }}
 
 {% set verseGroups = verses | groupVerses %}
+{% set groupTitles = site.group_titles %}
 {% if verseGroups.length %}
 <nav class="navigation topic-verses" aria-label="Verses for this topic">
 	{% for g in verseGroups %}
 		{% if g.refs.length %}
-			<h2>{{ g.group or "Verses" }}</h2>
+			<h2>{{ groupTitles[g.group] or g.group or "Verses" }}</h2>
 			<ul role="list">
 				{% for item in g.refs %}
 					{% set entry = item | normalizeVerseEntry %}

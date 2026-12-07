@@ -57,8 +57,15 @@ you first adapt the URL handling for subdirectory hosting.
 - [Topics](./_input/topics/) contain a title, verse references, optional notes,
   and optional longform Markdown. Edit `ref` and `note`; the other link fields
   are generated.
+- [Drafts](./_drafts/) hold unfinished content outside Eleventy's input directory.
+  They are not built or included in topic synchronization. When ready, move a
+  topic into [_input/topics/](./_input/topics/) and run `npm run topics:sync-links`.
 - [Templates](./_input/_layouts/) and [navigation includes](./_input/_includes/)
   render the pages. [CSS](./_input/css/styles.css) is copied into the output.
+- [Global data](./_input/_data/) supports JavaScript, JSON, YAML (`.yaml`), and
+  YAML (`.yml`) files. YAML data is available under its filename, for example
+  `{{ topics_info.section_title }}` for `topics_info.yaml`. Invalid YAML fails
+  the build.
 - [The content guide](./_input/legend.txt) explains reference formats and
   topic grouping. [The architecture report](./architecture-report.md) explains
   how the information architecture follows the data model.

@@ -1,4 +1,5 @@
 const getBooks = require("./_input/_data/books.js");
+const yaml = require("js-yaml");
 const {
   resolveVerseRef,
   groupVerses,
@@ -7,6 +8,8 @@ const {
 } = require("./lib/verseRefs.js");
 
 module.exports = function(eleventyConfig) {
+  eleventyConfig.addDataExtension("yaml,yml", contents => yaml.load(contents));
+
   // Add slugify filter
   eleventyConfig.addFilter("slugify", function(value) {
     if (!value) return "";
@@ -109,8 +112,7 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("./_input/css/");
 
-  // Reverse index: chapter URL -> topics that touch it, each with the
-  // *other* chapters sharing that topic. Computed once at build time from
+  // Reverse index: chapter URL -> unique topics that touch it. Computed at build time from
   // topic files' hand-authored "verses" lists - chapters never hand-maintain
   // their own back-links to topics.
   eleventyConfig.addCollection("chapterTopics", function(collectionApi) {
@@ -142,17 +144,12 @@ module.exports = function(eleventyConfig) {
       const { topic, resolved } = entry;
       const chapterUrl = resolved.chapterUrl;
 
-      const otherChapters = entries
-        .filter(e => e.topic === topic && e.resolved.chapterUrl !== chapterUrl)
-        .map(e => ({ url: e.resolved.chapterUrl, label: e.resolved.label }))
-        .filter((c, i, arr) => arr.findIndex(x => x.url === c.url) === i);
-
       if (!byChapter[chapterUrl]) byChapter[chapterUrl] = [];
+      if (byChapter[chapterUrl].some(t => t.topicUrl === topic.url)) continue;
       byChapter[chapterUrl].push({
         topicTitle: topic.data.title,
         topicUrl: topic.url,
         verseUrl: resolved.url,
-        otherChapters,
       });
     }
     return byChapter;

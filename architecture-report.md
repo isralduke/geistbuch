@@ -161,7 +161,7 @@ Topic verses + book titles + chapter collections
   -> parsed and resolved reference entries
   -> topic-to-verse links
   -> chapterTopics reverse index
-  -> chapter-to-topic links and other associated chapters
+  -> one chapter-to-topic link per topic
 
 Chapter body H2 headings and verse anchors
   -> section links and passage destinations
@@ -175,9 +175,9 @@ does not create a separate range page or validate every verse in the range.
 The [`chapterTopics` collection](./.eleventy.js) independently traverses topic
 references and indexes them by chapter URL. The
 [chapter topic include](./_input/_includes/chapter-topics.njk) uses that index
-to display topic links and other chapters sharing a topic. It deduplicates
-those other chapters by URL, but it does not collapse repeated topic entries
-in the current chapter into one topic row.
+to display one link per topic, deduplicated by topic URL. Multiple references
+within the chapter do not create repeated topic rows, and other chapters
+sharing the topic are not listed in this block.
 
 ## Authoritative versus derived data
 
@@ -230,10 +230,6 @@ stale. Editing generated fields cannot repair a bad authored reference.
   experimental `bookInfo` fields, but navigation does not use them as a
   repository-wide taxonomy. Book order and chapter parent labels also
   appear in multiple source locations.
-- **Relationship indexing can become expensive.** For every resolved entry,
-  reverse-index construction scans all entries to find other chapters in the
-  same topic. This is quadratic in reference count, although the measured
-  current build completed in about two seconds.
 - **Build success is not a quality guarantee.** The configured test script
   now covers reference relationships and synchronization, but does not validate
   the entire content corpus. Unresolved references deliberately warn instead

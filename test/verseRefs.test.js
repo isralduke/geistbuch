@@ -128,6 +128,7 @@ test("chapter indexing includes both endpoints independently and preserves ordin
   t.mock.method(console, "warn", () => {});
   let chapterTopics;
   require("../.eleventy.js")({
+    addDataExtension() {},
     addFilter() {},
     addPassthroughCopy() {},
     addCollection(name, callback) {
@@ -143,6 +144,7 @@ test("chapter indexing includes both endpoints independently and preserves ordin
       verses: [
         { ref: "Luke 19", targets: [{ ref: "Jeremiah 7:11" }] },
         { ref: "Matthew 8:4", targets: [{ ref: "Psalm 110:1" }] },
+        { ref: "Matthew 8:5", targets: [{ ref: "Matthew 8:4" }] },
         "Leviticus 14:3",
       ],
     },
@@ -161,4 +163,31 @@ test("chapter indexing includes both endpoints independently and preserves ordin
   ]);
   assert.equal(index["/books/24-jeremiah/07/"][0].verseUrl, "/books/24-jeremiah/07/#7:11");
   assert.equal(index["/books/40-matthew/08/"][0].topicUrl, topic.url);
+  assert.equal(index["/books/40-matthew/08/"].length, 1);
+});
+
+test("YAML and YML global data files are available to templates", async t => {
+  const { default: Eleventy } = await import("@11ty/eleventy");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geistbuch-yaml-data-"));
+  const dataDir = path.join(dir, "_data");
+  fs.mkdirSync(dataDir);
+  const yamlFile = path.join(dataDir, "info.yaml");
+  const ymlFile = path.join(dataDir, "more.yml");
+  const template = path.join(dir, "index.njk");
+  t.after(() => {
+    for (const file of [yamlFile, ymlFile, template]) fs.unlinkSync(file);
+    fs.rmdirSync(dataDir);
+    fs.rmdirSync(dir);
+  });
+  fs.writeFileSync(yamlFile, "section:\n  title: Topics in this chapter\nenabled: true\n");
+  fs.writeFileSync(ymlFile, "items:\n  - first\n  - second\n");
+  fs.writeFileSync(template, "{{ info.section.title }}|{{ info.enabled }}|{{ more.items | join(',') }}");
+  const eleventy = new Eleventy(dir, path.join(dir, "_output"), {
+    source: "cli",
+    configPath: path.resolve(__dirname, "../.eleventy.js"),
+    quietMode: true,
+  });
+  const pages = await eleventy.toJSON();
+  assert.equal(pages.length, 1);
+  assert.equal(pages[0].content, "Topics in this chapter|true|first,second");
 });
