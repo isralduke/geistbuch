@@ -1,4 +1,5 @@
 ---
+uuid: a4e1adf4-da82-4963-bbe1-37eafcd24278
 title: Rapture
 verses:
   - key_verses: []
@@ -67,8 +68,10 @@ verses:
         note: we’re not here
         file: 52-thessalonians-1/05
         fragment: '5:11'
-      - ref: 2 Peter 3
+      - ref: 2 Peter 3:10
         note: ''
+        file: 61-peter-2/03
+        fragment: '3:10'
       - ref: Revelation 1:7
         note: Returning in the clouds
         file: 66-revelation/01
@@ -81,8 +84,8 @@ verses:
         note: God raptures the two witnesses after they have been killed and resurrected
         file: 66-revelation/11
         fragment: '11:12'
-      - ref: Refer to Day of The Lord Second Coming
-        note: ''
 ---
 
 The English word “Rapture” never used but is inferred from objective statements by Jesus and Paul. The Greek for “caught up” is *harpagēsometha* (ἁρπαγησόμεθα), from *harpazō* = to seize or snatch away. The Latin translation uses *rapiemur*, from which “rapture” derives.
+
+Refer also to [Day of The Lord Second Coming](/topics/day-of-the-lord-second-coming)

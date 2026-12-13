@@ -1,4 +1,5 @@
 ---
+uuid: 349bb733-2e4b-4fb4-a267-0581f2b1bff7
 title: Assembled Armies Against Jerusalem
 verses:
   - key_verses: []

@@ -1,18 +1,29 @@
 ---
+uuid: 7e1b6419-ffa3-4252-9d69-78da2076fdfe
 title: If God Is for Me Who Can Be Against Me?
 verses:
   - key_verses: []
   - all_verses:
-      - ref: Psalm 35:3
+      - ref: Psalms 35:3
         note: ''
-      - ref: Psalm 56:11
+        file: 19-psalms/035
+        fragment: '35:3'
+      - ref: Psalms 56:11
         note: ''
-      - ref: Psalm 62
+        file: 19-psalms/056
+        fragment: '56:11'
+      - ref: Psalms 62:1–12
         note: ''
-      - ref: Psalm 64:1–10
+        file: 19-psalms/062
+        fragment: '62:1'
+      - ref: Psalms 64:1–10
         note: ''
-      - ref: Psalm 118
+        file: 19-psalms/064
+        fragment: '64:1'
+      - ref: Psalms 118:1–29
         note: ''
+        file: 19-psalms/118
+        fragment: '118:1'
       - ref: Isaiah 43:11
         note: No deliverer but me says God
         file: 23-isaiah/43

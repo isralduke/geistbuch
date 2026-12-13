@@ -1,4 +1,5 @@
 ---
+uuid: 880673d1-b317-416f-ab2c-dad3996afe4a
 title: Disobedience Brings Curses
 verses:
   - key_verses: []

@@ -1,4 +1,5 @@
 ---
+uuid: 9a777861-f7a5-4430-808d-4afba711a663
 title: God Disciplines Us
 verses:
   - key_verses: []

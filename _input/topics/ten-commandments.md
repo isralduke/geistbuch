@@ -1,4 +1,5 @@
 ---
+uuid: f5bf73f0-9e81-46bb-9108-ebaf7397d620
 title: Ten Commandments
 verses:
   - key_verses: []

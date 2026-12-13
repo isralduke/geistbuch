@@ -1,4 +1,5 @@
 ---
+uuid: 04530fc5-30f9-4fa9-a394-1c6fa3186353
 title: Law of the Medes and Persians
 verses:
   - key_verses: []
@@ -55,8 +56,6 @@ verses:
         note: Daniel’s accusers pressure King Darius to enforce the law they tricked him into writing
         file: 27-daniel/06
         fragment: '6:15'
-      - ref: Daniel 27
-        note: ''
 ---
 
 Several times it was mentioned that the laws of the Medes and Persians could not be changed. An example of this was Daniel’s accusers trying to set him up for a fall. Let it also be known that the [God of Irony](/topics/god-of-irony) is defeated by nothing.

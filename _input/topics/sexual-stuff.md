@@ -1,4 +1,5 @@
 ---
+uuid: d27efd24-43f6-4c4d-998f-921b596ed4b1
 title: Sexual Stuff
 verses:
   - key_verses: []
@@ -123,12 +124,18 @@ verses:
         note: wisdom advocates for fleeing sexual lures
         file: 20-proverbs/02
         fragment: '2:16'
-      - ref: Proverbs 5
+      - ref: Proverbs 5:1–23
         note: consequences of sexual immorality
-      - ref: Proverbs 6
-        note: ''
-      - ref: Proverbs 7
-        note: the lure and consequences of sexual immorality
+        file: 20-proverbs/05
+        fragment: '5:1'
+      - ref: Proverbs 6:23–35
+        note: consequences of sexual immorality and adultery
+        file: 20-proverbs/06
+        fragment: '6:23'
+      - ref: Proverbs 7:1–27
+        note: the lure and consequences of following someone’s invitation to sexual immorality
+        file: 20-proverbs/07
+        fragment: '7:1'
       - ref: Proverbs 23:26–28
         note: Prostitutes bring downfall
         file: 20-proverbs/23
@@ -145,8 +152,10 @@ verses:
         note: ''
         file: 22-song-of-songs/01
         fragment: '1:12'
-      - ref: Song of Songs
+      - ref: Song of Songs 1:1
         note: ''
+        file: 22-song-of-songs/01
+        fragment: '1:1'
       - ref: Song of Songs 3:5
         note: Don’t awaken love until it is ready
         file: 22-song-of-songs/03

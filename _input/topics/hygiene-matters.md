@@ -1,32 +1,25 @@
 ---
+uuid: 8baa25d1-fb49-45f1-8f00-f923b0c0f412
 title: Hygiene Matters
 verses:
   - key_verses: []
   - all_verses:
-      - ref: Exodus 11:1–47
+      - ref: Leviticus 11:1–47
         note: ''
-        file: 02-exodus/11
+        file: 03-leviticus/11
         fragment: '11:1'
-      - ref: Exodus 13:1–59
+      - ref: Leviticus 13:1–59
         note: ''
-        file: 02-exodus/13
+        file: 03-leviticus/13
         fragment: '13:1'
-      - ref: Exodus 14:33–47
+      - ref: Leviticus 14:33–47
         note: ''
-        file: 02-exodus/14
+        file: 03-leviticus/14
         fragment: '14:33'
-      - ref: Exodus 15:1–30
+      - ref: Leviticus 15:1–30
         note: ''
-        file: 02-exodus/15
+        file: 03-leviticus/15
         fragment: '15:1'
-      - ref: Leviticus 12
-        note: ''
-      - ref: Leviticus 13
-        note: ''
-      - ref: Leviticus 14
-        note: ''
-      - ref: Leviticus 15
-        note: discharges
       - ref: Numbers 5:1–4
         note: ''
         file: 04-numbers/05

@@ -1,4 +1,5 @@
 ---
+uuid: 18333d9b-21d4-4090-876b-662628a11e88
 title: Advocate
 verses:
   - key_verses: []
@@ -39,8 +40,10 @@ verses:
         note: God sought for there to be a godly advocate for people
         file: 24-jeremiah/05
         fragment: '5:1'
-      - ref: Ezekiel 14
+      - ref: Ezekiel 14:12–23
         note: Lands and people so evil no advocates could intervene on their behalf
+        file: 26-ezekiel/14
+        fragment: '14:12'
       - ref: 1 Timothy 2:1-8
         note: Jesus Christ is the only advocate between God and humanity
         file: 54-timothy-1/02

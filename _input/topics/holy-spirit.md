@@ -1,4 +1,5 @@
 ---
+uuid: 90b66edd-9796-4cdb-b294-bfb1fd968b23
 title: Holy Spirit
 verses:
   - key_verses:
@@ -499,8 +500,10 @@ verses:
         note: enables Paul’s endurance
         file: 47-corinthians-2/06
         fragment: '6:6'
-      - ref: 2 Corinthians 15:13
+      - ref: 2 Corinthians 13:13
         note: Paul wishes the fellowship of the Holy Spirit on the Corinthians
+        file: 47-corinthians-2/13
+        fragment: '13:13'
       - ref: Galatians 3:2
         note: Holy Spirit received by believing
         file: 48-galatians/03

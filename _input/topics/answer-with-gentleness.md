@@ -1,4 +1,5 @@
 ---
+uuid: 17a89150-c820-4ae8-86fc-e7e329fd73dd
 title: Answer with Gentleness and Respect
 verses:
   - key_verses: []

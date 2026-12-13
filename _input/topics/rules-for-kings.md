@@ -1,4 +1,5 @@
 ---
+uuid: 6d200ce5-d93f-49a8-ad48-2b9468939597
 title: Rules for Kings
 verses:
   - key_verses: []
@@ -67,8 +68,10 @@ verses:
         note: Kings should avoid strong drink
         file: 20-proverbs/31
         fragment: '31:4'
-      - ref: Ecclesiates 2:9
+      - ref: Ecclesiastes 2:9
         note: Solomon amassed wealth
+        file: 21-ecclesiastes/02
+        fragment: '2:9'
       - ref: Ecclesiastes 10:17
         note: Feast at the proper time
         file: 21-ecclesiastes/10
@@ -77,8 +80,10 @@ verses:
         note: God establishes rules for kings to pursue justice
         file: 26-ezekiel/45
         fragment: '45:1'
-      - ref: Ezekiel 46:!6–18
+      - ref: Ezekiel 46:16–18
         note: Kings will not take property from the people
+        file: 26-ezekiel/46
+        fragment: '46:16'
       - ref: Micah 6:1-16
         note: God enumerates sins against Him and people in the kingdom and then ends it by saying they following the policies of morally corrupt kings Ahab and Omri
         file: 33-micah/06

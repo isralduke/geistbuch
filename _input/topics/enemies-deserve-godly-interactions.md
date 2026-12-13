@@ -1,4 +1,5 @@
 ---
+uuid: 2d9526a3-7639-482f-a37a-d75dcef87219
 title: Enemies Deserve Godly Interactions
 verses:
   - key_verses: []

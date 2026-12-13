@@ -166,6 +166,88 @@ test("chapter indexing includes both endpoints independently and preserves ordin
   assert.equal(index["/books/40-matthew/08/"].length, 1);
 });
 
+test("chapter navigation preserves book boundaries and numeric chapter order", async t => {
+  const nunjucks = require("nunjucks");
+  const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader(
+    path.resolve(__dirname, "../_input/_includes")
+  ));
+  require("../.eleventy.js")({
+    addDataExtension() {},
+    addFilter(name, callback) { environment.addFilter(name, callback); },
+    addPassthroughCopy() {},
+    addCollection() {},
+  });
+
+  function navigation(folder, chapter) {
+    const dir = path.resolve(__dirname, "../_input/books", folder);
+    const metadata = JSON.parse(fs.readFileSync(path.join(dir, `${folder}.json`), "utf8"));
+    const base = `/books/${folder}/`;
+    const index = {
+      url: base,
+      data: matter(fs.readFileSync(path.join(dir, "index.md"), "utf8")).data,
+    };
+    const chapters = fs.readdirSync(dir)
+      .filter(file => /^\d+\.md$/.test(file))
+      .sort((a, b) => parseInt(b, 10) - parseInt(a, 10))
+      .map(file => ({
+        url: `${base}${file.slice(0, -3)}/`,
+        data: {
+          ...metadata,
+          ...matter(fs.readFileSync(path.join(dir, file), "utf8")).data,
+        },
+      }));
+    const html = environment.render("chapter-navigation.njk", {
+      tags: [metadata.tags],
+      collections: { [metadata.tags]: [...chapters, index] },
+      page: { url: `${base}${chapter}/` },
+    });
+    assert.match(html, /class="navigation chapter-navigation"/);
+    return [...html.matchAll(/<a\s+([^>]+)>([\s\S]*?)<\/a>/g)].map(([, attrs, content]) => ({
+      href: attrs.match(/href="([^"]+)"/)?.[1],
+      rel: attrs.match(/rel="([^"]+)"/)?.[1],
+      label: content.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(),
+    }));
+  }
+
+  await t.test("first chapter links back to its book index and forward to chapter 2", () => {
+    assert.deepEqual(navigation("01-genesis", "01"), [
+      { href: "/books/01-genesis/", rel: "prev", label: "\u2190 Genesis" },
+      { href: "/books/01-genesis/02/", rel: "next", label: "Chapter 2 \u2192" },
+    ]);
+  });
+
+  await t.test("last chapter has only a previous-chapter link", () => {
+    assert.deepEqual(navigation("01-genesis", "50"), [
+      { href: "/books/01-genesis/49/", rel: "prev", label: "\u2190 Chapter 49" },
+    ]);
+  });
+
+  await t.test("numeric book titles are excluded before sorting chapters", () => {
+    assert.deepEqual(navigation("09-samuel-1", "01"), [
+      { href: "/books/09-samuel-1/", rel: "prev", label: "\u2190 1 Samuel" },
+      { href: "/books/09-samuel-1/02/", rel: "next", label: "Chapter 2 \u2192" },
+    ]);
+    assert.deepEqual(navigation("09-samuel-1", "02"), [
+      { href: "/books/09-samuel-1/01/", rel: "prev", label: "\u2190 Chapter 1" },
+      { href: "/books/09-samuel-1/03/", rel: "next", label: "Chapter 3 \u2192" },
+    ]);
+  });
+
+  await t.test("single-chapter books link only to their own index", () => {
+    for (const [folder, title] of [
+      ["31-obadiah", "Obadiah"],
+      ["57-philemon", "Philemon"],
+      ["63-john-2", "2 John"],
+      ["64-john-3", "3 John"],
+      ["65-jude", "Jude"],
+    ]) {
+      assert.deepEqual(navigation(folder, "01"), [
+        { href: `/books/${folder}/`, rel: "prev", label: `\u2190 ${title}` },
+      ], title);
+    }
+  });
+});
+
 test("YAML and YML global data files are available to templates", async t => {
   const { default: Eleventy } = await import("@11ty/eleventy");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geistbuch-yaml-data-"));

@@ -1,4 +1,5 @@
 ---
+uuid: 5fbb133b-3752-4240-91ce-72ab3ee5008a
 title: Hardened Hearts
 verses:
   - key_verses: []

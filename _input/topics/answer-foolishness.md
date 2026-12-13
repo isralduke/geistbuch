@@ -1,4 +1,5 @@
 ---
+uuid: 442335cb-8790-4d09-abed-5fed03e2ef1f
 title: Answer Foolishness
 verses:
   - key_verses: []

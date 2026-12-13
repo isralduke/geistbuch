@@ -1,4 +1,5 @@
 ---
+uuid: 9152fed3-96a3-41d3-a05b-1a2cbbd344a3
 title: God Cannot Lie
 verses:
   - key_verses:

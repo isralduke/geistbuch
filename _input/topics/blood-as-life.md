@@ -1,4 +1,5 @@
 ---
+uuid: 075c68cf-1b1c-4f7f-9f27-eb63c073e697
 title: Blood as Life
 verses:
   - key_verses: []

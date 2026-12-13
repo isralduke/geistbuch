@@ -1,4 +1,5 @@
 ---
+uuid: 88709e23-c98a-4943-8145-3da21375efc4
 title: Sin of Sodom
 verses:
   - key_verses: []
@@ -52,13 +53,13 @@ verses:
         file: 24-jeremiah/50
         fragment: '50:40'
       - ref: Lamentations 4:6
-        note: ''
+        note: Sodom used a parallel to Israel’s ruin
         file: 25-lamentations/04
         fragment: '4:6'
-      - ref: ''
-        note: Sodom used a parallel to Israel’s ruin
-      - ref: Ezekiel 14
+      - ref: Ezekiel 14:1–23
         note: Lands and people so evil no advocates could intervene on their behalf
+        file: 26-ezekiel/14
+        fragment: '14:1'
       - ref: Ezekiel 16:44–58
         note: Sodom comparatively less evil to Israel for her unfaithfulness to The Lord
         file: 26-ezekiel/16

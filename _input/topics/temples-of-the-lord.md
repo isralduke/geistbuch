@@ -1,10 +1,13 @@
 ---
+uuid: ce05aa91-387c-4837-a743-57d11ed1f19d
 title: Temples of the Lord
 verses:
   - key_verses: []
   - all_verses:
-      - ref: 2 Samuel 1–17
+      - ref: 2 Samuel 7:1–17
         note: David wanting to build a temple for The Lord
+        file: 10-samuel-2/07
+        fragment: '7:1'
       - ref: Isaiah 66:1
         note: God asking if we really can build Him a temple?
         file: 23-isaiah/66

@@ -1,4 +1,5 @@
 ---
+uuid: 01789186-4f8c-41bd-867d-11f4c09fcd15
 title: God Defines Worship
 verses:
   - key_verses: []

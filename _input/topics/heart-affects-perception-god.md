@@ -1,4 +1,5 @@
 ---
+uuid: 93da96dd-9263-4aa3-9631-b0a78bb1c894
 title: The Heart Affects Perception of God
 verses:
   - key_verses: []
@@ -11,8 +12,6 @@ verses:
         note: Israelites say wrong things about God
         file: 12-kings-2/17
         fragment: '17:9'
-      - ref: Job (latter)
-        note: perverse people see God as perverse
       - ref: Psalms 73:11
         note: Evil people think can see us?
         file: 19-psalms/073

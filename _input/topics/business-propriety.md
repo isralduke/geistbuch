@@ -1,4 +1,5 @@
 ---
+uuid: ebf52b26-3012-490e-8d45-0deccabddfdf
 title: Business Propriety
 verses:
   - key_verses: []
@@ -97,4 +98,4 @@ verses:
         fragment: '6:14'
 ---
 
-Refer also to [Dishonest Scales](/input/topics/dishonest-scales.md).
+Refer also to [Dishonest Scales](/topics/dishonest-scales/).

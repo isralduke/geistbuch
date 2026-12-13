@@ -1,4 +1,5 @@
 ---
+uuid: 383daddf-e1b2-4f9b-b78a-8232c87fd4ba
 title: Church Discipline
 verses:
   - key_verses:

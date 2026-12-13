@@ -1,4 +1,5 @@
 ---
+uuid: b2547f38-ebcb-4c8e-ba91-cf9264fec893
 title: Greed
 verses:
   - key_verses: []

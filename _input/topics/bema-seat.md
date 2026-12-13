@@ -1,4 +1,5 @@
 ---
+uuid: 087c4b55-a7f3-4cfc-8ab8-d53f0db0e2f2
 title: Bema Seat
 verses:
   - key_verses: []

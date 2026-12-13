@@ -4,6 +4,8 @@
 
 The books of the Bible are presented here in the order they exist in the regular printed version. These books are stored in numbered folders, with each chapter's file as a numbered markdown file.
 
+Every Markdown file under `_input/topics`, `_input/books`, and `_input/resources`, including indexes, starts its YAML frontmatter with a unique v4 `uuid`. Generate one when creating a file and preserve it when editing or renaming the file; existing resource UUIDs are used by topic references.
+
 ## Chapter Navigation
 
 Every chapter page has Previous/Next links (`_input/_includes/chapter-navigation.njk`), scoped to within its own book - reading stops at the book boundary rather than continuing into the next book.

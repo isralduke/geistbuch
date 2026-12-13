@@ -1,4 +1,5 @@
 ---
+uuid: 61b6ba8b-c24f-4733-85ae-c522cc7a4eb0
 title: Personal Responsibility
 verses:
   - key_verses: []
@@ -67,8 +68,10 @@ verses:
         note: ''
         file: 18-job/21
         fragment: '21:19'
-      - ref: Psalm 101
+      - ref: Psalms 101:1–8
         note: David describes how his faith instructs his treatment of others
+        file: 19-psalms/101
+        fragment: '101:1'
       - ref: Proverbs 25:26
         note: Don’t give way to the wicked
         file: 20-proverbs/25
@@ -77,8 +80,10 @@ verses:
         note: People pay for their own sins, not others
         file: 24-jeremiah/31
         fragment: '31:30'
-      - ref: Ezekiel 14
+      - ref: Ezekiel 14:12–23
         note: Lands and people so evil that righteous people would only be able to spare themselves
+        file: 26-ezekiel/14
+        fragment: '14:12'
       - ref: Ezekiel 18:5–9
         note: Example of a righteous person who gets God’s favor
         file: 26-ezekiel/18

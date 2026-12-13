@@ -1,4 +1,5 @@
 ---
+uuid: 8ff929c3-07bf-4830-a3ac-f8e461a08328
 title: Turn the Other Cheek
 verses:
   - key_verses: []

@@ -1,4 +1,5 @@
 ---
+uuid: 51c7337c-50f3-4402-a1b7-59c4871d6ed8
 title: All Have Sinned
 verses:
   - key_verses:

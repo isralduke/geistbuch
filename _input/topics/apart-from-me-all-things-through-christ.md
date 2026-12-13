@@ -1,4 +1,5 @@
 ---
+uuid: 4be8b135-0165-41e1-af44-82bb735d30ef
 title: Apart from Me All Things Through Christ
 verses:
   - key_verses: []

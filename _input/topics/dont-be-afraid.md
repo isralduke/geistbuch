@@ -1,4 +1,5 @@
 ---
+uuid: ae72c228-9dbb-43c4-abd8-a0ea1710fd25
 title: Don’t Be Afraid
 verses:
   - key_verses: []

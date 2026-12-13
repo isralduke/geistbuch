@@ -1,4 +1,5 @@
 ---
+uuid: ffd36025-66d1-429b-9b27-aa8e2642573a
 title: Energizing Disobedience
 verses:
   - key_verses: []

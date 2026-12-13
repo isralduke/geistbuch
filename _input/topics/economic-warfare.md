@@ -1,4 +1,5 @@
 ---
+uuid: 0b1bb64a-2683-4908-bcf2-ca976696f3f2
 title: Economic Warfare
 verses:
   - key_verses: []

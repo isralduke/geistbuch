@@ -1,4 +1,5 @@
 ---
+uuid: 37647fea-9a8d-4e72-89c7-99098a59a558
 title: God Owns Everything
 verses:
   - key_verses: []

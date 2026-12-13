@@ -1,4 +1,5 @@
 ---
+uuid: 42455173-ee78-4666-bd6d-e15020bd44e1
 title: Honesty with God
 verses:
   - key_verses: []

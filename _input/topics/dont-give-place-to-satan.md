@@ -1,4 +1,5 @@
 ---
+uuid: e88214b9-6a6d-4b51-bace-9c5c6ebf7f43
 title: Don’t Give Place to Satan
 verses:
   - key_verses: []

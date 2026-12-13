@@ -1,4 +1,5 @@
 ---
+uuid: c34088ff-ba6c-446f-a8a4-fbbc3990f83d
 title: Altars to God
 verses:
   - key_verses: []
@@ -75,8 +76,8 @@ verses:
         note: God instructs David to build an altar for the sin of the census
         file: 13-chronicles-1/21
         fragment: '21:18'
-      - ref: Ezra 3:16
+      - ref: Ezra 3:1–6
         note: Altar rebuilt
         file: 15-ezra/03
-        fragment: '3:16'
+        fragment: '3:1'
 ---

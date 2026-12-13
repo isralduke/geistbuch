@@ -1,4 +1,5 @@
 ---
+uuid: ec2e3bf0-0866-40a3-ad5b-f349b513634a
 title: Potter and Clay
 verses:
   - key_verses: []
@@ -35,10 +36,10 @@ verses:
         note: Judged people likened to broken pottery
         file: 25-lamentations/04
         fragment: '4:2'
-      - ref: Habakkuk
-        note: Habakkuk the prophet questions God’s use of the Babylonians as His instrument of judgement on a disobedient nation
-      - ref: Refer to Zechariah 11:12–13
+      - ref: Zechariah 11:12–13
         note: Thirty pieces of silver for the potter’s field
+        file: 38-zechariah/11
+        fragment: '11:12'
       - ref: Romans 9:21
         note: ''
         file: 45-romans/09

@@ -1,4 +1,5 @@
 ---
+uuid: 7c6b50b1-6ffd-42e4-a236-f159d40881f6
 title: Urim, Thummim, and Ephod
 verses:
   - key_verses: []
@@ -31,10 +32,6 @@ verses:
         note: ''
         file: 09-samuel-1/28
         fragment: '28:6'
-      - ref: 1 Samuel 28:27–28
-        note: ''
-        file: 09-samuel-1/28
-        fragment: '28:27'
       - ref: 2 Samuel 21:1
         note: ''
         file: 10-samuel-2/21

@@ -1,4 +1,5 @@
 ---
+uuid: 1b918ced-81a3-424c-9d0f-597e09e409c7
 title: God as a Logistical Concept
 verses:
   - key_verses: []

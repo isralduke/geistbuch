@@ -1,4 +1,5 @@
 ---
+uuid: 683e8e9e-032b-460a-a4d0-5a596e17eb85
 title: Notable Women
 verses:
   - key_verses: []
@@ -67,16 +68,22 @@ verses:
         note: Jael celebrated for swift action
         file: 07-judges/05
         fragment: '5:24'
-      - ref: Judges 13
+      - ref: Judges 13:1–25
         note: Samson’s mother, angel didn’t appear to her husband
-      - ref: Ruth 1–4
+        file: 07-judges/13
+        fragment: '13:1'
+      - ref: Ruth 1:1
         note: Ruth’s whole story
+        file: 08-ruth/01
+        fragment: '1:1'
       - ref: 1 Samuel 1:1–28
         note: Samuel’s mother Hannah keeps her vow
         file: 09-samuel-1/01
         fragment: '1:1'
-      - ref: 1 Samuel 25
+      - ref: 1 Samuel 25:2–44
         note: Abigail who became David’s wife
+        file: 09-samuel-1/25
+        fragment: '25:2'
       - ref: 1 Kings 17:1-24
         note: Sidonian woman who provided things to Elijah despite her poverty
         file: 11-kings-1/17
@@ -85,7 +92,7 @@ verses:
         note: Widow who asks Elishah for help
         file: 12-kings-2/04
         fragment: '4:1'
-      - ref: 2 Kings 4:8–47
+      - ref: 2 Kings 4:8–37
         note: Sidonian Shunammite woman who provided things to Elishah
         file: 12-kings-2/04
         fragment: '4:8'
@@ -105,10 +112,14 @@ verses:
         note: Huldah the prophetess who helps to lead national repentance
         file: 14-chronicles-2/34
         fragment: '34:22'
-      - ref: Esther 1–10
+      - ref: Esther 1:1
         note: Esther’s whole story
-      - ref: Psalm 68:11
+        file: 17-esther/01
+        fragment: '1:1'
+      - ref: Psalms 68:11
         note: women who spread God’s good news
+        file: 19-psalms/068
+        fragment: '68:11'
       - ref: Proverbs 11:16
         note: Generous woman gains honor
         file: 20-proverbs/11

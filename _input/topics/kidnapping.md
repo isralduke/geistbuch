@@ -1,4 +1,5 @@
 ---
+uuid: d63d0f40-10eb-4f2d-b166-6190a6a54fe8
 title: Kidnapping
 verses:
   - key_verses: []

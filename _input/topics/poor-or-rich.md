@@ -1,4 +1,5 @@
 ---
+uuid: 6728f85b-2383-4bbd-99bf-6852c4ca0ca9
 title: Poor or Rich
 verses:
   - key_verses: []
@@ -111,16 +112,22 @@ verses:
         note: God gives justice to the poor
         file: 18-job/36
         fragment: '36:6'
-      - ref: Psalm 9:18
+      - ref: Psalms 9:18
         note: God doesn’t ignore the needy
-      - ref: Psalm 10:14
+        file: 19-psalms/009
+        fragment: '9:18'
+      - ref: Psalms 10:14
         note: ''
-      - ref: Psalm 41:1
+        file: 19-psalms/010
+        fragment: '10:14'
+      - ref: Psalms 41:1
         note: David extols those who treat the poor well
-      - ref: Psalm 116
+        file: 19-psalms/041
+        fragment: '41:1'
+      - ref: Psalms 146:9
         note: ''
-      - ref: Psalm 146:9
-        note: ''
+        file: 19-psalms/146
+        fragment: '146:9'
       - ref: Proverbs 14:31
         note: Don’t despise or mistreat the poor
         file: 20-proverbs/14
@@ -273,12 +280,22 @@ verses:
         note: God describes some of Israel’s sins against the poor
         file: 30-amos/02
         fragment: '2:8'
-      - ref: Refer to Amos 3:15
+      - ref: Amos 3:15
         note: Rich being punished for their moral corruption
-      - ref: Joel 4:1–3
+        file: 30-amos/03
+        fragment: '3:15'
+      - ref: Amos 4:1–3
         note: People oppressing the poor for their own appetites to be judged
-      - ref: Joel 6:1–7
+        file: 30-amos/04
+        fragment: '4:1'
+      - ref: Joel 3:1–3
+        note: People oppressing the poor for their own appetites to be judged
+        file: 29-joel/03
+        fragment: '3:1'
+      - ref: Amos 6:1–7
         note: Decadent rich blind to their fate
+        file: 30-amos/06
+        fragment: '6:1'
       - ref: Amos 5:12
         note: Extracting wealth from the poor
         file: 30-amos/05
@@ -335,8 +352,10 @@ verses:
         note: giving precedence to the rich over the poor is discrimination and not loving your neighbor as yourself
         file: 59-james/02
         fragment: '2:1'
-      - ref: Refer to James 5:1–6
+      - ref: James 5:1–6
         note: Warning to the rich not to oppress or cheat the workers they owe
+        file: 59-james/05
+        fragment: '5:1'
       - ref: James 1:27
         note: ''
         file: 59-james/01

@@ -1,4 +1,5 @@
 ---
+uuid: d03836ae-e5a4-4bdb-8eea-28a3fa720645
 title: Calling Evil Good
 verses:
   - key_verses: []

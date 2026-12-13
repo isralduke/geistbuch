@@ -1,4 +1,5 @@
 ---
+uuid: 527ba38e-7b99-41c5-b0d7-75f187bef542
 title: Torn Curtain
 verses:
   - key_verses: []
@@ -27,6 +28,8 @@ verses:
         note: template veil torn at moment of Jesus’ death
         file: 42-luke/23
         fragment: '23:45'
-      - ref: Hebrew 9:1–9
+      - ref: Hebrews 9:1–9
         note: reason for temple veil which originated in the desert tabernacle
+        file: 58-hebrews/09
+        fragment: '9:1'
 ---

@@ -1,4 +1,5 @@
 ---
+uuid: 1cd1bee6-26c4-48c9-9f71-50f7389857ce
 title: Prophets and Prophecy
 verses:
   - key_verses:
@@ -6,6 +7,10 @@ verses:
         note: God once spoke through prophets but now through The Son
         file: 58-hebrews/01
         fragment: '1:1'
+      - ref: Deuteronomy 13:1-5
+        note: false prophets and how to discern them when they try to entice you away from The Lord
+        file: 05-deuteronomy/13
+        fragment: '13:1'
       - ref: Deuteronomy 18:9–22
         note: contrasted to occultists, first need of a prophet, prediction?
         file: 05-deuteronomy/18
@@ -143,8 +148,10 @@ verses:
         note: ''
         file: 04-numbers/24
         fragment: '24:15'
-      - ref: Deuteronomy 13
-        note: prophet or one who foretells dreams
+      - ref: Deuteronomy 13:1-5
+        note: false prophets and how to discern them when they try to entice you away from The Lord
+        file: 05-deuteronomy/13
+        fragment: '13:1'
       - ref: Deuteronomy 18:9–22
         note: contrasted to occultists, first need of a prophet, prediction?
         file: 05-deuteronomy/18
@@ -229,14 +236,14 @@ verses:
         note: Gad the prophet advises David and David heeded those words
         file: 09-samuel-1/22
         fragment: '22:5'
-      - ref: 1 Samuel 28
+      - ref: 1 Samuel 28:5–15
         note: Saul consults a medium, Samuel reminds him of the prophecy
+        file: 09-samuel-1/28
+        fragment: '28:5'
       - ref: 2 Samuel 7:2
         note: ''
         file: 10-samuel-2/07
         fragment: '7:2'
-      - ref: 2 Samuel 12
-        note: ''
       - ref: 2 Samuel 12:25
         note: Nathan the prophet informs David of the child Solomon’s name of Jedidiah
         file: 10-samuel-2/12
@@ -293,8 +300,10 @@ verses:
         note: Jehu the prophet announces a king’s downfall because of sin
         file: 11-kings-1/16
         fragment: '16:1'
-      - ref: 1 Kings 17
-        note: Elijah
+      - ref: 1 Kings 17:1–24
+        note: Elijah performs miracles for the widow God appointed to help him
+        file: 11-kings-1/17
+        fragment: '17:1'
       - ref: 1 Kings 18:4
         note: Obadiah rescues prophets from Jezebel, Ahab’s wife
         file: 11-kings-1/18
@@ -311,8 +320,10 @@ verses:
         note: an unknown prophet announces GOD’s deliverance
         file: 11-kings-1/20
         fragment: '20:13'
-      - ref: 1 King 20:22
+      - ref: 1 Kings 20:22
         note: Unknown prophet announces God’s plan to deliver the enemy into Israel’s hand
+        file: 11-kings-1/20
+        fragment: '20:22'
       - ref: 1 Kings 20:35
         note: Unknown prophet announces GOD’s anger for Ahab’s disobedience
         file: 11-kings-1/20
@@ -345,8 +356,10 @@ verses:
         note: Elishah sought to reveal GOD’s help
         file: 12-kings-2/03
         fragment: '3:11'
-      - ref: 2 King 4:1
+      - ref: 2 Kings 4:1
         note: Elisha sought for help by a prophet’s widow
+        file: 12-kings-2/04
+        fragment: '4:1'
       - ref: 2 Kings 4:10
         note: Prominent woman recognizes Elisha as a special prophet and Elisha promises she will conceive
         file: 12-kings-2/04
@@ -471,10 +484,10 @@ verses:
         note: Oded the prophet reminds Asa of how GOD saved and took care of the people in times past
         file: 14-chronicles-2/15
         fragment: '15:8'
-      - ref: 2 Chronicles 16:17
+      - ref: 2 Chronicles 16:7
         note: Hanani the prophet brings GOD’s chastisement for Asa
         file: 14-chronicles-2/16
-        fragment: '16:17'
+        fragment: '16:7'
       - ref: 2 Chronicles 18:6
         note: Jehoshaphat desires to speak to a prophet
         file: 14-chronicles-2/18
@@ -587,10 +600,14 @@ verses:
         note: prophets as tools to nudge people towards obedience
         file: 16-nehemiah/09
         fragment: '9:32'
-      - ref: Psalm 74:9
+      - ref: Psalms 74:9
         note: Prophets indicate outcomes?
-      - ref: Psalm 105:15
+        file: 19-psalms/074
+        fragment: '74:9'
+      - ref: Psalms 105:15
         note: ''
+        file: 19-psalms/105
+        fragment: '105:15'
       - ref: Isaiah 3:2
         note: ''
         file: 23-isaiah/03
@@ -683,8 +700,10 @@ verses:
         note: Prophets who were greedy for dishonest gain
         file: 24-jeremiah/08
         fragment: '8:10'
-      - ref: Jeremiah
+      - ref: Jeremiah 11:18–23
         note: People threaten Jeremiah to stop prophesying
+        file: 24-jeremiah/11
+        fragment: '11:18'
       - ref: Jeremiah 13:13
         note: Prophets filled with stupor
         file: 24-jeremiah/13

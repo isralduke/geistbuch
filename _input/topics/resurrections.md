@@ -1,4 +1,5 @@
 ---
+uuid: 3bff04e1-c3c9-48e3-9fd2-57bc57c2689f
 title: Resurrections
 verses:
   - key_verses: []
@@ -15,8 +16,18 @@ verses:
         note: Jesus resurrects Lazarus
         file: 43-john/11
         fragment: '11:38'
-      - ref: ''
+      - ref: Matthew 9:18–26
         note: Jesus resurrects the temple official’s daughter
+        file: 40-matthew/09
+        fragment: '9:18'
+      - ref: Mark 5:21–43
+        note: Jesus resurrects the temple official’s daughter
+        file: 41-mark/05
+        fragment: '5:21'
+      - ref: Luke 8:40–56
+        note: Jesus resurrects the temple official’s daughter
+        file: 42-luke/08
+        fragment: '8:40'
       - ref: Acts 9:36–43
         note: Peter raises Dorcas
         file: 44-acts/09

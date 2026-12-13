@@ -1,4 +1,5 @@
 ---
+uuid: 6ed17b89-ada4-4033-a8aa-ca98b8ff5846
 title: Cheerful Givers
 verses:
   - key_verses: []

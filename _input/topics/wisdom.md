@@ -1,4 +1,5 @@
 ---
+uuid: 04d08da4-62ee-4ae9-b17a-d1f550a25142
 title: Wisdom
 verses:
   - key_verses:
@@ -31,18 +32,30 @@ verses:
         note: ''
         file: 18-job/38
         fragment: '38:8'
-      - ref: Psalm 110:10
-        note: Fear of The Lord is wisdom
-      - ref: Psalm 119:9
+      - ref: Psalms 119:9
         note: obedience leads to purity
-      - ref: Psalm 136:5
+        file: 19-psalms/119
+        fragment: '119:9'
+      - ref: Psalms 136:5
         note: God used wisdom to make the heaven and stars
-      - ref: Proverbs 1
+        file: 19-psalms/136
+        fragment: '136:5'
+      - ref: Proverbs 1:1–33
         note: Wisdom introduced
-      - ref: Proverbs 2
+        file: 20-proverbs/01
+        fragment: '1:1'
+      - ref: Proverbs 2:1–22
         note: Wisdom’s benefits
-      - ref: Proverbs 4
-        note: Wisdom’s benefits and beginning some actual nuggets of wisdom
+        file: 20-proverbs/02
+        fragment: '2:1'
+      - ref: Proverbs 3:1–35
+        note: Where to use wisdom and its benefits
+        file: 20-proverbs/03
+        fragment: '3:1'
+      - ref: Proverbs 4:1–27
+        note: How to apply wisdom and where it comes from and what it should produce
+        file: 20-proverbs/04
+        fragment: '4:1'
       - ref: Proverbs 8:13
         note: Wisdom’s purpose
         file: 20-proverbs/08
@@ -91,8 +104,10 @@ verses:
         note: one shouldn’t trust their own heart
         file: 20-proverbs/28
         fragment: '28:26'
-      - ref: Ecclesiates 3:11
+      - ref: Ecclesiastes 3:11
         note: Is there a limit to what can be known?
+        file: 21-ecclesiastes/03
+        fragment: '3:11'
       - ref: Ecclesiastes 4:13
         note: Better to be wise than wealthy
         file: 21-ecclesiastes/04

@@ -1,4 +1,5 @@
 ---
+uuid: 7799b82e-e4c6-4bfc-a240-c982e53fdc42
 title: Military Men Recognize God’s Authority
 verses:
   - key_verses: []

@@ -1,4 +1,5 @@
 ---
+uuid: 05b19b25-9504-4b4e-86a4-3441109173d8
 title: Communal Societal Obligations
 verses:
   - key_verses: []

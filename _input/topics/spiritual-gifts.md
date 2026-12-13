@@ -1,10 +1,13 @@
 ---
+uuid: 8e972895-b5c5-40bb-9a06-fc97f051ebc2
 title: Spiritual Gifts
 verses:
   - key_verses: []
   - all_verses:
-      - ref: 1 Corinthians 12
-        note: ''
+      - ref: 1 Corinthians 12:1–31
+        note: Paul describes how spiritual gifts are distributed for the sake of benefitting others
+        file: 46-corinthians-1/12
+        fragment: '12:1'
       - ref: 1 Corinthians 12:27–31
         note: Paul states his ordering of preference among gifts
         file: 46-corinthians-1/12

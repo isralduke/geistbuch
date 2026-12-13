@@ -1,4 +1,5 @@
 ---
+uuid: 88d6c46b-234a-4b34-ad1f-36f01a140af4
 title: Debt Indentured Servitude Slavery
 verses:
   - key_verses:

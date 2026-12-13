@@ -1,4 +1,5 @@
 ---
+uuid: 2cb77fa5-b226-4df2-be9e-46ffbc6b2ed8
 title: Vessels for Noble and Ignoble Use
 verses:
   - key_verses: []

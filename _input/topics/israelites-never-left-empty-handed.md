@@ -1,4 +1,5 @@
 ---
+uuid: b8c5fed6-a18f-42e3-9491-c1afd7b9af09
 title: Israelites Never Left Empty-Handed
 verses:
   - key_verses: []

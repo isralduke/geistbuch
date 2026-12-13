@@ -1,4 +1,5 @@
 ---
+uuid: d622a338-304c-4ca9-bb3b-f746b7869b3b
 title: Strict Expectations for Teachers and Leaders
 verses:
   - key_verses: []

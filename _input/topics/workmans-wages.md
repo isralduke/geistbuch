@@ -1,4 +1,5 @@
 ---
+uuid: 29026929-8029-4104-a502-4505d8823aeb
 title: Workman’s Wages
 verses:
   - key_verses: []

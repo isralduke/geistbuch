@@ -1,4 +1,5 @@
 ---
+uuid: 18fdb402-2890-4783-a570-6e619fd3625f
 title: God Knows Our Needs
 verses:
   - key_verses: []

@@ -1,4 +1,5 @@
 ---
+uuid: 69c263b5-6b91-4a0c-8980-9dc37a55e052
 title: Davids Elite Warriors
 verses:
   - key_verses: []

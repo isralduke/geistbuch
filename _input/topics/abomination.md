@@ -1,4 +1,5 @@
 ---
+uuid: 0ed0ea41-3bb5-44cd-a635-d07e47b4f46a
 title: Abomination
 verses:
   - key_verses: []

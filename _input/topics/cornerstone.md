@@ -1,4 +1,5 @@
 ---
+uuid: a32716c4-fe4b-416a-bbe8-db0e7c5459f4
 title: Cornerstone
 verses:
   - key_verses: []

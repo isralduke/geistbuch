@@ -1,4 +1,5 @@
 ---
+uuid: 275f3940-66c4-42d5-a419-fc2747140d56
 title: Angels
 verses:
   - key_verses:
@@ -163,10 +164,10 @@ verses:
         note: people expected death after seeing an angel
         file: 07-judges/13
         fragment: '13:22'
-      - ref: Judges 13:31
+      - ref: Judges 13:21
         note: Angels only appear for a specific task
         file: 07-judges/13
-        fragment: '13:31'
+        fragment: '13:21'
       - ref: 2 Samuel 14:20
         note: David’s wisdom compared to perceived angelic wisdom
         file: 10-samuel-2/14
@@ -287,10 +288,14 @@ verses:
         note: ''
         file: 19-psalms/088
         fragment: '88:7'
-      - ref: Psalms 91
+      - ref: Psalms 91:11
         note: God using angels to protect His favored ones
-      - ref: Psalms 91
+        file: 19-psalms/091
+        fragment: '91:11'
+      - ref: Psalms 91:11
         note: Messianic reference when Jesus challenged by satan
+        file: 19-psalms/091
+        fragment: '91:11'
       - ref: Psalms 103:21
         note: ''
         file: 19-psalms/103
@@ -351,7 +356,7 @@ verses:
         note: Cherub in The lord’s temple
         file: 26-ezekiel/09
         fragment: '9:3'
-      - ref: Ezekiel 10:1–24
+      - ref: Ezekiel 10:1–22
         note: Cherubim and The Lord’s platform
         file: 26-ezekiel/10
         fragment: '10:1'
@@ -452,17 +457,13 @@ verses:
         file: 38-zechariah/05
         fragment: '5:9'
       - ref: Zechariah 6:4
-        note: ''
+        note: angel explains another vision to Zechariah
         file: 38-zechariah/06
         fragment: '6:4'
       - ref: Zechariah 12:8
         note: angel before the people of Jerusalem being defended by The Lord
         file: 38-zechariah/12
         fragment: '12:8'
-      - ref: Zechariah 12:18
-        note: ''
-        file: 38-zechariah/12
-        fragment: '12:18'
       - ref: Zechariah 14:6
         note: ''
         file: 38-zechariah/14

@@ -1,4 +1,5 @@
 ---
+uuid: 55de3e7c-1f80-4cf9-a37d-067355bd2339
 title: Vows and Oaths
 verses:
   - key_verses: []
@@ -115,18 +116,30 @@ verses:
         note: vows to observe the sabbath and tithe
         file: 16-nehemiah/10
         fragment: '10:31'
-      - ref: Psalm 61:8
+      - ref: Psalms 61:8
         note: David mentions praise and keeping vows
-      - ref: Psalm 89:35
+        file: 19-psalms/061
+        fragment: '61:8'
+      - ref: Psalms 89:35
         note: God vows that David’s line of kings would be forever
-      - ref: Psalm 95:11
+        file: 19-psalms/089
+        fragment: '89:35'
+      - ref: Psalms 95:11
         note: God vows to prevent the disobedient from His rest
-      - ref: Psalm 110:4
+        file: 19-psalms/095
+        fragment: '95:11'
+      - ref: Psalms 110:4
         note: The Lord vowed about a pattern of priests
-      - ref: Psalm 116:14
+        file: 19-psalms/110
+        fragment: '110:4'
+      - ref: Psalms 116:14
         note: Psalmist to keep his vows to God
-      - ref: Psalm 132:2
+        file: 19-psalms/116
+        fragment: '116:14'
+      - ref: Psalms 132:2
         note: David kept his vow about The Lord’s temple
+        file: 19-psalms/132
+        fragment: '132:2'
       - ref: Ecclesiastes 5:1–7
         note: Don’t vow, but repay it if you do
         file: 21-ecclesiastes/05

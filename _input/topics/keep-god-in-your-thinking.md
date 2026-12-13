@@ -1,4 +1,5 @@
 ---
+uuid: c863fb58-12b9-40b3-b58d-1b3154d29e64
 title: Keep God in Your Thinking
 verses:
   - key_verses: []

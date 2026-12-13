@@ -1,4 +1,5 @@
 ---
+uuid: 00c1cf66-fd57-4476-a6ae-5a22a9be4d30
 title: God’s Ways Are Higher Than Our Ways
 verses:
   - key_verses: []
@@ -19,8 +20,6 @@ verses:
         note: My ways and thoughts higher than yours
         file: 23-isaiah/55
         fragment: '55:8'
-      - ref: Ezekiel 55:8–9
-        note: My plans and ways are higher than yours
       - ref: Romans 11:33–36
         note: ''
         file: 45-romans/11

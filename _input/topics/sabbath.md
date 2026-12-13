@@ -1,10 +1,13 @@
 ---
+uuid: a7e6c347-4844-4798-9839-2c26f23592ec
 title: Sabbath
 verses:
   - key_verses: []
   - all_verses:
-      - ref: Genesis
-        note: seventh day God rested
+      - ref: Genesis 2:1–3
+        note: seventh day God rested creating a sabbath precedent
+        file: 01-genesis/02
+        fragment: '2:1'
       - ref: Exodus 16:1–36
         note: manna provision
         file: 02-exodus/16

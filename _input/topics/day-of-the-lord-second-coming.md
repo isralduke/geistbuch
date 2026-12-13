@@ -1,4 +1,5 @@
 ---
+uuid: e4f36334-3a32-4754-9c56-42d31cc38d9b
 title: Day of the Lord Second Coming
 verses:
   - key_verses: []

@@ -1,4 +1,5 @@
 ---
+uuid: a3ca16df-8f3b-4e81-9ba9-3eaeddfc5ca2
 title: Prayer
 verses:
   - key_verses: []
@@ -11,30 +12,54 @@ verses:
         note: Hezekiah cries to the Lord for mercy towards his terminal illness
         file: 12-kings-2/20
         fragment: '20:3'
-      - ref: Psalm 4:1
+      - ref: Psalms 4:1
         note: David asks the Lord to hear him
-      - ref: Psalm 5:3
+        file: 19-psalms/004
+        fragment: '4:1'
+      - ref: Psalms 5:3
         note: David expects the Lord to answer
-      - ref: Psalm 16:8–9
+        file: 19-psalms/005
+        fragment: '5:3'
+      - ref: Psalms 16:8–9
         note: the Lord always by David’s side
-      - ref: Psalm 20:9
+        file: 19-psalms/016
+        fragment: '16:8'
+      - ref: Psalms 20:9
         note: The Lord will answer
-      - ref: Psalm 27:8
+        file: 19-psalms/020
+        fragment: '20:9'
+      - ref: Psalms 27:8
         note: Our hearts tell us to pray per David
-      - ref: Psalm 28:6
+        file: 19-psalms/027
+        fragment: '27:8'
+      - ref: Psalms 28:6
         note: The Lord hears us
-      - ref: Psalm 32:6
+        file: 19-psalms/028
+        fragment: '28:6'
+      - ref: Psalms 32:6
         note: David says pray at every opportunity
-      - ref: Psalm 39:12
+        file: 19-psalms/032
+        fragment: '32:6'
+      - ref: Psalms 39:12
         note: Humility in prayer
-      - ref: Psalm 42:9
+        file: 19-psalms/039
+        fragment: '39:12'
+      - ref: Psalms 42:9
         note: We can express sadness to God and ask Him for understanding
-      - ref: Psalm 54:2
+        file: 19-psalms/042
+        fragment: '42:9'
+      - ref: Psalms 54:2
         note: David asks God to hear his prayer
-      - ref: Psalm 116:6
+        file: 19-psalms/054
+        fragment: '54:2'
+      - ref: Psalms 116:6
         note: The Lord heard my prayer
-      - ref: Psalm 141:2–6
+        file: 19-psalms/116
+        fragment: '116:6'
+      - ref: Psalms 141:2–6
         note: David prays to live obediently
+        file: 19-psalms/141
+        fragment: '141:2'
       - ref: Isaiah 65:24
         note: God speaking about when He hears
         file: 23-isaiah/65

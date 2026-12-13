@@ -1,4 +1,5 @@
 ---
+uuid: 4010afc8-1772-4b93-b0fa-208537e4c67d
 title: Messianic References
 verses:
   - key_verses: []
@@ -43,54 +44,102 @@ verses:
         note: Job offering sacrifices for his friends
         file: 18-job/42
         fragment: '42:7'
-      - ref: Psalm 2:1–2
+      - ref: Psalms 2:1–2
         note: ''
-      - ref: Psalm 8:2
+        file: 19-psalms/002
+        fragment: '2:1'
+      - ref: Psalms 8:2
         note: ''
-      - ref: Psalm 16:10
+        file: 19-psalms/008
+        fragment: '8:2'
+      - ref: Psalms 16:10
         note: about Jesus in the tomb
-      - ref: Psalm 22:1
+        file: 19-psalms/016
+        fragment: '16:10'
+      - ref: Psalms 22:1
         note: ''
-      - ref: Psalm 22:16–18
+        file: 19-psalms/022
+        fragment: '22:1'
+      - ref: Psalms 22:16–18
         note: ''
-      - ref: Psalm 27:12
+        file: 19-psalms/022
+        fragment: '22:16'
+      - ref: Psalms 27:12
         note: ''
-      - ref: Psalm 34:20
+        file: 19-psalms/027
+        fragment: '27:12'
+      - ref: Psalms 34:20
         note: not one of his bones is broken
-      - ref: Psalm 40:6–9
+        file: 19-psalms/034
+        fragment: '34:20'
+      - ref: Psalms 40:6–9
         note: ''
-      - ref: Psalm 41:9
+        file: 19-psalms/040
+        fragment: '40:6'
+      - ref: Psalms 41:9
         note: ''
-      - ref: Psalm 45:17
+        file: 19-psalms/041
+        fragment: '41:9'
+      - ref: Psalms 45:17
         note: ''
-      - ref: Psalm 65:7
+        file: 19-psalms/045
+        fragment: '45:17'
+      - ref: Psalms 65:7
         note: You calm the raging sea, and Jesus calms the storm
-      - ref: Psalm 69:9
+        file: 19-psalms/065
+        fragment: '65:7'
+      - ref: Psalms 69:9
         note: Jesus overturning tables in the temple
-      - ref: Psalm 69:21
+        file: 19-psalms/069
+        fragment: '69:9'
+      - ref: Psalms 69:21
         note: Vinegar to drink
-      - ref: Psalm 77:19
+        file: 19-psalms/069
+        fragment: '69:21'
+      - ref: Psalms 77:19
         note: God walks on the water
-      - ref: Psalm 78:2
+        file: 19-psalms/077
+        fragment: '77:19'
+      - ref: Psalms 78:2
         note: speaking in parables
-      - ref: Psalm 89:5–7
+        file: 19-psalms/078
+        fragment: '78:2'
+      - ref: Psalms 89:5–7
         note: ''
-      - ref: Psalm 89:25
+        file: 19-psalms/089
+        fragment: '89:5'
+      - ref: Psalms 89:25
         note: ''
-      - ref: Psalm 93:5
+        file: 19-psalms/089
+        fragment: '89:25'
+      - ref: Psalms 93:5
         note: ''
-      - ref: Psalm 110:1
+        file: 19-psalms/093
+        fragment: '93:5'
+      - ref: Psalms 110:1
         note: The Lord said to my Lord
-      - ref: Psalm 16:8–11
+        file: 19-psalms/110
+        fragment: '110:1'
+      - ref: Psalms 16:8–11
         note: ''
-      - ref: Psalm 118:22–26
+        file: 19-psalms/016
+        fragment: '16:8'
+      - ref: Psalms 118:22–26
         note: cornerstone
-      - ref: Psalm 118:26
+        file: 19-psalms/118
+        fragment: '118:22'
+      - ref: Psalms 118:26
         note: Blessing on the one who comes in the name of The Lord
-      - ref: Psalm 119:152
+        file: 19-psalms/118
+        fragment: '118:26'
+      - ref: Psalms 119:152
         note: ''
-      - ref: Psalm 146:8
+        file: 19-psalms/119
+        fragment: '119:152'
+      - ref: Psalms 146:8
         note: Heals the bent over
+        file: 19-psalms/146
+        fragment: '146:8'
       - ref: Proverbs 30:4
         note: Who is the ascended and his son?
         file: 20-proverbs/30
@@ -139,8 +188,10 @@ verses:
         note: Jesus described in His beaten condition
         file: 23-isaiah/52
         fragment: '52:13'
-      - ref: Isaiah 53
+      - ref: Isaiah 53:1–12
         note: Called the Jesus chapter in Isaiah
+        file: 23-isaiah/53
+        fragment: '53:1'
       - ref: Isaiah 53:1
         note: ''
         file: 23-isaiah/53
@@ -165,12 +216,14 @@ verses:
         note: counted among rebels
         file: 23-isaiah/53
         fragment: '53:12'
-      - ref: Isaiah 56:37
+      - ref: Isaiah 56:3–7
         note: ''
         file: 23-isaiah/56
-        fragment: '56:37'
-      - ref: Isaiah 57:!4
+        fragment: '56:3'
+      - ref: Isaiah 57:14
         note: ''
+        file: 23-isaiah/57
+        fragment: '57:14'
       - ref: Isaiah 61:1–2
         note: ''
         file: 23-isaiah/61
@@ -215,10 +268,10 @@ verses:
         note: Source of “strike the shepherd” which Jesus fulfilled
         file: 38-zechariah/13
         fragment: '13:7'
-      - ref: Zechariah 13:17
+      - ref: Zechariah 13:7–9
         note: ''
         file: 38-zechariah/13
-        fragment: '13:17'
+        fragment: '13:7'
       - ref: Malachi 3:1
         note: Prophecy of John the Baptist
         file: 39-malachi/03

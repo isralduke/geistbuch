@@ -1,4 +1,5 @@
 ---
+uuid: 34c6d379-d9eb-448c-9a4a-6a3247cb6d27
 title: See the Lord
 verses:
   - key_verses: []
@@ -31,8 +32,10 @@ verses:
         note: Glory of the Lord consumes the initial offering
         file: 03-leviticus/09
         fragment: '9:23'
-      - ref: Number 7:89
+      - ref: Numbers 7:89
         note: God spoke to Moses from above the cover of the ark of testimony
+        file: 04-numbers/07
+        fragment: '7:89'
       - ref: Numbers 12:6–10
         note: God says He shows Himself to Moses
         file: 04-numbers/12
@@ -57,8 +60,10 @@ verses:
         note: Elijah encounters The Lord
         file: 11-kings-1/19
         fragment: '19:11'
-      - ref: Psalm 27:4
+      - ref: Psalms 27:4
         note: David says that seeing The Lord always will be good
+        file: 19-psalms/027
+        fragment: '27:4'
       - ref: Isaiah 6:1
         note: ''
         file: 23-isaiah/06
@@ -75,7 +80,7 @@ verses:
         note: Ezekiel sees The Lord during the tour of how the temple was desecrated by idols
         file: 26-ezekiel/08
         fragment: '8:1'
-      - ref: Ezekiel 10:1–24
+      - ref: Ezekiel 10:1–22
         note: Cherubim and The Lord’s platform
         file: 26-ezekiel/10
         fragment: '10:1'

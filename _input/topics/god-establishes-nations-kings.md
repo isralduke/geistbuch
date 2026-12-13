@@ -1,4 +1,5 @@
 ---
+uuid: e60fe212-a0c1-455a-947c-de79ab860008
 title: God Establishes Nations and Kings
 verses:
   - key_verses:

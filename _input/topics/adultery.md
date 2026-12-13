@@ -1,4 +1,5 @@
 ---
+uuid: c675d8f0-c0ed-449f-bc40-ebae5607bbce
 title: Adultery
 verses:
   - key_verses: []
@@ -43,16 +44,22 @@ verses:
         note: God says He is despised by David committing adultery with Uriah’s wife
         file: 10-samuel-2/12
         fragment: '12:10'
-      - ref: Proverbs 2
+      - ref: Proverbs 2:1–22
         note: consequences of adultery and sexual immorality
-      - ref: Proverbs 5
+        file: 20-proverbs/02
+        fragment: '2:1'
+      - ref: Proverbs 5:1–23
         note: ''
+        file: 20-proverbs/05
+        fragment: '5:1'
       - ref: Proverbs 6:24-35
         note: Consequences of adultery
         file: 20-proverbs/06
         fragment: '6:24'
-      - ref: Proverbs 7
+      - ref: Proverbs 7:1–27
         note: Consequences of adultery
+        file: 20-proverbs/07
+        fragment: '7:1'
       - ref: Proverbs 22:14
         note: Adulterers have God’s wrath
         file: 20-proverbs/22

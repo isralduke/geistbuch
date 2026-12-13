@@ -1,4 +1,5 @@
 ---
+uuid: db2fdceb-6476-48d3-9a4c-ab9200bd887d
 title: Repentance and Obedience Bring Blessing
 verses:
   - key_verses:
@@ -19,8 +20,10 @@ verses:
         file: 47-corinthians-2/07
         fragment: '7:9'
   - all_verses:
-      - ref: Genesis 20
+      - ref: Genesis 20:1–18
         note: Abimelech obeys God
+        file: 01-genesis/20
+        fragment: '20:1'
       - ref: Exodus 34:24
         note: God will protect your land when you obey
         file: 02-exodus/34
@@ -57,8 +60,6 @@ verses:
         note: ''
         file: 05-deuteronomy/11
         fragment: '11:8'
-      - ref: Deuteronomy 30
-        note: ''
       - ref: Joshua 23:14–16
         note: Joshua reminds the Israelites to obey The Lord
         file: 06-joshua/23
@@ -103,18 +104,30 @@ verses:
         note: Job counts many ways that obeying God blings blessings
         file: 18-job/5
         fragment: '5:8'
-      - ref: Psalm 1
+      - ref: Psalms 1:1–6
         note: ''
-      - ref: Psalm 81
+        file: 19-psalms/001
+        fragment: '1:1'
+      - ref: Psalms 81:1–16
         note: blessings for obedience
-      - ref: Psalm 91
+        file: 19-psalms/081
+        fragment: '81:1'
+      - ref: Psalms 91:1–16
         note: God protecting and favoring His people
-      - ref: Psalm 92
+        file: 19-psalms/091
+        fragment: '91:1'
+      - ref: Psalms 92:1–15
         note: God blessing and protecting the obedient
-      - ref: Psalm 87
+        file: 19-psalms/092
+        fragment: '92:1'
+      - ref: Psalms 87:1–7
         note: Morally upright experience joy
-      - ref: Psalm 144
+        file: 19-psalms/087
+        fragment: '87:1'
+      - ref: Psalms 144:1–15
         note: David describes the blessings enjoyed by an obedient nation
+        file: 19-psalms/144
+        fragment: '144:1'
       - ref: Proverbs 16:7
         note: ''
         file: 20-proverbs/16
@@ -179,8 +192,6 @@ verses:
         note: ''
         file: 26-ezekiel/37
         fragment: '37:27'
-      - ref: Ezekiel 55:7
-        note: The wicked should abandon it
       - ref: Ezekiel 48:11
         note: Zadok’s sons favored because Zadok didn’t stray from The Lord
         file: 26-ezekiel/48
@@ -209,8 +220,10 @@ verses:
         note: Assyrians repent in response to Jonah’s preaching
         file: 32-jonah/03
         fragment: '3:1'
-      - ref: Habukkuk 3:16-19
+      - ref: Habakkuk 3:16-19
         note: Habakkuk trusts in the Lord even when everything else has failed
+        file: 35-habakkuk/03
+        fragment: '3:16'
       - ref: Zephaniah 3:6–20
         note: Repenting comes along with God’s restoration
         file: 36-zephaniah/03

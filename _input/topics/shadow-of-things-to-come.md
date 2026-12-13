@@ -1,4 +1,5 @@
 ---
+uuid: b5ce4d12-a462-419f-88c6-3349c8c14a54
 title: Shadow of Things to Come
 verses:
   - key_verses: []
@@ -7,8 +8,38 @@ verses:
         note: ''
         file: 02-exodus/25
         fragment: '25:10'
-      - ref: Ezekiel
-        note: ''
+      - ref: Ezekiel 40:1–49
+        note: Ezekiel gets a vision of the temple
+        file: 26-ezekiel/40
+        fragment: '40:1'
+      - ref: Ezekiel 41:1–26
+        note: Ezekiel gets a vision of the temple
+        file: 26-ezekiel/41
+        fragment: '41:1'
+      - ref: Ezekiel 42:1–20
+        note: Ezekiel gets a vision of the temple
+        file: 26-ezekiel/42
+        fragment: '42:1'
+      - ref: Ezekiel 43:1–27
+        note: Ezekiel gets a vision of the temple
+        file: 26-ezekiel/43
+        fragment: '43:1'
+      - ref: Ezekiel 44:1–31
+        note: Ezekiel gets a vision of the temple
+        file: 26-ezekiel/44
+        fragment: '44:1'
+      - ref: Ezekiel 45:1–25
+        note: Ezekiel gets a vision of the temple
+        file: 26-ezekiel/45
+        fragment: '45:1'
+      - ref: Ezekiel 46:1–24
+        note: Ezekiel gets a vision of the temple
+        file: 26-ezekiel/46
+        fragment: '46:1'
+      - ref: Ezekiel 47:1–23
+        note: Ezekiel gets a vision of the temple
+        file: 26-ezekiel/47
+        fragment: '47:1'
       - ref: Colossians 2:17
         note: ''
         file: 51-colossians/02

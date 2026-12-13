@@ -1,4 +1,5 @@
 ---
+uuid: 59f3757b-e5fb-4971-b3a1-49dda018e793
 title: Parable of the Good Seed
 verses:
   - key_verses: []
@@ -105,5 +106,5 @@ verses:
         fragment: '1:9'
 ---
 
-Refer also to [Can’t Lose Salvation](/topics/cant-lose-salvation)
-Refer also to [Faith Proof](/topics/faith-proof)
+Refer also to [Can’t Lose Salvation](/topics/cant-lose-salvation/)
+Refer also to [Faith Proof](/topics/faith-proof/)

@@ -1,4 +1,5 @@
 ---
+uuid: 466aa555-853d-45e1-a033-bef27e76d675
 title: Wicked as Ransom
 verses:
   - key_verses: []

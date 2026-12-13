@@ -1,4 +1,5 @@
 ---
+uuid: 88b134c6-57d3-41db-b372-a013d9c7fd88
 title: Strange Fire
 verses:
   - key_verses: []
@@ -23,8 +24,10 @@ verses:
         note: The people don’t follow God’s established methods for offering sacrifices
         file: 28-hosea/08
         fragment: '8:13'
-      - ref: Malachi 1
+      - ref: Malachi 1:10–14
         note: ''
+        file: 39-malachi/01
+        fragment: '1:10'
 ---
 
 Refer also to [God Defines Worship](/topics/god-defines-worship).

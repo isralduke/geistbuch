@@ -1,4 +1,5 @@
 ---
+uuid: ab441acd-695c-45b1-841c-b5794e48ab38
 title: Land and Real Estate Grants and Purchases
 verses:
   - key_verses: []
@@ -43,8 +44,10 @@ verses:
         note: God again promises the land to Israel
         file: 01-genesis/35
         fragment: '35:12'
-      - ref: Genesis 40
+      - ref: Genesis 40:15
         note: Joseph describes Canaan as the land of the Hebrews
+        file: 01-genesis/40
+        fragment: '40:15'
       - ref: Genesis 49:29–32
         note: Israel references the tomb of his fathers
         file: 01-genesis/49
@@ -65,10 +68,14 @@ verses:
         note: God telling Moses of the land He intends to give Israel
         file: 02-exodus/06
         fragment: '6:1'
-      - ref: Leviticus 25
+      - ref: Leviticus 25:16
         note: perpetual land rights and one never lost an income-producing asset
-      - ref: Leviticus 25
+        file: 03-leviticus/25
+        fragment: '25:16'
+      - ref: Leviticus 25:29
         note: real estate buyers got a year of protection from buyer’s remorse
+        file: 03-leviticus/25
+        fragment: '25:29'
       - ref: Numbers 27:1–11
         note: Women given property rights
         file: 04-numbers/27
@@ -81,14 +88,26 @@ verses:
         note: Boundaries for the nation of Israel
         file: 04-numbers/34
         fragment: '34:1'
-      - ref: Numbers 36
+      - ref: Numbers 36:1–13
         note: Women given property rights
-      - ref: Numbers 36
+        file: 04-numbers/36
+        fragment: '36:1'
+      - ref: Numbers 36:1–13
         note: Land for a tribe perpetually belongs to that tribe and ownership can never be transferred away
-      - ref: Deuteronomy 2
-        note: ''
-      - ref: Deuteronomy 3
-        note: ''
+        file: 04-numbers/36
+        fragment: '36:1'
+      - ref: Deuteronomy 2:24
+        note: Sihon’s land given to them
+        file: 05-deuteronomy/02
+        fragment: '2:24'
+      - ref: Deuteronomy 2:26–37
+        note: King Sihon’s land given to them
+        file: 05-deuteronomy/02
+        fragment: '2:26'
+      - ref: Deuteronomy 3:2
+        note: King Og’s land given to them
+        file: 05-deuteronomy/03
+        fragment: '3:2'
       - ref: Deuteronomy 4:37–38
         note: installing Israelites
         file: 05-deuteronomy/04
@@ -101,8 +120,10 @@ verses:
         note: Ammonite king tries to claim land given to the Israelites
         file: 07-judges/11
         fragment: '11:12'
-      - ref: Psalm 105:8–11
+      - ref: Psalms 105:8–11
         note: ''
+        file: 19-psalms/105
+        fragment: '105:8'
       - ref: Nehemiah 2:20
         note: Nehemiah rebukes his critics
         file: 16-nehemiah/02

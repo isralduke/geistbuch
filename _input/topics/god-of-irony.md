@@ -1,4 +1,5 @@
 ---
+uuid: fca3ffd0-dee8-4c79-975f-415f18a11138
 title: God of Irony
 verses:
   - key_verses: []

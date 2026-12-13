@@ -1,4 +1,5 @@
 ---
+uuid: 8a24ec79-637c-4e76-bb1c-f500c57e345a
 title: Lord of the Sabbath
 verses:
   - key_verses: []

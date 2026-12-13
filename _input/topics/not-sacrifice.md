@@ -1,4 +1,5 @@
 ---
+uuid: 706d407e-e9b9-457b-9b60-aa5637e3f9f6
 title: Not Sacrifice
 verses:
   - key_verses: []
@@ -23,8 +24,10 @@ verses:
         note: ''
         file: 09-samuel-1/01
         fragment: '1:21'
-      - ref: 1 Samuel 5–6
-        note: ''
+      - ref: 1 Samuel 6:1–21
+        note: Philistines return the ark of the covenant
+        file: 09-samuel-1/06
+        fragment: '6:1'
       - ref: 1 Samuel 15:22–23
         note: ''
         file: 09-samuel-1/15
@@ -57,16 +60,26 @@ verses:
         note: God gracing people whose hearts wanted to worship but were unable
         file: 14-chronicles-2/30
         fragment: '30:18'
-      - ref: Psalm 40:6
+      - ref: Psalms 40:6
         note: Sacrifice isn’t God’s desire
-      - ref: Psalm 50:9
+        file: 19-psalms/040
+        fragment: '40:6'
+      - ref: Psalms 50:9
         note: ''
-      - ref: Psalm 50:23
+        file: 19-psalms/050
+        fragment: '50:9'
+      - ref: Psalms 50:23
         note: ''
-      - ref: Psalm 51:16–17
+        file: 19-psalms/050
+        fragment: '50:23'
+      - ref: Psalms 51:16–17
         note: David notes God wants obedience and righteousness not sacrifice
-      - ref: Psalm 69:30–31
+        file: 19-psalms/051
+        fragment: '51:16'
+      - ref: Psalms 69:30–31
         note: ''
+        file: 19-psalms/069
+        fragment: '69:30'
       - ref: Proverbs 15:8
         note: Evil peoples’ sacrifices are abhorrent
         file: 20-proverbs/15

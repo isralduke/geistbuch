@@ -1,4 +1,5 @@
 ---
+uuid: 3e8a60d4-5f33-4954-b706-afebf09bdb4c
 title: Bless Those Who Bless You
 verses:
   - key_verses: []

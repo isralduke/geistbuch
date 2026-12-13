@@ -1,4 +1,5 @@
 ---
+uuid: db8897d0-4755-4919-a460-1326ae64980c
 title: Justice and Revenge
 verses:
   - key_verses:
@@ -51,8 +52,10 @@ verses:
         note: higher court appeals and obedience to the verdict
         file: 05-deuteronomy/17
         fragment: '17:8'
-      - ref: Deuteronomy 19
+      - ref: Deuteronomy 19:1–21
         note: manslaughter and witnesses
+        file: 05-deuteronomy/19
+        fragment: '19:1'
       - ref: Deuteronomy 21:22–23
         note: disposition of a criminal’s remains
         file: 05-deuteronomy/21
@@ -125,26 +128,46 @@ verses:
         note: God prefers justice
         file: 18-job/37
         fragment: '37:23'
-      - ref: Psalm 9:7–8
+      - ref: Psalms 9:7–8
         note: David mentions God making just decisions for the nations
-      - ref: Psalm 15:5
+        file: 19-psalms/009
+        fragment: '9:7'
+      - ref: Psalms 15:5
         note: don’t take bribes in testimonies
-      - ref: Psalm 35:28
+        file: 19-psalms/015
+        fragment: '15:5'
+      - ref: Psalms 35:28
         note: David will speaks about The Lord’s justice
-      - ref: Psalm 36:1–12
+        file: 19-psalms/035
+        fragment: '35:28'
+      - ref: Psalms 36:1–12
         note: God’s justice will prevail
-      - ref: Psalm 94:7
+        file: 19-psalms/036
+        fragment: '36:1'
+      - ref: Psalms 94:7
         note: God notices the oppressors’ works
-      - ref: Psalm 97:6
+        file: 19-psalms/094
+        fragment: '94:7'
+      - ref: Psalms 97:6
         note: ''
-      - ref: Psalm 98
-        note: ''
-      - ref: Psalm 99:4
+        file: 19-psalms/097
+        fragment: '97:6'
+      - ref: Psalms 98:1–9
+        note: God judges the earth fairly
+        file: 19-psalms/098
+        fragment: '98:1'
+      - ref: Psalms 99:4
         note: A king who loves justice
-      - ref: Psalm 103:6
+        file: 19-psalms/099
+        fragment: '99:4'
+      - ref: Psalms 103:6
         note: ''
-      - ref: Psalm 106:3
+        file: 19-psalms/103
+        fragment: '103:6'
+      - ref: Psalms 106:3
         note: ''
+        file: 19-psalms/106
+        fragment: '106:3'
       - ref: Proverbs 11:1
         note: ''
         file: 20-proverbs/11
@@ -357,14 +380,18 @@ verses:
         note: ''
         file: 28-hosea/12
         fragment: '12:6'
-      - ref: Joel
+      - ref: Joel 1:1–20
         note: The whole book is about God avenging Israel
+        file: 29-joel/01
+        fragment: '1:1'
       - ref: Joel 3:3
         note: God will avenge the child traded into slavery to get a prostitute
         file: 29-joel/03
         fragment: '3:3'
-      - ref: Joel 4:1–3
+      - ref: Joel 3:1–3
         note: People oppressing the poor for their own appetites to be judged
+        file: 29-joel/03
+        fragment: '3:1'
       - ref: Amos 5:12
         note: Extracting wealth from the poor
         file: 30-amos/05

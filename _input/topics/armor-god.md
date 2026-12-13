@@ -1,4 +1,5 @@
 ---
+uuid: 2f53493b-2b46-47ef-a292-6672ce8672bd
 title: Armor of God
 verses:
   - key_verses: []

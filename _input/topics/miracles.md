@@ -1,4 +1,5 @@
 ---
+uuid: 4ce4cee0-4015-46e9-b558-dbd281ed7d72
 title: Miracles
 verses:
   - key_verses: []
@@ -47,16 +48,26 @@ verses:
         note: darkness in Egypt
         file: 02-exodus/10
         fragment: '10:22'
-      - ref: ''
+      - ref: Exodus 14:21–31
         note: Red Sea parts
-      - ref: ''
+        file: 02-exodus/14
+        fragment: '14:21'
+      - ref: Exodus 16:4–15
         note: Manna from heaven
-      - ref: ''
+        file: 02-exodus/16
+        fragment: '16:4'
+      - ref: Joshua 3:14–17
         note: Jordan River parts
-      - ref: ''
+        file: 06-joshua/03
+        fragment: '3:14'
+      - ref: Joshua 6:1–20
         note: Jericho falls
-      - ref: ''
+        file: 06-joshua/06
+        fragment: '6:1'
+      - ref: 1 Kings 18:30–39
         note: GOD consumes Elijah’s water-drenched offering
+        file: 11-kings-1/18
+        fragment: '18:30'
       - ref: Joshua 10:13
         note: Sun stands still; Joshua 10:13
         file: 06-joshua/10
@@ -149,8 +160,10 @@ verses:
         note: Isaiah prays for the shadow to go back ten steps
         file: 12-kings-2/20
         fragment: '20:11'
-      - ref: Psalm 77:19
+      - ref: Psalms 77:19
         note: Jesus walks on water
+        file: 19-psalms/077
+        fragment: '77:19'
       - ref: Ezekiel 37:1–14
         note: God tells Ezekiel to prophesy over the dry bones and bring them to live
         file: 26-ezekiel/37
@@ -175,8 +188,10 @@ verses:
         note: Jesus conception
         file: 40-matthew/01
         fragment: '1:18'
-      - ref: Mathew 4:23
+      - ref: Matthew 4:23
         note: healing
+        file: 40-matthew/04
+        fragment: '4:23'
       - ref: Matthew 8:5–13
         note: ''
         file: 40-matthew/08
@@ -233,8 +248,18 @@ verses:
         note: Jesus calms the storm
         file: 40-matthew/14
         fragment: '14:32'
-      - ref: Matthew 15
-        note: ''
+      - ref: Matthew 15:21–39
+        note: Jesus heals the Canaanite woman’s daughter
+        file: 40-matthew/15
+        fragment: '15:21'
+      - ref: Matthew 15:21–39
+        note: Jesus heals many people
+        file: 40-matthew/15
+        fragment: '15:21'
+      - ref: Matthew 15:21–39
+        note: Jesus feeds the four thousand
+        file: 40-matthew/15
+        fragment: '15:21'
       - ref: Matthew 17:18
         note: ''
         file: 40-matthew/17
@@ -435,8 +460,10 @@ verses:
         note: ''
         file: 44-acts/09
         fragment: '9:34'
-      - ref: Acts 13:9–13:11
+      - ref: Acts 13:9–11
         note: ''
+        file: 44-acts/13
+        fragment: '13:9'
       - ref: Acts 14:3
         note: miracles in service to spreading the Gospel
         file: 44-acts/14
@@ -457,8 +484,12 @@ verses:
         note: Paul heals a young boy
         file: 44-acts/20
         fragment: '20:10'
-      - ref: Acts 28:28–29
-        note: ''
+      - ref: Acts 28:1–6
+        note: Paul survives a viper bite
         file: 44-acts/28
-        fragment: '28:28'
+        fragment: '28:1'
+      - ref: Acts 28:7–10
+        note: Paul heals Publius’s father and others on Malta
+        file: 44-acts/28
+        fragment: '28:7'
 ---

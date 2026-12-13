@@ -1,4 +1,5 @@
 ---
+uuid: 227693f3-e534-4846-b7e7-90577a92e2aa
 title: Stars and Constellations
 verses:
   - key_verses: []
@@ -47,22 +48,38 @@ verses:
         note: ''
         file: 18-job/38
         fragment: '38:31'
-      - ref: Psalm 19:1–6
+      - ref: Psalms 19:1–6
         note: mention of stars as testaments to God’s handiwork
-      - ref: Psalm 33:6
+        file: 19-psalms/019
+        fragment: '19:1'
+      - ref: Psalms 33:6
         note: David mentions that God created stars and the heavens
-      - ref: Psalm 74:16
+        file: 19-psalms/033
+        fragment: '33:6'
+      - ref: Psalms 74:16
         note: God put the sun in place
-      - ref: Psalm 89:36–37
+        file: 19-psalms/074
+        fragment: '74:16'
+      - ref: Psalms 89:36–37
         note: Sun and moon used as symbols are longevity
-      - ref: Psalm 104:19
+        file: 19-psalms/089
+        fragment: '89:36'
+      - ref: Psalms 104:19
         note: God created stars and moon as time-keeping devices
-      - ref: Psalm 137:7–9
+        file: 19-psalms/104
+        fragment: '104:19'
+      - ref: Psalms 137:7–9
         note: God made the stars
-      - ref: Psalm 147:4
+        file: 19-psalms/137
+        fragment: '137:7'
+      - ref: Psalms 147:4
         note: God counts and names the stars
-      - ref: Psalm 148:3
+        file: 19-psalms/147
+        fragment: '147:4'
+      - ref: Psalms 148:3
         note: praise Him stars
+        file: 19-psalms/148
+        fragment: '148:3'
       - ref: 2 Kings 17:16
         note: ''
         file: 12-kings-2/17

@@ -92,8 +92,12 @@ npm run build -- --quiet
 ```
 
 `npm test` runs focused tests for topic reference normalization, directed targets,
-source synchronization, and chapter topic membership. The build check is not a
+source synchronization, chapter topic membership, and chapter navigation
+(first/last chapters, numeric book titles, and single-chapter books). The build check is not a
 complete content or link validator.
+
+It also checks book metadata, expected chapter counts, chapter filenames/titles,
+and exactly one final newline per chapter file.
 
 The analyzed snapshot builds 1,365 HTML pages. It reports 17 unresolved topic
 reference entries, including chapter-only placeholders and nonexistent chapters.

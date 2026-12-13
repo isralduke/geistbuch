@@ -1,4 +1,5 @@
 ---
+uuid: 9cbd8617-25a9-4dd9-a129-a9916189add7
 title: Love God with All Your Heart and Mind and Your Neighbor as Yourself
 verses:
   - key_verses: []
@@ -11,8 +12,10 @@ verses:
         note: ''
         file: 05-deuteronomy/10
         fragment: '10:12'
-      - ref: Psalm 15:1–5
+      - ref: Psalms 15:1–5
         note: ''
+        file: 19-psalms/015
+        fragment: '15:1'
       - ref: Jeremiah 7:1–7
         note: God explains the law in simplified form like Jesus
         file: 24-jeremiah/07

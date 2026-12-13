@@ -1,4 +1,5 @@
 ---
+uuid: 63920152-6c45-441d-abe2-9798f0edd975
 title: Moses Made Allowances
 verses:
   - key_verses: []

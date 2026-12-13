@@ -1,4 +1,5 @@
 ---
+uuid: 0add5777-e20b-4cb9-b4b4-cbae068cd5e4
 title: Worship God Only
 verses:
   - key_verses: []
@@ -11,8 +12,10 @@ verses:
         note: God commands us to have no other gods before Him
         file: 02-exodus/20
         fragment: '20:3'
-      - ref: Psalm 2:7–8
+      - ref: Psalms 2:7–8
         note: ''
+        file: 19-psalms/002
+        fragment: '2:7'
       - ref: Isaiah 8:13
         note: ''
         file: 23-isaiah/08

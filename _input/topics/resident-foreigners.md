@@ -1,4 +1,5 @@
 ---
+uuid: af813de0-5ac4-4172-bad2-8007990b78ea
 title: Resident Foreigners
 verses:
   - key_verses: []
@@ -131,8 +132,10 @@ verses:
         note: ''
         file: 05-deuteronomy/10
         fragment: '10:18'
-      - ref: Deuteronomy 14
+      - ref: Deuteronomy 14:1–29
         note: ''
+        file: 05-deuteronomy/14
+        fragment: '14:1'
       - ref: Deuteronomy 16:11
         note: observing the festival of weeks
         file: 05-deuteronomy/16
@@ -237,8 +240,10 @@ verses:
         note: resident foreigners celebrate with Hezekiah
         file: 14-chronicles-2/30
         fragment: '30:25'
-      - ref: Psalm 119:19
+      - ref: Psalms 119:19
         note: ''
+        file: 19-psalms/119
+        fragment: '119:19'
       - ref: Isaiah 2:6
         note: These seem distinct from the resident foreigners for whom God created space within the Israelites
         file: 23-isaiah/02
@@ -315,8 +320,10 @@ verses:
         note: ''
         file: 42-luke/17
         fragment: '17:18'
-      - ref: Acts 10
+      - ref: Acts 10:1–48
         note: Cornelius invites Peter to his house
+        file: 44-acts/10
+        fragment: '10:1'
       - ref: Romans 1:16–17
         note: Salvation to Jew first and also to Greek
         file: 45-romans/01

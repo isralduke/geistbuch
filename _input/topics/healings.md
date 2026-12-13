@@ -1,4 +1,5 @@
 ---
+uuid: 877a4d56-3978-4305-8f77-af05c6c35625
 title: Healings
 verses:
   - key_verses: []
@@ -95,7 +96,7 @@ verses:
         note: Jesus heals deaf-mute man
         file: 41-mark/07
         fragment: '7:31'
-      - ref: Luke 4:38–29
+      - ref: Luke 4:38–39
         note: Jesus heals Peter’s mother
         file: 42-luke/04
         fragment: '4:38'

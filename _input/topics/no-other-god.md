@@ -1,4 +1,5 @@
 ---
+uuid: ddfcc08f-a5ce-45e4-88fb-d5932948c27d
 title: No Other God
 verses:
   - key_verses: []
@@ -47,12 +48,18 @@ verses:
         note: ''
         file: 03-leviticus/26
         fragment: '26:1'
-      - ref: Psalm 16:4
+      - ref: Psalms 16:4
         note: ''
-      - ref: Psalm 81:9
+        file: 19-psalms/016
+        fragment: '16:4'
+      - ref: Psalms 81:9
         note: first commandment made into a psalm line
-      - ref: Psalm 115:4–8
+        file: 19-psalms/081
+        fragment: '81:9'
+      - ref: Psalms 115:4–8
         note: ''
+        file: 19-psalms/115
+        fragment: '115:4'
       - ref: Isaiah 8:13
         note: ''
         file: 23-isaiah/08
@@ -93,8 +100,10 @@ verses:
         note: Peter didn’t want to be worshipped
         file: 44-acts/10
         fragment: '10:26'
-      - ref: Acts 17
+      - ref: Acts 17:26–29
         note: in Him we have our being
+        file: 44-acts/17
+        fragment: '17:26'
       - ref: Romans 1:18–24
         note: ''
         file: 45-romans/01

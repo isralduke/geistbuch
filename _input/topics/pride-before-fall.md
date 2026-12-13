@@ -1,4 +1,5 @@
 ---
+uuid: 5f5d1487-b9fd-45b4-9404-6b5e0cc2c9f0
 title: Pride Before a Fall
 verses:
   - key_verses: []
@@ -11,12 +12,18 @@ verses:
         note: King Uzziah’s pride
         file: 14-chronicles-2/26
         fragment: '26:16'
-      - ref: Psalm 30:6
+      - ref: Psalms 30:6
         note: David was prideful at times
-      - ref: Psalm 59:12
+        file: 19-psalms/030
+        fragment: '30:6'
+      - ref: Psalms 59:12
         note: David recognizes that a fall comes after pride
-      - ref: Psalm 138:6
+        file: 19-psalms/059
+        fragment: '59:12'
+      - ref: Psalms 138:6
         note: God exalts the lowly
+        file: 19-psalms/138
+        fragment: '138:6'
       - ref: Proverbs 11:2
         note: Pride before a fall
         file: 20-proverbs/11
@@ -97,7 +104,7 @@ verses:
         note: seeking seats of honor
         file: 42-luke/14
         fragment: '14:7'
-      - ref: Luke 18:9–4
+      - ref: Luke 18:9–14
         note: Pharisee contrasted with humble tax collector
         file: 42-luke/18
         fragment: '18:9'

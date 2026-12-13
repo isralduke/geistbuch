@@ -1,16 +1,25 @@
 ---
+uuid: 2ada9e40-829d-4f66-9711-3e7e493a9192
 title: Faith Proof
 verses:
   - key_verses: []
   - all_verses:
-      - ref: Genesis
+      - ref: Genesis 4:4
         note: Abel gave his first fruits
-      - ref: Genesis
+        file: 01-genesis/04
+        fragment: '4:4'
+      - ref: Genesis 5:24
         note: Enoch taken by the Lord
-      - ref: Genesis
+        file: 01-genesis/05
+        fragment: '5:24'
+      - ref: Genesis 6:22
         note: Noah built the ark
-      - ref: Genesis
+        file: 01-genesis/06
+        fragment: '6:22'
+      - ref: Genesis 15:6
         note: Abraham believed. Belief is the first step.
+        file: 01-genesis/15
+        fragment: '15:6'
       - ref: Matthew 3:8
         note: ''
         file: 40-matthew/03
@@ -119,4 +128,4 @@ verses:
 
 Faith is being sure of what one hopes for, that it will happen. Faith is being convinced that the pattern of God’s actions in the past will continue in the future. Faith is being sure that God will do something because we can see what He’s done in the past. The form of God’s next action is unknown, but one is sure His action will continue. Faith is a placeholder for the next instance of God’s actions.
 
-Refer also to [Parable of the Good Seed](/topics/parable-of-the-good-seed)
+Refer also to [Parable of the Good Seed](/topics/parable-good-seed/)

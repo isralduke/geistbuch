@@ -1,4 +1,5 @@
 ---
+uuid: c56f1ff1-7815-4bdf-a09e-e1807274255a
 title: First Fruits
 verses:
   - key_verses: []

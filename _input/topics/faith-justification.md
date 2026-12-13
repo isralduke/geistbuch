@@ -1,4 +1,5 @@
 ---
+uuid: 51717d62-eff1-4692-9a1e-187bb8303ada
 title: Faith Justifies Us
 verses:
   - key_verses:

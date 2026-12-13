@@ -1,4 +1,5 @@
 ---
+uuid: c56e396e-235a-40c3-baa4-f11e7a5cf4f0
 title: Understand the Times
 verses:
   - key_verses: []
