@@ -123,27 +123,27 @@ was run only on a temporary copy.
   `books` data. Move it to computed global data, such as a `_data` file, and reuse
   `books`.
 
-- [ ] **`sortByChapter` sorts a shared collection in place.**
-  [.eleventy.js](.eleventy.js) calls `collection.sort(...)`, and that array is the
-  same `collections[tag]` used by [book.njk](_input/_layouts/book.njk) and
-  [chapter-navigation.njk](_input/_includes/chapter-navigation.njk). Sort a copy
-  instead. The numeric sort is consistent today, so this is a latent risk.
+- [x] **`sortByChapter` sorts a shared collection in place.**
+  [.eleventy.js](.eleventy.js) now sorts a copy with `[...collection].sort(...)`,
+  preserving numeric chapter order without mutating the shared collection used by
+  [book.njk](_input/_layouts/book.njk) and
+  [chapter-navigation.njk](_input/_includes/chapter-navigation.njk).
 
 - [ ] **Previous/next links can point to the first chapter.**
   [chapter-navigation.njk](_input/_includes/chapter-navigation.njk) uses
   `findIndex`, which returns `-1` for a page missing from the collection. The
   next-chapter condition then picks `bookChapters[0]`. Guard against `currentIndex < 0`.
 
-- [ ] **Tag derivation differs between templates.** [book.njk](_input/_layouts/book.njk)
-  uses `tags | first | lower`, while
-  [chapter-navigation.njk](_input/_includes/chapter-navigation.njk) uses `tags[0]`.
-  Folder tags are lowercase, so both work, but they should match.
+- [x] **Tag derivation differs between templates.** [book.njk](_input/_layouts/book.njk)
+  and [chapter-navigation.njk](_input/_includes/chapter-navigation.njk) now both use
+  `tags[0] if tags.length else ""`, preserving the tag's case to match the actual
+  collection name.
 
-- [ ] **Heading slugs are computed in two places.** The `slugify` filter (used by
-  [chapter.njk](_input/_layouts/chapter.njk) for section links) and the inline
-  `addH2Ids` function in [.eleventy.js](.eleventy.js) both build slugs. They agree
-  today: no chapter has an explicit `id=` on an `<h2>`, and no duplicate H2 text was
-  found. An explicit `id` would break section links. Use one slug function.
+- [x] **Heading slugs are computed in two places.**
+  [headings.js](lib/headings.js) now processes chapter headings once, preserving
+  explicit IDs and generating missing IDs without collisions.
+  [chapter.njk](_input/_layouts/chapter.njk) uses the same result for section
+  links and rendered content.
 
 - [ ] **Reference resolution logic is duplicated.** `resolveVerseRef` and
   `resolveVerseRefToFile` in [verseRefs.js](lib/verseRefs.js) each implement book

@@ -4,7 +4,7 @@ layout: _base.njk
 
 {# Get all chapters for this book using the tag from the directory data #}
 {% if tags %}
-  {% set bookTag = tags | first | lower %}
+  {% set bookTag = tags[0] if tags.length else "" %}
   {% set chapters = collections[bookTag] | sortByChapter %}
   
   {% if chapters and chapters.length > 0 %}
