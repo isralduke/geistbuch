@@ -56,6 +56,7 @@ test("chapter filenames, titles, counts, and final newlines match the content sc
       const raw = fs.readFileSync(path.join(dir, file), "utf8");
       const { data } = matter(raw);
       assert.equal(Number(data.title), chapter, `${label}: title must match filename`);
+      assert.equal(Object.hasOwn(data, "parent"), false, `${label}: book identity comes from shared data`);
       assert.match(raw, /[^\r\n]\r?\n$/, `${label}: expected exactly one final newline`);
     }
   }

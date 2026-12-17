@@ -5,21 +5,18 @@ layout: _base.njk
 {# Get all chapters for this book using the tag from the directory data #}
 {% if tags %}
   {% set bookTag = tags[0] if tags.length else "" %}
-  {% set chapters = collections[bookTag] | sortByChapter %}
+  {% set chapters = collections[bookTag] | onlyChapters | sortByChapter %}
   
   {% if chapters and chapters.length > 0 %}
     <nav class="chapter-list" aria-label="Chapters">
-      <h2>{{ chapters.length - 1 }} Chapters</h2>
+      <h2>{{ chapters.length }} Chapters</h2>
       <ol class="chapters">
         {% for chapter in chapters %}
-          {# Skip the book index page itself #}
-          {% if chapter.data.layout != 'book.njk' %}
-            <li>
-              <a href="{{ chapter.url }}">
-                {{ chapter.data.title }}
-              </a>
-            </li>
-          {% endif %}
+          <li>
+            <a href="{{ chapter.url }}">
+              {{ chapter.data.title }}
+            </a>
+          </li>
         {% endfor %}
       </ol>
     </nav>

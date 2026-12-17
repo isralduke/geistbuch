@@ -6,40 +6,33 @@
 	   "Genesis", "1 Samuel") is not a chapter number and would otherwise
 	   corrupt the sort or get mislabeled as a chapter. #}
 	{% set bookChapters = collections[bookTag] | onlyChapters | sortByChapter %}
+	{% set bookIndex = collections[bookTag] | findBookIndex %}
 
-	{% if bookChapters and bookChapters.length > 0 %}
-		{# Find current chapter index #}
-		{% set currentIndex = bookChapters | findIndex(page.url) %}
-		{% set bookIndex = collections[bookTag] | findBookIndex %}
+	{% if bookIndex and bookChapters and bookChapters.length > 0 %}
+		{% set bookPages = [bookIndex].concat(bookChapters) %}
+		{% set currentIndex = bookPages | findIndex(page.url) %}
 
+		{% if currentIndex > 0 %}
 		<nav class="navigation chapter-navigation" aria-label="Chapter Navigation">
 			<ul role="list">
 				<li role="listitem">
-					{% if currentIndex > 0 %}
-						{# Previous chapter link #}
-						{% set prevChapter = bookChapters[currentIndex - 1] %}
+					{% set prevChapter = bookPages[currentIndex - 1] %}
 						<a href="{{ prevChapter.url }}" class="" rel="prev">
-							<span class="nav-title">← Chapter {{ prevChapter.data.title }}</span>
+							<span class="nav-title">← {% if currentIndex == 1 %}{{ prevChapter.data.title }}{% else %}Chapter {{ prevChapter.fileSlug }}{% endif %}</span>
 						</a>
-					{% elif bookIndex %}
-						{# First chapter: previous link goes to the book index,
-						   never mislabeled as a chapter. #}
-						<a href="{{ bookIndex.url }}" class="" rel="prev">
-							<span class="nav-title">← {{ bookIndex.data.title }}</span>
-						</a>
-					{% endif %}
 				</li>
 
 				{# Next chapter link #}
-				{% if currentIndex < bookChapters.length - 1 %}
+				{% if currentIndex < bookPages.length - 1 %}
 				<li role="listitem">
-					{% set nextChapter = bookChapters[currentIndex + 1] %}
+					{% set nextChapter = bookPages[currentIndex + 1] %}
 					<a href="{{ nextChapter.url }}" class="" rel="next">
-						<span class="nav-title">Chapter {{ nextChapter.data.title }}  →</span>
+						<span class="nav-title">Chapter {{ nextChapter.fileSlug }}  →</span>
 					</a>
 				</li>
 				{% endif %}
 			</ul>
 		</nav>
+		{% endif %}
 	{% endif %}
 {% endif %}

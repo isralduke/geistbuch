@@ -394,15 +394,9 @@ verses:
         fragment: '19:18'
 
 resources:
-  - title: Roman Empire Slaves
-    source: PBS
-    link: https://www.pbs.org/empires/romans/empire/slaves_freemen.html
-  - title: Slavery in Roman Empire vs North American Colonies
-    source: UW.edu
-    link: https://sites.uw.edu/gonzalsa/2017/03/17/slavery-in-the-roman-empire-vs-north-american-colonies/
-  - title: What it Was Like to Be a Roman Slave
-    source: Word History Encyclopedia
-    link: https://youtu.be/sRtyTq4PORQ?si=4iLZQF_b_5M4HHvd
+  - uuid: ca5918fb-414e-4c20-99fc-4177e1cd41e9
+  - uuid: 0f16aea3-65c7-4986-a6e3-746a70439f4c
+  - uuid: d6e3488c-7297-47b0-ab98-a092e3f2ba17
 ---
 
 Every seven years debts had to be cancelled. It was to be considered “The Lord’s cancellation of debts.” 

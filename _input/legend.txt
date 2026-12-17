@@ -10,7 +10,8 @@ Every Markdown file under `_input/topics`, `_input/books`, and `_input/resources
 
 Every chapter page has Previous/Next links (`_input/_includes/chapter-navigation.njk`), scoped to within its own book - reading stops at the book boundary rather than continuing into the next book.
 
-- Previous/Next are computed from the book's own chapter collection (its directory-data `tags`), sorted numerically by chapter title. The book's own index page is excluded before sorting - its title (e.g. "Genesis", "1 Samuel") isn't a chapter number, and leaving it in would corrupt the order or get it mislabeled as a chapter.
+- Previous/Next use a book-local list with the book index at position 0, followed by chapters sorted numerically. Chapter positions match their numeric filenames: `01.md` or `001.md` is position 1. The book index is excluded from chapter sorting and prepended afterward, so numeric book titles cannot affect chapter order.
+- Chapter link labels preserve filename padding (for example, "Chapter 01" or "Chapter 001"). A current page missing from the list has no chapter navigation.
 - The first chapter's Previous link goes to the book index instead, labeled with the book's own title (e.g. "← Genesis") - never "← Chapter Genesis".
 - The last chapter of a book has no Next link.
 - A single-chapter book (Philemon, Jude, Obadiah, 2 John, 3 John) gets only the Previous-to-index link, no Next - this falls out of the same logic above with no special-casing needed.
@@ -56,7 +57,7 @@ Supporting resources can be stored individually in `_input/resources/<title-slug
 Each resource has YAML frontmatter containing a stable `uuid`, `title`, external
 `url`, `source`, and optional `note`. Keep the UUID unchanged when renaming a file.
 Topics reference these records using `resources: [{ uuid: "<resource UUID>" }]`.
-Existing inline resource entries in other topics have not yet been migrated.
+Resource details live in these records rather than being repeated inline in topics.
 Resources do not contribute chapter-topic backlinks and are not currently rendered
 by the topic template.
 

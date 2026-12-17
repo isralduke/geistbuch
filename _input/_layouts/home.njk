@@ -4,7 +4,7 @@ layout: _base.njk
 
 {% set bookIndexes = [] %}
 {% for book in collections.all %}
-  {% set isBookIndex = book.inputPath.indexOf('/books/') >= 0 and book.inputPath.indexOf('index.md') >= 0 %}
+  {% set isBookIndex = book.data.layout == "book.njk" %}
   {% if isBookIndex %}
     {% set bookIndexes = (bookIndexes.push(book), bookIndexes) %}
   {% endif %}

@@ -53,7 +53,11 @@ you first adapt the URL handling for subdirectory hosting.
 
 - [Book content](./_input/books/) is organized into numbered book folders,
   each containing a book index, directory-level JSON metadata, and numbered
-  chapter Markdown files.
+  chapter Markdown files. Book titles come from each book's `index.md`; chapters
+  inherit a book tag from directory data, and computed `chapterBook` data supplies
+  the title and folder to templates. Do not repeat the book title in chapter
+  `parent` fields. Verse references still match books by title, so renaming a book
+  also requires updating references that use its old title.
 - [Topics](./_input/topics/) contain a title, verse references, optional notes,
   and optional longform Markdown. Edit `ref` and `note`; the other link fields
   are generated.
@@ -83,6 +87,12 @@ Generating only per-topic link fields does not update chapter `topics` lists;
 a build does not update them either. Review synchronization changes before
 committing. The published site computes its links
 independently during every build, so this is not a prerequisite for running it.
+
+Closing front matter delimiters may appear at end-of-file without a trailing
+newline. Files that cannot be processed are reported as errors and cause a
+nonzero exit status, not an "already up to date" result. If any topic fails,
+chapter backlinks are left untouched to avoid writing an incomplete index.
+Unresolved editorial verse references remain warnings.
 
 ## Validation and known limitations
 

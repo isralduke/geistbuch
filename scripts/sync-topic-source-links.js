@@ -62,10 +62,10 @@ const BOOKS_DIR = path.join(__dirname, "..", "_input", "books");
 // Splits "---\n<frontmatter>\n---\n<body>" so the body - a topic file's
 // human-written content area - is always carried through completely
 // untouched; only ever the frontmatter half is rewritten. Tolerates \r\n
-// line endings - a handful of chapter files use them while most use \n.
+// line endings and a closing delimiter at end-of-file with no trailing newline.
 function splitFrontmatter(raw) {
-  const m = raw.match(/^(---\r?\n[\s\S]*?\r?\n---\r?\n)([\s\S]*)$/);
-  return m ? { header: m[1], body: m[2] } : null;
+  const m = raw.match(/^(---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$))([\s\S]*)$/);
+  return m ? { header: m[1], inner: m[2].replace(/\r\n/g, "\n"), body: m[3] } : null;
 }
 
 // --- 1. Topic file frontmatter: enrich verses: entries ---------------------
@@ -148,19 +148,19 @@ function updateTopicFile(filePath, originalVerses, books) {
   const raw = fs.readFileSync(filePath, "utf8");
   const split = splitFrontmatter(raw);
   if (!split) {
-    console.warn(`Skipping ${filePath}: no frontmatter found`);
-    return false;
+    throw new Error(`Missing or malformed frontmatter in ${filePath}`);
   }
 
-  const innerMatch = split.header.match(/^---\r?\n([\s\S]*)\r?\n---\r?\n$/);
-  if (!innerMatch || !VERSES_KEY_PATTERN.test(innerMatch[1])) return false;
+  if (!VERSES_KEY_PATTERN.test(split.inner)) {
+    throw new Error(`Cannot locate a rewritable verses block in ${filePath}`);
+  }
 
   const versesYaml = buildVersesYaml(enrichVerses(originalVerses, books));
   // Keep the newline the match consumed so keys after verses: stay on their own line.
-  const newInner = innerMatch[1].replace(VERSES_KEY_PATTERN, (match) =>
+  const newInner = split.inner.replace(VERSES_KEY_PATTERN, (match) =>
     versesYaml + (match.endsWith("\n") ? "\n" : "")
   );
-  const newHeader = `---\n${newInner}\n---\n`;
+  const newHeader = `---\n${newInner}\n---${split.header.endsWith("\n") ? "\n" : ""}`;
   if (newHeader === split.header) return false;
 
   // Body (the content area) is carried through exactly as read - never
@@ -208,20 +208,16 @@ function updateChapterFile(filePath, entries) {
   const raw = fs.readFileSync(filePath, "utf8");
   const split = splitFrontmatter(raw);
   if (!split) {
-    console.warn(`Skipping ${filePath}: no frontmatter found`);
-    return false;
+    throw new Error(`Missing or malformed frontmatter in ${filePath}`);
   }
-
-  const innerMatch = split.header.match(/^---\r?\n([\s\S]*)\r?\n---\r?\n$/);
-  if (!innerMatch) return false;
 
   // Nothing to add and no existing generated key to remove - leave the file
   // completely untouched (don't even reconstruct the header, which would
   // needlessly normalize its line endings with zero semantic change).
-  const hadTopicsKey = TOPICS_KEY_PATTERN.test(innerMatch[1]);
+  const hadTopicsKey = TOPICS_KEY_PATTERN.test(split.inner);
   if (!hadTopicsKey && !entries.length) return false;
 
-  let inner = innerMatch[1].replace(TOPICS_KEY_PATTERN, "");
+  let inner = split.inner.replace(TOPICS_KEY_PATTERN, "");
   if (entries.length) {
     inner += buildTopicsKey(entries);
   }
@@ -229,7 +225,7 @@ function updateChapterFile(filePath, entries) {
   // Reassembled with \n regardless of the original style - only taken for
   // chapter files that actually need a topics: key added/changed, which
   // currently excludes every \r\n-styled file (none are topic-referenced).
-  const newHeader = `---\n${inner}\n---\n`;
+  const newHeader = `---\n${inner}\n---${split.header.endsWith("\n") ? "\n" : ""}`;
   if (newHeader === split.header) return false;
 
   fs.writeFileSync(filePath, newHeader + split.body);
@@ -245,6 +241,7 @@ function main() {
     .filter((f) => f.endsWith(".md") && f !== "index.md");
 
   let changed = 0;
+  let failed = 0;
   // chapter file path -> set of "<topic-slug> <chapter>:<verse>" entries
   const chapterTopics = new Map();
 
@@ -253,14 +250,19 @@ function main() {
     const slug = file.replace(/\.md$/, "");
 
     let data;
+    let flatRefs;
     try {
-      ({ data } = matter(fs.readFileSync(filePath, "utf8")));
+      const raw = fs.readFileSync(filePath, "utf8");
+      if (!splitFrontmatter(raw)) {
+        throw new Error(`Missing or malformed frontmatter in ${filePath}`);
+      }
+      ({ data } = matter(raw));
+      flatRefs = flattenVerseReferences(data.verses);
     } catch (err) {
       console.error(`Failed to read ${file}: ${err.message}`);
-      process.exitCode = 1;
+      failed++;
       continue;
     }
-    const flatRefs = flattenVerseReferences(data.verses);
     if (!flatRefs.length) continue;
 
     for (const { ref } of flatRefs) {
@@ -285,8 +287,14 @@ function main() {
       }
     } catch (err) {
       console.error(`Failed on ${file}: ${err.message}`);
-      process.exitCode = 1;
+      failed++;
     }
+  }
+
+  if (failed) {
+    console.error(`Synchronization failed for ${failed} topic file(s); chapter links were not updated.`);
+    process.exitCode = 1;
+    return;
   }
 
   for (const chapterFile of collectChapterFiles(books)) {
@@ -298,11 +306,14 @@ function main() {
       }
     } catch (err) {
       console.error(`Failed on ${chapterFile}: ${err.message}`);
-      process.exitCode = 1;
+      failed++;
     }
   }
 
-  if (!changed && process.exitCode !== 1) {
+  if (failed) {
+    console.error(`Synchronization failed for ${failed} chapter file(s).`);
+    process.exitCode = 1;
+  } else if (!changed) {
     console.log("All topic/chapter links already up to date.");
   }
 }

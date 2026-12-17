@@ -5,12 +5,43 @@ const os = require("node:os");
 const path = require("node:path");
 const matter = require("gray-matter");
 const {
+  resolveVerseRef,
+  resolveVerseRefToFile,
   normalizeVerseEntry,
   flattenVerseGroups,
   flattenVerseReferences,
 } = require("../lib/verseRefs.js");
 const getBooks = require("../_input/_data/books.js");
 const { enrichVerses, updateTopicFile } = require("../scripts/sync-topic-source-links.js");
+
+test("both reference resolvers match book titles regardless of case and surrounding whitespace", () => {
+  const book = { title: " 1 Peter ", tag: "peter-1", folder: "60-peter-1" };
+  const books = [{}, book];
+  const booksDir = path.resolve(__dirname, "../_input/books");
+  const chapter = {
+    url: "/books/60-peter-1/03/",
+    data: { title: "03", layout: "chapter.njk" },
+  };
+  const ref = "  1 pEtEr 3:15  ";
+  const pageResult = resolveVerseRef(ref, books, tag => {
+    assert.equal(tag, book.tag);
+    return [chapter];
+  });
+  const fileResult = resolveVerseRefToFile(ref, books, booksDir);
+
+  assert.strictEqual(pageResult.book, book);
+  assert.strictEqual(fileResult.book, book);
+  assert.equal(pageResult.url, "/books/60-peter-1/03/#3:15");
+  assert.equal(fileResult.filePath, path.join(booksDir, "60-peter-1", "03.md"));
+  assert.equal(fileResult.fragment, "3:15");
+});
+
+test("both reference resolvers preserve the same unknown-book error", () => {
+  const ref = "Unknown 3:15";
+  const expected = new Error('Unknown book "Unknown" in reference "Unknown 3:15"');
+  assert.throws(() => resolveVerseRef(ref, [], () => []), expected);
+  assert.throws(() => resolveVerseRefToFile(ref, [], ""), expected);
+});
 
 test("ordinary entries retain their existing normalized shape", () => {
   assert.deepEqual(normalizeVerseEntry("Matthew 8:4"), {
@@ -124,6 +155,111 @@ test("source synchronization preserves targets, content, grouping, and idempoten
   assert.equal(updateTopicFile(file, updated.data.verses, getBooks()), false);
 });
 
+test("source synchronization accepts LF, CRLF, and frontmatter ending at EOF without changing bodies", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geistbuch-frontmatter-"));
+  const file = path.join(dir, "topic.md");
+  const books = getBooks();
+  try {
+    for (const newline of ["\n", "\r\n"]) {
+      for (const body of [null, "", `${newline}Keep this body.${newline}---${newline}`]) {
+        const ending = body === null ? "" : newline;
+        const raw = ["---", "title: Example", "verses:", "  - Genesis 1:1", "---"].join(newline)
+          + ending + (body ?? "");
+        fs.writeFileSync(file, raw);
+        assert.equal(updateTopicFile(file, matter(raw).data.verses, books), true);
+        const updated = fs.readFileSync(file, "utf8");
+        const boundary = updated.indexOf("\n---", 4) + 4;
+        assert.equal(updated.slice(boundary), ending ? "\n" + body : "");
+        assert.equal(matter(updated).data.verses[0].file, "01-genesis/01");
+        assert.equal(matter(updated).data.verses[0].fragment, "1:1");
+        assert.equal(updateTopicFile(file, matter(updated).data.verses, books), false);
+      }
+    }
+  } finally {
+    fs.unlinkSync(file);
+    fs.rmdirSync(dir);
+  }
+});
+
+test("source synchronization rejects unprocessable topic frontmatter without modifying it", t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geistbuch-invalid-frontmatter-"));
+  const file = path.join(dir, "topic.md");
+  t.after(() => {
+    fs.unlinkSync(file);
+    fs.rmdirSync(dir);
+  });
+  for (const raw of [
+    "No frontmatter here.\n",
+    "---\ntitle: Example\nverses:\n  - Genesis 1:1\n",
+    "---\ntitle: Example\nverses: [Genesis 1:1]\n---\n",
+  ]) {
+    fs.writeFileSync(file, raw);
+    assert.throws(() => updateTopicFile(file, ["Genesis 1:1"], getBooks()), /frontmatter|verses block/);
+    assert.equal(fs.readFileSync(file, "utf8"), raw);
+  }
+});
+
+test("sync CLI handles EOF frontmatter and reports malformed files without removing chapter backlinks", t => {
+  const { spawnSync } = require("node:child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geistbuch-sync-failure-"));
+  const directories = [
+    "scripts", "lib", "_input", "_input/_data", "_input/topics",
+    "_input/books", "_input/books/01-genesis",
+  ];
+  for (const name of directories) fs.mkdirSync(path.join(dir, name));
+  const copies = [
+    "scripts/sync-topic-source-links.js", "lib/verseRefs.js", "_input/_data/books.js",
+  ];
+  const topic = path.join(dir, "_input/topics/example.md");
+  const chapter = path.join(dir, "_input/books/01-genesis/01.md");
+  const index = path.join(dir, "_input/books/01-genesis/index.md");
+  t.after(() => {
+    for (const file of [...copies.map(name => path.join(dir, name)), topic, chapter, index]) {
+      fs.unlinkSync(file);
+    }
+    for (const name of [...directories].reverse()) fs.rmdirSync(path.join(dir, name));
+    fs.rmdirSync(dir);
+  });
+  for (const name of copies) fs.copyFileSync(path.resolve(__dirname, "..", name), path.join(dir, name));
+  fs.writeFileSync(index, "---\ntitle: Genesis\norder: 1\n---\n");
+  const run = () => spawnSync(process.execPath, [path.join(dir, copies[0])], {
+    encoding: "utf8",
+    env: { ...process.env, NODE_PATH: path.resolve(__dirname, "../node_modules") },
+  });
+
+  const validChapter = "---\ntitle: 01\ntopics:\n  - example 1:1\n---\nKeep this chapter.\n";
+  for (const malformed of ["topic", "chapter"]) {
+    fs.writeFileSync(topic, malformed === "topic"
+      ? "---\ntitle: Example\nverses:\n  - Genesis 1:1\n"
+      : "---\ntitle: Example\nverses: []\n---\n");
+    const originalChapter = malformed === "chapter" ? "Missing frontmatter.\n" : validChapter;
+    fs.writeFileSync(chapter, originalChapter);
+    const result = run();
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, /Missing or malformed frontmatter/);
+    assert.match(result.stderr, /Synchronization failed/);
+    assert.doesNotMatch(result.stdout, /already up to date/);
+    assert.equal(fs.readFileSync(chapter, "utf8"), originalChapter);
+    if (malformed === "topic") assert.match(result.stderr, /chapter links were not updated/);
+  }
+
+  fs.writeFileSync(topic, "---\ntitle: Example\nverses:\n  - Genesis 1:1\n---");
+  fs.writeFileSync(chapter, "---\ntitle: 01\n---");
+  const result = run();
+  assert.equal(result.status, 0, result.stderr);
+  const updatedTopic = fs.readFileSync(topic, "utf8");
+  const updatedChapter = fs.readFileSync(chapter, "utf8");
+  assert.equal(matter(updatedTopic).data.verses[0].file, "01-genesis/01");
+  assert.deepEqual(matter(updatedChapter).data.topics, ["example 1:1"]);
+  assert(updatedTopic.endsWith("---"));
+  assert(updatedChapter.endsWith("---"));
+  const repeated = run();
+  assert.equal(repeated.status, 0, repeated.stderr);
+  assert.match(repeated.stdout, /All topic\/chapter links already up to date/);
+  assert.equal(fs.readFileSync(topic, "utf8"), updatedTopic);
+  assert.equal(fs.readFileSync(chapter, "utf8"), updatedChapter);
+});
+
 test("chapter indexing includes both endpoints independently and preserves ordinary membership", t => {
   t.mock.method(console, "warn", () => {});
   let chapterTopics;
@@ -166,14 +302,22 @@ test("chapter indexing includes both endpoints independently and preserves ordin
   assert.equal(index["/books/40-matthew/08/"].length, 1);
 });
 
-test("chapter navigation preserves book boundaries and numeric chapter order", async t => {
+test("chapter navigation places the book index at zero and chapters at their file numbers", async t => {
   const nunjucks = require("nunjucks");
   const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader(
     path.resolve(__dirname, "../_input/_includes")
   ));
   require("../.eleventy.js")({
     addDataExtension() {},
-    addFilter(name, callback) { environment.addFilter(name, callback); },
+    addFilter(name, callback) {
+      environment.addFilter(name, name === "findIndex" ? (pages, url) => {
+        assert.equal(pages[0].data.layout, "book.njk");
+        for (const [position, chapter] of pages.entries()) {
+          if (position > 0) assert.equal(Number(chapter.fileSlug), position);
+        }
+        return callback(pages, url);
+      } : callback);
+    },
     addPassthroughCopy() {},
     addCollection() {},
   });
@@ -190,6 +334,7 @@ test("chapter navigation preserves book boundaries and numeric chapter order", a
       .filter(file => /^\d+\.md$/.test(file))
       .sort((a, b) => parseInt(b, 10) - parseInt(a, 10))
       .map(file => ({
+        fileSlug: file.slice(0, -3),
         url: `${base}${file.slice(0, -3)}/`,
         data: {
           ...metadata,
@@ -201,7 +346,11 @@ test("chapter navigation preserves book boundaries and numeric chapter order", a
       collections: { [metadata.tags]: [...chapters, index] },
       page: { url: `${base}${chapter}/` },
     });
-    assert.match(html, /class="navigation chapter-navigation"/);
+    if (chapters.some(item => item.url === `${base}${chapter}/`)) {
+      assert.match(html, /class="navigation chapter-navigation"/);
+    } else {
+      assert.doesNotMatch(html, /class="navigation chapter-navigation"/);
+    }
     return [...html.matchAll(/<a\s+([^>]+)>([\s\S]*?)<\/a>/g)].map(([, attrs, content]) => ({
       href: attrs.match(/href="([^"]+)"/)?.[1],
       rel: attrs.match(/rel="([^"]+)"/)?.[1],
@@ -212,7 +361,7 @@ test("chapter navigation preserves book boundaries and numeric chapter order", a
   await t.test("first chapter links back to its book index and forward to chapter 2", () => {
     assert.deepEqual(navigation("01-genesis", "01"), [
       { href: "/books/01-genesis/", rel: "prev", label: "\u2190 Genesis" },
-      { href: "/books/01-genesis/02/", rel: "next", label: "Chapter 2 \u2192" },
+      { href: "/books/01-genesis/02/", rel: "next", label: "Chapter 02 \u2192" },
     ]);
   });
 
@@ -225,12 +374,23 @@ test("chapter navigation preserves book boundaries and numeric chapter order", a
   await t.test("numeric book titles are excluded before sorting chapters", () => {
     assert.deepEqual(navigation("09-samuel-1", "01"), [
       { href: "/books/09-samuel-1/", rel: "prev", label: "\u2190 1 Samuel" },
-      { href: "/books/09-samuel-1/02/", rel: "next", label: "Chapter 2 \u2192" },
+      { href: "/books/09-samuel-1/02/", rel: "next", label: "Chapter 02 \u2192" },
     ]);
     assert.deepEqual(navigation("09-samuel-1", "02"), [
-      { href: "/books/09-samuel-1/01/", rel: "prev", label: "\u2190 Chapter 1" },
-      { href: "/books/09-samuel-1/03/", rel: "next", label: "Chapter 3 \u2192" },
+      { href: "/books/09-samuel-1/01/", rel: "prev", label: "\u2190 Chapter 01" },
+      { href: "/books/09-samuel-1/03/", rel: "next", label: "Chapter 03 \u2192" },
     ]);
+  });
+
+  await t.test("three-digit chapter filenames retain their zero padding in link labels", () => {
+    assert.deepEqual(navigation("19-psalms", "002"), [
+      { href: "/books/19-psalms/001/", rel: "prev", label: "\u2190 Chapter 001" },
+      { href: "/books/19-psalms/003/", rel: "next", label: "Chapter 003 \u2192" },
+    ]);
+  });
+
+  await t.test("a current page missing from the collection has no navigation", () => {
+    assert.deepEqual(navigation("01-genesis", "missing"), []);
   });
 
   await t.test("single-chapter books link only to their own index", () => {
