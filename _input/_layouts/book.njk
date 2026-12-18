@@ -16,7 +16,7 @@ layout: _base.njk
         {% for chapter in chapters %}
           <li>
             <a href="{{ chapter.url }}">
-              {{ chapter.data.title }}
+              {{ chapter.data.title | int }}
             </a>
           </li>
         {% endfor %}

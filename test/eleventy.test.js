@@ -29,8 +29,8 @@ test("book pages count and link only chapters, with or without a book index", ()
     const chapterList = html.match(/<nav class="chapter-list"[\s\S]*?<\/nav>/)[0];
     assert.deepEqual([...chapterList.matchAll(/<a href="([^"]+)">\s*([^<]+?)\s*<\/a>/g)]
       .map(([, href, title]) => ({ href, title })), [
-      { href: "/book/01/", title: "01" },
-      { href: "/book/02/", title: "02" },
+      { href: "/book/01/", title: "1" },
+      { href: "/book/02/", title: "2" },
     ]);
   }
 });
@@ -182,7 +182,7 @@ test("chapter book data follows inherited tags and supplies headings and breadcr
     const resolved = chapterBook(data);
     assert.strictEqual(resolved, book);
     const html = environment.render("_layouts/_base.njk", { ...data, chapterBook: resolved });
-    assert.match(html, /<title>Renamed Genesis 01 \| Mountain Tablets<\/title>/);
+    assert.match(html, /<title>Renamed Genesis 1 \| Mountain Tablets<\/title>/);
     // Chapter pages draw their own header, so the base layout adds no <h1>.
     assert.doesNotMatch(html, /<h1/);
     assert.match(html, /<body class="chapter-page">/);
