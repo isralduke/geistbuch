@@ -55,7 +55,7 @@ test("topic breadcrumbs link to Topics without duplicating the topics index", ()
   }
 });
 
-test("book and chapter layouts share a picker with the index and numerically sorted padded chapter links", () => {
+test("book and chapter layouts share a picker with the index and numerically sorted, unpadded chapter links", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const nunjucks = require("nunjucks");
@@ -92,7 +92,7 @@ test("book and chapter layouts share a picker with the index and numerically sor
         .map(([, href, attrs, label]) => ({ href, label, current: attrs.includes('aria-current="page"') })), [
         { href: index.url, label: "Psalms index", current: current === index },
         ...[...chapters].reverse().map(chapter => ({
-          href: chapter.url, label: `Chapter ${chapter.fileSlug}`, current: chapter === current,
+          href: chapter.url, label: `Chapter ${Number(chapter.fileSlug)}`, current: chapter === current,
         })),
       ]);
     }
@@ -156,10 +156,19 @@ test("chapter book data follows inherited tags and supplies headings and breadcr
   const nunjucks = require("nunjucks");
   const { chapterBook } = require("../_input/_data/eleventyComputed.js");
   const book = { title: "Renamed Genesis", folder: "01-genesis", tag: "genesis" };
+  const matter = require("gray-matter");
   const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader([
     path.resolve(__dirname, "../_input"),
     path.resolve(__dirname, "../_input/_includes"),
   ]));
+  configureEleventy({
+    addFilter(name, filter) { environment.addFilter(name, filter); },
+    addDataExtension() {},
+    addPassthroughCopy() {},
+  });
+  const chapterLayout = matter(fs.readFileSync(
+    path.resolve(__dirname, "../_input/_layouts/chapter.njk"), "utf8"
+  )).content;
 
   for (const tags of ["genesis", ["another-tag", "genesis"]]) {
     const data = {
@@ -174,9 +183,16 @@ test("chapter book data follows inherited tags and supplies headings and breadcr
     assert.strictEqual(resolved, book);
     const html = environment.render("_layouts/_base.njk", { ...data, chapterBook: resolved });
     assert.match(html, /<title>Renamed Genesis 01 \| Mountain Tablets<\/title>/);
-    assert.match(html, /<h1>Renamed Genesis 01<\/h1>/);
-    assert.match(html, /href="\/books\/01-genesis\/">Renamed Genesis<\/a>/);
-    assert.match(html, /Chapter 01/);
+    // Chapter pages draw their own header, so the base layout adds no <h1>.
+    assert.doesNotMatch(html, /<h1/);
+    assert.match(html, /<body class="chapter-page">/);
+
+    const chapterHtml = environment.renderString(chapterLayout, {
+      ...data, chapterBook: resolved, collections: {}, content: "",
+    });
+    assert.match(chapterHtml, /<h1 class="chapter-title"><span class="chapter-title-book">Renamed Genesis<\/span> <span class="chapter-title-number">1<\/span><\/h1>/);
+    assert.match(chapterHtml, /href="\/books\/01-genesis\/">Renamed Genesis<\/a>/);
+    assert.match(chapterHtml, /Chapter 1\s*<\/li>/);
   }
 
   assert.equal(chapterBook({ layout: "topic.njk" }), null);

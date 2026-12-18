@@ -4,25 +4,66 @@ layout: _base.njk
 
 {% set chapter = content | processHeadings %}
 {% set headings = chapter.headings %}
+{% set chapterNumber = title | int %}
+{% set prose = chapter.content | typesetChapter(chapterNumber) %}
+{% set chapterTopics = chapterTopicsByUrl[page.url] if chapterTopicsByUrl else [] %}
+{% set bookTag = chapterBook.tag if chapterBook else (tags[0] if tags and tags.length else "") %}
+{% set bookChapters = collections[bookTag] | onlyChapters | sortByChapter %}
 
-{% include "chapter-picker.njk" %}
+{# 1. Identifying information - UI typeface #}
+<header class="chapter-header">
+	{% include "breadcrumbs.njk" %}
 
-{% if headings.length > 1 %}
-  <nav class="section-navigation" aria-label="Sections in this chapter">
-    <details>
-      <summary>{{ headings.length }} sections in this chapter</summary>
-      <ol>
-        {% for heading in headings %}
-          <li><a href="#{{ heading.id | escape }}">{{ heading.title | escape }}</a></li>
-        {% endfor %}
-      </ol>
-    </details>
-  </nav>
-{% endif %}
+	{% if chapterBook %}
+	<p class="chapter-eyebrow">
+		{% if chapterBook.order %}{{ "Old Testament" if chapterBook.order <= 39 else "New Testament" }}{% if books %} · Book {{ chapterBook.order }} of {{ books.length }}{% endif %}{% endif %}
+	</p>
+	{% endif %}
 
-{{ chapter.content | safe }}
+	<h1 class="chapter-title">
+		{%- if chapterBook -%}
+		<span class="chapter-title-book">{{ chapterBook.title }}</span> <span class="chapter-title-number">{{ chapterNumber }}</span>
+		{%- else -%}
+		{{ title }}
+		{%- endif -%}
+	</h1>
 
-{% include "chapter-topics.njk" %}
+	<ul class="chapter-meta" role="list">
+		{% if bookChapters.length %}<li>Chapter {{ chapterNumber }} of {{ bookChapters.length }}</li>{% endif %}
+		{% if prose.verseCount %}<li>{{ prose.verseCount }} {{ "verse" if prose.verseCount == 1 else "verses" }}</li>{% endif %}
+		{% if headings.length %}<li>{{ headings.length }} {{ "section" if headings.length == 1 else "sections" }}</li>{% endif %}
+		{% if chapterTopics and chapterTopics.length %}<li><a href="#chapter-topics">{{ chapterTopics.length }} {{ "topic" if chapterTopics.length == 1 else "topics" }}</a></li>{% endif %}
+	</ul>
 
-{% include "chapter-navigation.njk" %}
+	<div class="chapter-tools">
+		{% include "chapter-picker.njk" %}
 
+		{% if headings.length > 1 %}
+		<nav class="navigation section-navigation" aria-label="Sections in this chapter">
+			<details>
+				<summary>{{ headings.length }} sections in this chapter</summary>
+				<ol>
+					{% for heading in headings %}
+					<li><a href="#{{ heading.id | escape }}">{{ heading.title | escape }}</a></li>
+					{% endfor %}
+				</ol>
+			</details>
+		</nav>
+		{% endif %}
+	</div>
+</header>
+
+<hr class="chapter-divider">
+
+{# 2. Scripture text - serif typeface #}
+<main class="chapter-prose" id="chapter-text">
+	{{ prose.content | safe }}
+</main>
+
+<hr class="chapter-divider">
+
+{# 3. Topics and chapter navigation - UI typeface #}
+<footer class="chapter-footer">
+	{% include "chapter-topics.njk" %}
+	{% include "chapter-navigation.njk" %}
+</footer>

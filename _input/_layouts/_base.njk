@@ -7,13 +7,20 @@
 	<title>{% if chapterBook and title %}{{ chapterBook.title }} {{ title }} | {{ site.title }}{% elif title and title != site.title %}{{ title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 	<link rel="stylesheet" href="/css/styles.css">
 </head>
+{% if chapterBook %}
+{# Chapter pages lay out their own header, prose and footer; see chapter.njk. #}
+<body class="chapter-page">
+	{{ content | safe }}
+</body>
+{% else %}
 <body>
 	<header>
 		{% include "breadcrumbs.njk" %}
 	</header>
 	<main>
-		<h1>{% if chapterBook and title %}{{ chapterBook.title }} {{ title }}{% else %}{{ title }}{% endif %}</h1>
+		<h1>{{ title }}</h1>
 		{{ content | safe }}
 	</main>
 </body>
+{% endif %}
 </html>

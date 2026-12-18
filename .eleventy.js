@@ -1,5 +1,6 @@
 const yaml = require("js-yaml");
 const { processHeadings } = require("./lib/headings.js");
+const { typesetChapter } = require("./lib/typeset.js");
 const {
   resolveVerseRef,
   groupVerses,
@@ -61,8 +62,10 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("normalizeVerseEntry", normalizeVerseEntry);
 
   eleventyConfig.addFilter("processHeadings", processHeadings);
+  eleventyConfig.addFilter("typesetChapter", typesetChapter);
 
   eleventyConfig.addPassthroughCopy("./_input/css/");
+  eleventyConfig.addPassthroughCopy("./_input/fonts/");
 
   return {
 	dir: {
