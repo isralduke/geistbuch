@@ -1,10 +1,8 @@
-const getBooks = require("./_input/_data/books.js");
 const yaml = require("js-yaml");
 const { processHeadings } = require("./lib/headings.js");
 const {
   resolveVerseRef,
   groupVerses,
-  flattenVerseReferences,
   normalizeVerseEntry,
 } = require("./lib/verseRefs.js");
 
@@ -55,67 +53,16 @@ module.exports = function(eleventyConfig) {
     }
   });
 
-  // Normalizes a topic's `verses:` frontmatter (flat list, or a mapping of
-  // group name -> list of refs) into [{ group, refs }], so topic.njk can
-  // render both forms the same way.
+  // Validates and prepares the ordered named groups for topic.njk.
   eleventyConfig.addFilter("groupVerses", groupVerses);
 
   // Normalizes one verses: list item - a plain reference string, or an
   // { ref, note, targets? } object - preserving optional directed targets.
   eleventyConfig.addFilter("normalizeVerseEntry", normalizeVerseEntry);
 
-  // Add split filter - splits a string into an array
-  eleventyConfig.addFilter("split", function(value, separator) {
-    if (!value) return [];
-    return value.toString().split(separator || ',');
-  });
-
   eleventyConfig.addFilter("processHeadings", processHeadings);
 
   eleventyConfig.addPassthroughCopy("./_input/css/");
-
-  // Reverse index: chapter URL -> unique topics that touch it. Computed at build time from
-  // topic files' hand-authored "verses" lists - chapters never hand-maintain
-  // their own back-links to topics.
-  eleventyConfig.addCollection("chapterTopics", function(collectionApi) {
-    const books = getBooks();
-    const topics = collectionApi
-      .getFilteredByTag("topic")
-      .filter(topic => topic.data.layout !== "topics.njk");
-
-    const entries = [];
-    for (const topic of topics) {
-      for (const { ref } of flattenVerseReferences(topic.data.verses)) {
-        let resolved;
-        try {
-          resolved = resolveVerseRef(ref, books, tag => collectionApi.getFilteredByTag(tag));
-        } catch (err) {
-          // A ref that doesn't parse/resolve yet (a chapter-only
-          // placeholder, a typo) is skipped here rather than failing the
-          // whole build - it just doesn't appear in any chapter's "Topics
-          // in this chapter" block until it's fixed and the ref resolves.
-          console.warn(`Topic "${topic.inputPath}": ${err.message}`);
-          continue;
-        }
-        entries.push({ topic, resolved });
-      }
-    }
-
-    const byChapter = {};
-    for (const entry of entries) {
-      const { topic, resolved } = entry;
-      const chapterUrl = resolved.chapterUrl;
-
-      if (!byChapter[chapterUrl]) byChapter[chapterUrl] = [];
-      if (byChapter[chapterUrl].some(t => t.topicUrl === topic.url)) continue;
-      byChapter[chapterUrl].push({
-        topicTitle: topic.data.title,
-        topicUrl: topic.url,
-        verseUrl: resolved.url,
-      });
-    }
-    return byChapter;
-  });
 
   return {
 	dir: {

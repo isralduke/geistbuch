@@ -1,0 +1,8 @@
+@context(appearance="dark")
+file {}
+
+export darkColors = tokens {
+  text: rgb(81.9608%, 81.9608%, 81.9608%),
+  background: rgb(22.3529%, 24.3137%, 27.451%),
+  link: rgb(14.1176%, 73.3333%, 76.4706%)
+}

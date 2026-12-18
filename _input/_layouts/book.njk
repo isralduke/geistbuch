@@ -2,6 +2,8 @@
 layout: _base.njk
 ---
 
+{% include "chapter-picker.njk" %}
+
 {# Get all chapters for this book using the tag from the directory data #}
 {% if tags %}
   {% set bookTag = tags[0] if tags.length else "" %}

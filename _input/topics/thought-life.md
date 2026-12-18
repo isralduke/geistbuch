@@ -14,6 +14,6 @@ verses:
         fragment: '94:11'
       - ref: Philippians 4:8
         note: Think about whatever is true, noble, right, pure, lovely, admirable
-        file: 52-philippians/004
+        file: 50-philippians/04
         fragment: '4:8'
 ---

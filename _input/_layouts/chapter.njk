@@ -5,6 +5,8 @@ layout: _base.njk
 {% set chapter = content | processHeadings %}
 {% set headings = chapter.headings %}
 
+{% include "chapter-picker.njk" %}
+
 {% if headings.length > 1 %}
   <nav class="section-navigation" aria-label="Sections in this chapter">
     <details>

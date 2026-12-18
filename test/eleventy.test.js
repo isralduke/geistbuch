@@ -8,11 +8,12 @@ test("book pages count and link only chapters, with or without a book index", ()
   const nunjucks = require("nunjucks");
   const matter = require("gray-matter");
   const layout = matter(fs.readFileSync(path.resolve(__dirname, "../_input/_layouts/book.njk"), "utf8")).content;
-  const environment = new nunjucks.Environment();
+  const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader(
+    path.resolve(__dirname, "../_input/_includes")
+  ));
   configureEleventy({
     addFilter(name, filter) { environment.addFilter(name, filter); },
     addDataExtension() {},
-    addCollection() {},
     addPassthroughCopy() {},
   });
   const chapters = [
@@ -25,11 +26,76 @@ test("book pages count and link only chapters, with or without a book index", ()
       tags: ["book"], collections: { book: pages },
     });
     assert.match(html, /<h2>2 Chapters<\/h2>/);
-    assert.deepEqual([...html.matchAll(/<a href="([^"]+)">\s*([^<]+?)\s*<\/a>/g)]
+    const chapterList = html.match(/<nav class="chapter-list"[\s\S]*?<\/nav>/)[0];
+    assert.deepEqual([...chapterList.matchAll(/<a href="([^"]+)">\s*([^<]+?)\s*<\/a>/g)]
       .map(([, href, title]) => ({ href, title })), [
       { href: "/book/01/", title: "01" },
       { href: "/book/02/", title: "02" },
     ]);
+  }
+});
+
+test("topic breadcrumbs link to Topics without duplicating the topics index", () => {
+  const path = require("node:path");
+  const nunjucks = require("nunjucks");
+  const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader(
+    path.resolve(__dirname, "../_input/_includes")
+  ));
+  for (const [layout, url, title, expected] of [
+    ["topic.njk", "/topics/example/", "Example", ["/", "/topics/"]],
+    ["topics.njk", "/topics/", "Topics", ["/"]],
+    ["home.njk", "/", "Mountain Tablets", []],
+  ]) {
+    const html = environment.render("breadcrumbs.njk", { layout, page: { url }, title });
+    assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]), expected);
+    if (url !== "/") {
+      assert.match(html, /aria-current="page"/);
+      assert(html.includes(title));
+    }
+  }
+});
+
+test("book and chapter layouts share a picker with the index and numerically sorted padded chapter links", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const nunjucks = require("nunjucks");
+  const matter = require("gray-matter");
+  const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader(
+    path.resolve(__dirname, "../_input/_includes")
+  ));
+  configureEleventy({
+    addFilter(name, filter) { environment.addFilter(name, filter); },
+    addDataExtension() {},
+    addPassthroughCopy() {},
+  });
+  const index = { url: "/books/19-psalms/", data: { layout: "book.njk", title: "Psalms" } };
+  const chapters = ["010", "002", "001"].map(fileSlug => ({
+    url: `${index.url}${fileSlug}/`, fileSlug,
+    data: { layout: "chapter.njk", title: Number(fileSlug) },
+  }));
+  for (const layout of ["book", "chapter"]) {
+    const template = matter(fs.readFileSync(
+      path.resolve(__dirname, `../_input/_layouts/${layout}.njk`), "utf8"
+    )).content;
+    for (const current of [index, ...chapters]) {
+      const html = environment.renderString(template, {
+        tags: ["psalms"],
+        chapterBook: layout === "chapter" ? { tag: "psalms" } : null,
+        collections: { psalms: [chapters[0], index, ...chapters.slice(1)] },
+        page: { url: current.url },
+        content: "",
+      });
+      const picker = html.match(/<nav class="navigation chapter-picker"[\s\S]*?<\/nav>/)?.[0];
+      assert(picker, `${layout}: missing picker`);
+      assert.match(picker, /<details>/);
+      assert.deepEqual([...picker.matchAll(/<a href="([^"]+)"([^>]*)>([^<]+)<\/a>/g)]
+        .map(([, href, attrs, label]) => ({ href, label, current: attrs.includes('aria-current="page"') })), [
+        { href: index.url, label: "Psalms index", current: current === index },
+        ...[...chapters].reverse().map(chapter => ({
+          href: chapter.url, label: `Chapter ${chapter.fileSlug}`, current: chapter === current,
+        })),
+      ]);
+    }
   }
 });
 
@@ -146,7 +212,6 @@ test("sortByChapter sorts numerically without changing the source collection", (
       filters.set(name, filter);
     },
     addDataExtension() {},
-    addCollection() {},
     addPassthroughCopy() {},
   });
 
@@ -161,4 +226,46 @@ test("sortByChapter sorts numerically without changing the source collection", (
   assert.deepEqual(sorted, [original[2], original[1], original[0]]);
   assert.deepEqual(chapters, original);
   assert.notStrictEqual(sorted, chapters);
+});
+
+test("computed topic lookup uses global books after collections exist and refreshes on rebuild", async t => {
+  const fs = require("node:fs");
+  const os = require("node:os");
+  const path = require("node:path");
+  const { default: Eleventy } = await import("@11ty/eleventy");
+  const computed = require("../_input/_data/eleventyComputed.js");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geistbuch-computed-topics-"));
+  const files = ["one.njk", "two.njk", "topic-1.njk", "topic-2.njk"];
+  t.after(() => {
+    for (const file of files) {
+      if (fs.existsSync(path.join(dir, file))) fs.unlinkSync(path.join(dir, file));
+    }
+    fs.rmdirSync(dir);
+  });
+  const body = "{% for item in chapterTopicsByUrl[page.url] %}{{ item.topicTitle }}|{{ item.topicUrl }}{% endfor %}";
+  for (const [index, file] of files.slice(0, 2).entries()) {
+    fs.writeFileSync(path.join(dir, file),
+      `---\ntitle: ${index + 1}\ntags: custom\npermalink: /chapters/${file.slice(0, -4)}/\n---\n${body}`);
+  }
+  const writeTopic = chapter => fs.writeFileSync(path.join(dir, `topic-${chapter}.njk`),
+    `---\ntitle: Custom Topic\ntags: topic\npermalink: /topic/\nverses:\n  - all_verses:\n      - ref: Custom Book ${chapter}:1\n---\n`);
+  writeTopic(1);
+  const options = {
+    configPath: false,
+    quietMode: true,
+    config(config) {
+      config.addGlobalData("books", [{ title: "Custom Book", tag: "custom", folder: "custom" }]);
+      config.addGlobalData("eleventyComputed", computed);
+    },
+  };
+  async function checkPages(current, previous) {
+    const pages = await new Eleventy(dir, path.join(dir, "_output"), options).toJSON();
+    assert.equal(pages.find(page => page.url === `/chapters/${current}/`).content.trim(),
+      "Custom Topic|/topic/");
+    assert.equal(pages.find(page => page.url === `/chapters/${previous}/`).content.trim(), "");
+  }
+  await checkPages("one", "two");
+  fs.unlinkSync(path.join(dir, "topic-1.njk"));
+  writeTopic(2);
+  await checkPages("two", "one");
 });

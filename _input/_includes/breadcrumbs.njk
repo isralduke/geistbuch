@@ -10,6 +10,10 @@
 			<li role="listitem">
 				<a href="/books/{{ chapterBook.folder }}/">{{ chapterBook.title }}</a>
 			</li>
+		{% elif layout == "topic.njk" %}
+			<li role="listitem">
+				<a href="/topics/">Topics</a>
+			</li>
 		{% endif %}
 
 		{# Current page - not a link #}

@@ -1,0 +1,17 @@
+{
+  "name": "Geistbuch",
+  "assets": {
+    "include": [
+      "design/images",
+      "design/icons"
+    ]
+  },
+  "fonts": {
+    "include": [
+      "design/fonts"
+    ]
+  },
+  "git": {
+    "flow": "relaxed"
+  }
+}

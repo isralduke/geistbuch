@@ -1,0 +1,5 @@
+// Reading column: 55ch in the site CSS (header and main), about 540px at 18px body text.
+export lengths = tokens {
+  reading-width: 540,
+  page-padding: 40
+}

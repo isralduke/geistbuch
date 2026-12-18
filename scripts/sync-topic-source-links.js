@@ -5,18 +5,16 @@
 // a topic file's content area is reserved for human-written longform
 // prose and is never read or rewritten by this script.
 //
-// A topic's `verses:` may be a flat list, a mapping of group name -> list,
-// or an array of single-key group-wrapper objects (one group per array
-// item, e.g. `- key_verses: [...]` / `- all_verses: [...]`, for an
-// explicit/unambiguous group order) - see lib/verseRefs.js's
-// classifyVerses/groupVerses/flattenVerseGroups. Each list item may be a
+// A topic's `verses:` is an ordered array of single-key named groups,
+// e.g. `- key_verses: [...]` / `- all_verses: [...]` - see
+// lib/verseRefs.js's groupVerses/flattenVerseGroups. Each verse item may be a
 // plain reference string or an { ref, note, targets? } object carrying a short
 // annotation and optional referenced passages - see normalizeVerseEntry.
 // Targets receive their own file/fragment fields and chapter back-links.
-// Every form goes through the same
+// Every group goes through the same
 // code everywhere a topic's verses are read (here, and in .eleventy.js's
-// chapterTopics collection and topic.njk). Grouping and notes are purely
-// organizational; every ref in every form is resolved, validated, and
+// chapterTopicsByUrl computed data and topic.njk). Grouping and notes are purely
+// organizational; every ref in every group is resolved, validated, and
 // cross-linked identically.
 //
 // 1. Topic file frontmatter: enriches every `verses:` entry in place with
@@ -35,23 +33,26 @@
 //    from chapter files that are no longer referenced. Metadata only -
 //    never touches the scripture body/content, and is not rendered on the
 //    site (the "Topics in this chapter" block on the live site is computed
-//    independently, at build time, by the `chapterTopics` collection in
-//    .eleventy.js). This field exists purely so the association is visible
+//    independently, at build time, by `chapterTopicsByUrl` computed data).
+//    This field exists purely so the association is visible
 //    when reading a chapter file's own frontmatter directly.
 //
 // Safe to re-run any time - re-running with nothing changed produces no
 // diff on either side. Run after adding or editing a topic file's
 // `verses:` list:
 //   npm run topics:sync-links
+// Check for pending updates without writing:
+//   npm run topics:sync-links -- --check
 
 const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
 const yaml = require("js-yaml");
+const { isDeepStrictEqual } = require("node:util");
 const getBooks = require("../_input/_data/books.js");
 const {
   resolveVerseRefToFile,
-  classifyVerses,
+  groupVerses,
   flattenVerseReferences,
   normalizeVerseEntry,
 } = require("../lib/verseRefs.js");
@@ -117,34 +118,26 @@ function enrichVerseItem(item, books) {
   return entry;
 }
 
-// Rebuilds a topic's `verses:` value with every entry enriched, preserving
-// whichever of the three supported `verses:` idioms it was already using
-// (see classifyVerses in lib/verseRefs.js) - a mapping stays a mapping, a
-// group-wrapper array (e.g. `- key_verses: [...]`) stays a group-wrapper
-// array with the same group order, and a flat list stays a flat list.
+// Enriches entries without changing group names or order.
 function enrichVerses(verses, books) {
-  const { kind, groups } = classifyVerses(verses);
-  const enriched = groups.map(({ group, refs }) => ({
-    group,
-    refs: refs.map((item) => enrichVerseItem(item, books)),
+  return groupVerses(verses).map(({ group, refs }) => ({
+    [group]: refs.map((item) => enrichVerseItem(item, books)),
   }));
-
-  if (kind === "mapping") {
-    const out = {};
-    for (const { group, refs } of enriched) out[group] = refs;
-    return out;
-  }
-  if (kind === "groupArray") {
-    return enriched.map(({ group, refs }) => ({ [group]: refs }));
-  }
-  return enriched.length ? enriched[0].refs : [];
 }
 
 function buildVersesYaml(enrichedVerses) {
   return "\n" + yaml.dump({ verses: enrichedVerses }, { lineWidth: -1 }).replace(/\n$/, "");
 }
 
-function updateTopicFile(filePath, originalVerses, books) {
+function sourceLinkMetadata(verses) {
+  return groupVerses(verses).flatMap(({ refs }) =>
+    refs.flatMap(item =>
+      [item, ...(item.targets || [])].map(({ file, fragment }) => ({ file, fragment }))
+    )
+  );
+}
+
+function updateTopicFile(filePath, originalVerses, books, { check = false } = {}) {
   const raw = fs.readFileSync(filePath, "utf8");
   const split = splitFrontmatter(raw);
   if (!split) {
@@ -155,7 +148,11 @@ function updateTopicFile(filePath, originalVerses, books) {
     throw new Error(`Cannot locate a rewritable verses block in ${filePath}`);
   }
 
-  const versesYaml = buildVersesYaml(enrichVerses(originalVerses, books));
+  const enriched = enrichVerses(originalVerses, books);
+  if (check) {
+    return !isDeepStrictEqual(sourceLinkMetadata(originalVerses), sourceLinkMetadata(enriched));
+  }
+  const versesYaml = buildVersesYaml(enriched);
   // Keep the newline the match consumed so keys after verses: stay on their own line.
   const newInner = split.inner.replace(VERSES_KEY_PATTERN, (match) =>
     versesYaml + (match.endsWith("\n") ? "\n" : "")
@@ -204,11 +201,15 @@ function collectChapterFiles(books) {
   return files;
 }
 
-function updateChapterFile(filePath, entries) {
+function updateChapterFile(filePath, entries, { check = false } = {}) {
   const raw = fs.readFileSync(filePath, "utf8");
   const split = splitFrontmatter(raw);
   if (!split) {
     throw new Error(`Missing or malformed frontmatter in ${filePath}`);
+  }
+  if (check) {
+    const { topics } = matter(raw).data;
+    return !isDeepStrictEqual(topics === undefined ? [] : topics, entries);
   }
 
   // Nothing to add and no existing generated key to remove - leave the file
@@ -235,6 +236,13 @@ function updateChapterFile(filePath, entries) {
 // --- Main -------------------------------------------------------------------
 
 function main() {
+  const args = process.argv.slice(2);
+  if (args.some(arg => arg !== "--check")) {
+    console.error("Usage: node scripts/sync-topic-source-links.js [--check]");
+    process.exitCode = 1;
+    return;
+  }
+  const check = args.includes("--check");
   const books = getBooks();
   const topicFiles = fs
     .readdirSync(TOPICS_DIR)
@@ -257,7 +265,7 @@ function main() {
         throw new Error(`Missing or malformed frontmatter in ${filePath}`);
       }
       ({ data } = matter(raw));
-      flatRefs = flattenVerseReferences(data.verses);
+      flatRefs = flattenVerseReferences(data.verses, filePath);
     } catch (err) {
       console.error(`Failed to read ${file}: ${err.message}`);
       failed++;
@@ -281,8 +289,8 @@ function main() {
     }
 
     try {
-      if (updateTopicFile(filePath, data.verses, books)) {
-        console.log(`Updated ${path.relative(process.cwd(), filePath)}`);
+      if (updateTopicFile(filePath, data.verses, books, { check })) {
+        console.log(`${check ? "Would update" : "Updated"} ${path.relative(process.cwd(), filePath)}`);
         changed++;
       }
     } catch (err) {
@@ -292,7 +300,7 @@ function main() {
   }
 
   if (failed) {
-    console.error(`Synchronization failed for ${failed} topic file(s); chapter links were not updated.`);
+    console.error(`Synchronization failed for ${failed} topic file(s); chapter links were not ${check ? "checked" : "updated"}.`);
     process.exitCode = 1;
     return;
   }
@@ -300,8 +308,8 @@ function main() {
   for (const chapterFile of collectChapterFiles(books)) {
     const entries = Array.from(chapterTopics.get(chapterFile) || []).sort(compareTopicEntries);
     try {
-      if (updateChapterFile(chapterFile, entries)) {
-        console.log(`Updated ${path.relative(process.cwd(), chapterFile)}`);
+      if (updateChapterFile(chapterFile, entries, { check })) {
+        console.log(`${check ? "Would update" : "Updated"} ${path.relative(process.cwd(), chapterFile)}`);
         changed++;
       }
     } catch (err) {
@@ -312,6 +320,9 @@ function main() {
 
   if (failed) {
     console.error(`Synchronization failed for ${failed} chapter file(s).`);
+    process.exitCode = 1;
+  } else if (check && changed) {
+    console.error(`${changed} file(s) need synchronization. Run npm run topics:sync-links to update them.`);
     process.exitCode = 1;
   } else if (!changed) {
     console.log("All topic/chapter links already up to date.");

@@ -1,0 +1,85 @@
+import "design/tokens/colors.elyx" as colorTokens
+
+export chapterTopics = frame {
+  left: 0px,
+  top: 0px,
+  width: 100%,
+  layout: {stack: {direction: .column, item-gap: 8px}},
+  children: [heading, message, topicList],
+
+  heading = text {
+    width: 100%,
+    fill: colorTokens.colors.text,
+    contents: "Topics in this chapter",
+    font-size: 24,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+
+  message = text {
+    width: 100%,
+    fill: colorTokens.colors.text,
+    contents: "Some readers may find these topics helpful for understanding the larger view of what the Bible says about this topic.",
+    font-size: 16,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+
+  topicList = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    children: [topicOne, topicTwo],
+
+    topicOne = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 8px, wrap: .true}},
+      children: [topicOneLink, topicOneNote],
+
+      topicOneLink = text {
+        fill: colorTokens.colors.link,
+        contents: "Sexual Stuff",
+        font-size: 18,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+
+      topicOneNote = text {
+        opacity: 0.75,
+        fill: colorTokens.colors.text,
+        contents: "also in Genesis 2:24, 1 Corinthians 7:3",
+        font-size: 14,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+    }
+
+    topicTwo = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 8px, wrap: .true}},
+      children: [topicTwoLink, topicTwoNote],
+
+      topicTwoLink = text {
+        fill: colorTokens.colors.link,
+        contents: "Love",
+        font-size: 18,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+
+      topicTwoNote = text {
+        opacity: 0.75,
+        fill: colorTokens.colors.text,
+        contents: "also in Hosea 2:19, Ephesians 5:25",
+        font-size: 14,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+    }
+  }
+}

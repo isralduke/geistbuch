@@ -1,0 +1,22 @@
+{% if tags %}
+	{% set pickerBookTag = chapterBook.tag or (tags[0] if tags.length else "") %}
+	{% set pickerChapters = collections[pickerBookTag] | onlyChapters | sortByChapter %}
+	{% set pickerIndex = collections[pickerBookTag] | findBookIndex %}
+	{% if pickerIndex and pickerChapters.length %}
+	<nav class="navigation chapter-picker" aria-label="Book index and chapters">
+		<details>
+			<summary>Choose a chapter</summary>
+			<ul role="list">
+				<li>
+					<a href="{{ pickerIndex.url | escape }}"{% if page.url == pickerIndex.url %} aria-current="page"{% endif %}>{{ pickerIndex.data.title | escape }} index</a>
+				</li>
+				{% for pickerChapter in pickerChapters %}
+				<li>
+					<a href="{{ pickerChapter.url | escape }}"{% if page.url == pickerChapter.url %} aria-current="page"{% endif %}>Chapter {{ pickerChapter.fileSlug | escape }}</a>
+				</li>
+				{% endfor %}
+			</ul>
+		</details>
+	</nav>
+	{% endif %}
+{% endif %}

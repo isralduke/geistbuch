@@ -8,6 +8,7 @@ const {
   resolveVerseRef,
   resolveVerseRefToFile,
   normalizeVerseEntry,
+  groupVerses,
   flattenVerseGroups,
   flattenVerseReferences,
 } = require("../lib/verseRefs.js");
@@ -81,32 +82,58 @@ test("malformed targets fail explicitly instead of being silently discarded", ()
   }
 });
 
-test("all grouping forms retain relationships and enumerate both endpoints", () => {
+test("named groups preserve order, empty groups, shorthand, and directed relationships", () => {
   const entry = {
     ref: "Matthew 8:4",
     targets: [{ ref: "Leviticus 14:4-8" }, { ref: "Isaiah 6:9" }],
   };
-  for (const verses of [
-    [entry, "Luke 5:12-16"],
-    { "All Verses": [entry, "Luke 5:12-16"] },
-    [{ all_verses: [entry, "Luke 5:12-16"] }],
-  ]) {
-    assert.deepEqual(flattenVerseGroups(verses)[0].targets, entry.targets);
-    assert.deepEqual(flattenVerseReferences(verses), [
-      { ref: "Matthew 8:4" },
-      { ref: "Leviticus 14:4-8" },
-      { ref: "Isaiah 6:9" },
-      { ref: "Luke 5:12-16" },
-    ]);
-  }
-  assert.deepEqual(flattenVerseReferences([{ ref: "Matthew 8:4", targets: [] }]), [
+  const verses = [
+    { key_verses: [] },
+    { "Custom group": [entry, "Luke 5:12-16"] },
+    { all_verses: [{ ref: "Matthew 8:4", targets: [] }] },
+  ];
+  assert.deepEqual(groupVerses(verses), [
+    { group: "key_verses", refs: [] },
+    { group: "Custom group", refs: [entry, "Luke 5:12-16"] },
+    { group: "all_verses", refs: [{ ref: "Matthew 8:4", targets: [] }] },
+  ]);
+  assert.deepEqual(flattenVerseGroups(verses)[0].targets, entry.targets);
+  assert.deepEqual(flattenVerseReferences(verses), [
+    { ref: "Matthew 8:4" },
+    { ref: "Leviticus 14:4-8" },
+    { ref: "Isaiah 6:9" },
+    { ref: "Luke 5:12-16" },
     { ref: "Matthew 8:4" },
   ]);
+  assert.deepEqual(groupVerses([]), []);
+  assert.deepEqual(groupVerses(undefined), []);
+});
+
+test("unsupported and malformed grouping formats fail with source context", () => {
+  for (const verses of [
+    { all_verses: ["Matthew 4:4"] },
+    ["Matthew 4:4"],
+    [{ ref: "Matthew 4:4" }],
+    [{ all_verses: [] }, "Matthew 4:4"],
+    [{ key_verses: [], all_verses: [] }],
+    [{ all_verses: null }],
+    [{ all_verses: "Matthew 4:4" }],
+    [{ all_verses: { ref: "Matthew 4:4" } }],
+    [{ "": [] }],
+    [null],
+    [[]],
+    null,
+    false,
+  ]) {
+    assert.throws(() => flattenVerseReferences(verses, "example.md"),
+      /Invalid verses.*example\.md:.*(?:list of named groups|each named group must contain a list)/);
+    assert.throws(() => enrichVerses(verses, getBooks()), /Invalid verses/);
+  }
 });
 
 test("enrichment preserves valid targets of unresolved referrers and warns for invalid targets", t => {
   const warnings = t.mock.method(console, "warn", () => {});
-  const enriched = enrichVerses([{
+  const enriched = enrichVerses([{ all_verses: [{
     ref: "Luke 19",
     note: "Keep this explanation",
     file: "stale",
@@ -115,15 +142,15 @@ test("enrichment preserves valid targets of unresolved referrers and warns for i
       { ref: "Jeremiah 7:11", file: "stale", fragment: "stale" },
       { ref: "Psalm 110:1", file: "stale", fragment: "stale" },
     ],
-  }], getBooks());
-  assert.deepEqual(enriched, [{
+  }] }], getBooks());
+  assert.deepEqual(enriched, [{ all_verses: [{
     ref: "Luke 19",
     note: "Keep this explanation",
     targets: [
       { ref: "Jeremiah 7:11", file: "24-jeremiah/07", fragment: "7:11" },
       { ref: "Psalm 110:1" },
     ],
-  }]);
+  }] }]);
   assert.equal(warnings.mock.callCount(), 2);
   assert.match(warnings.mock.calls[0].arguments[0], /Luke 19/);
   assert.match(warnings.mock.calls[1].arguments[0], /Psalm 110:1/);
@@ -163,15 +190,15 @@ test("source synchronization accepts LF, CRLF, and frontmatter ending at EOF wit
     for (const newline of ["\n", "\r\n"]) {
       for (const body of [null, "", `${newline}Keep this body.${newline}---${newline}`]) {
         const ending = body === null ? "" : newline;
-        const raw = ["---", "title: Example", "verses:", "  - Genesis 1:1", "---"].join(newline)
+        const raw = ["---", "title: Example", "verses:", "  - all_verses:", "      - Genesis 1:1", "---"].join(newline)
           + ending + (body ?? "");
         fs.writeFileSync(file, raw);
         assert.equal(updateTopicFile(file, matter(raw).data.verses, books), true);
         const updated = fs.readFileSync(file, "utf8");
         const boundary = updated.indexOf("\n---", 4) + 4;
         assert.equal(updated.slice(boundary), ending ? "\n" + body : "");
-        assert.equal(matter(updated).data.verses[0].file, "01-genesis/01");
-        assert.equal(matter(updated).data.verses[0].fragment, "1:1");
+        assert.equal(matter(updated).data.verses[0].all_verses[0].file, "01-genesis/01");
+        assert.equal(matter(updated).data.verses[0].all_verses[0].fragment, "1:1");
         assert.equal(updateTopicFile(file, matter(updated).data.verses, books), false);
       }
     }
@@ -208,24 +235,39 @@ test("sync CLI handles EOF frontmatter and reports malformed files without remov
   ];
   for (const name of directories) fs.mkdirSync(path.join(dir, name));
   const copies = [
-    "scripts/sync-topic-source-links.js", "lib/verseRefs.js", "_input/_data/books.js",
+    "scripts/sync-topic-source-links.js", "lib/verseRefs.js", "_input/_data/books.js", "package.json",
   ];
   const topic = path.join(dir, "_input/topics/example.md");
   const chapter = path.join(dir, "_input/books/01-genesis/01.md");
+  const secondChapter = path.join(dir, "_input/books/01-genesis/02.md");
   const index = path.join(dir, "_input/books/01-genesis/index.md");
   t.after(() => {
-    for (const file of [...copies.map(name => path.join(dir, name)), topic, chapter, index]) {
-      fs.unlinkSync(file);
+    for (const file of [...copies.map(name => path.join(dir, name)), topic, chapter, secondChapter, index]) {
+      if (fs.existsSync(file)) fs.unlinkSync(file);
     }
     for (const name of [...directories].reverse()) fs.rmdirSync(path.join(dir, name));
     fs.rmdirSync(dir);
   });
   for (const name of copies) fs.copyFileSync(path.resolve(__dirname, "..", name), path.join(dir, name));
   fs.writeFileSync(index, "---\ntitle: Genesis\norder: 1\n---\n");
-  const run = () => spawnSync(process.execPath, [path.join(dir, copies[0])], {
+  const env = { ...process.env, NODE_PATH: path.resolve(__dirname, "../node_modules") };
+  const run = (...args) => spawnSync(process.execPath, [path.join(dir, copies[0]), ...args], {
     encoding: "utf8",
-    env: { ...process.env, NODE_PATH: path.resolve(__dirname, "../node_modules") },
+    env,
   });
+  function checkWithoutWrites(expectedStatus) {
+    const files = [topic, chapter, secondChapter, index].filter(file => fs.existsSync(file));
+    const before = files.map(file => ({
+      file, content: fs.readFileSync(file), mtime: fs.statSync(file).mtimeMs,
+    }));
+    const result = run("--check");
+    assert.equal(result.status, expectedStatus, result.stdout + result.stderr);
+    for (const { file, content, mtime } of before) {
+      assert.deepEqual(fs.readFileSync(file), content, file);
+      assert.equal(fs.statSync(file).mtimeMs, mtime, file);
+    }
+    return result;
+  }
 
   const validChapter = "---\ntitle: 01\ntopics:\n  - example 1:1\n---\nKeep this chapter.\n";
   for (const malformed of ["topic", "chapter"]) {
@@ -241,15 +283,35 @@ test("sync CLI handles EOF frontmatter and reports malformed files without remov
     assert.doesNotMatch(result.stdout, /already up to date/);
     assert.equal(fs.readFileSync(chapter, "utf8"), originalChapter);
     if (malformed === "topic") assert.match(result.stderr, /chapter links were not updated/);
+    const checked = checkWithoutWrites(1);
+    assert.match(checked.stderr, /Missing or malformed frontmatter/);
+    assert.doesNotMatch(checked.stdout, /already up to date/);
   }
 
-  fs.writeFileSync(topic, "---\ntitle: Example\nverses:\n  - Genesis 1:1\n---");
+  for (const verses of [
+    "verses:\n  all_verses:\n    - Genesis 1:1",
+    "verses:\n  - Genesis 1:1",
+    "verses:\n  - all_verses:\n",
+  ]) {
+    const raw = `---\ntitle: Example\n${verses}\n---\n`;
+    fs.writeFileSync(topic, raw);
+    fs.writeFileSync(chapter, validChapter);
+    const result = run();
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, /Invalid verses.*example\.md/);
+    assert.match(result.stderr, /chapter links were not updated/);
+    assert.doesNotMatch(result.stdout, /already up to date/);
+    assert.equal(fs.readFileSync(topic, "utf8"), raw);
+    assert.equal(fs.readFileSync(chapter, "utf8"), validChapter);
+  }
+
+  fs.writeFileSync(topic, "---\ntitle: Example\nverses:\n  - all_verses:\n      - Genesis 1:1\n---");
   fs.writeFileSync(chapter, "---\ntitle: 01\n---");
   const result = run();
   assert.equal(result.status, 0, result.stderr);
   const updatedTopic = fs.readFileSync(topic, "utf8");
   const updatedChapter = fs.readFileSync(chapter, "utf8");
-  assert.equal(matter(updatedTopic).data.verses[0].file, "01-genesis/01");
+  assert.equal(matter(updatedTopic).data.verses[0].all_verses[0].file, "01-genesis/01");
   assert.deepEqual(matter(updatedChapter).data.topics, ["example 1:1"]);
   assert(updatedTopic.endsWith("---"));
   assert(updatedChapter.endsWith("---"));
@@ -258,48 +320,99 @@ test("sync CLI handles EOF frontmatter and reports malformed files without remov
   assert.match(repeated.stdout, /All topic\/chapter links already up to date/);
   assert.equal(fs.readFileSync(topic, "utf8"), updatedTopic);
   assert.equal(fs.readFileSync(chapter, "utf8"), updatedChapter);
+  assert.match(checkWithoutWrites(0).stdout, /All topic\/chapter links already up to date/);
+
+  fs.writeFileSync(secondChapter, "---\ntitle: 02\ntopics:\n  - obsolete-topic 2:1\n---\nSecond chapter body.\n");
+  const staleTopic = updatedTopic.replace("ref: Genesis 1:1", "ref: Genesis 1:2")
+    .replace("fragment: '1:1'", "fragment: '1:1'\n        targets:\n          - ref: Genesis 2:1\n            file: stale\n            fragment: '9:9'");
+  fs.writeFileSync(topic, staleTopic);
+  const stale = checkWithoutWrites(1);
+  for (const file of ["example.md", "01.md", "02.md"]) {
+    assert(stale.stdout.includes(file), stale.stdout);
+  }
+  assert.match(stale.stderr, /3 file\(s\) need synchronization.*npm run topics:sync-links/);
+  assert.doesNotMatch(stale.stdout, /already up to date/);
+
+  const blockedBuild = spawnSync("npm", ["run", "build", "--", "--quiet"], {
+    cwd: dir, env, encoding: "utf8",
+  });
+  assert.equal(blockedBuild.status, 1, blockedBuild.stdout + blockedBuild.stderr);
+  assert.match(blockedBuild.stdout, /> geistbuch@[\d.]+ prebuild/);
+  assert.match(blockedBuild.stderr, /need synchronization/);
+  assert.doesNotMatch(blockedBuild.stdout, /\n> eleventy(?: |$)/);
+  assert.equal(fs.readFileSync(topic, "utf8"), staleTopic);
+  assert.equal(run().status, 0);
+  assert.match(checkWithoutWrites(0).stdout, /already up to date/);
+  assert.deepEqual(matter(fs.readFileSync(chapter, "utf8")).data.topics, ["example 1:2"]);
+  assert.deepEqual(matter(fs.readFileSync(secondChapter, "utf8")).data.topics, ["example 2:1"]);
+
+  fs.writeFileSync(chapter, updatedChapter);
+  const backlinksOnly = checkWithoutWrites(1);
+  assert.doesNotMatch(backlinksOnly.stdout, /example\.md/);
+  assert.match(backlinksOnly.stderr, /1 file\(s\) need synchronization/);
+  assert.equal(run().status, 0);
+
+  for (const file of [topic, chapter, secondChapter]) {
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/\n/g, "\r\n"));
+  }
+  assert.match(checkWithoutWrites(0).stdout, /already up to date/);
+
+  const unsupported = run("--chek");
+  assert.equal(unsupported.status, 1);
+  assert.match(unsupported.stderr, /Usage:/);
+  assert.match(checkWithoutWrites(0).stdout, /already up to date/);
 });
 
 test("chapter indexing includes both endpoints independently and preserves ordinary membership", t => {
-  t.mock.method(console, "warn", () => {});
-  let chapterTopics;
-  require("../.eleventy.js")({
-    addDataExtension() {},
-    addFilter() {},
-    addPassthroughCopy() {},
-    addCollection(name, callback) {
-      if (name === "chapterTopics") chapterTopics = callback;
-    },
-  });
+  const warnings = t.mock.method(console, "warn", () => {});
+  const { getChapterTopicsByUrl } = require("../lib/chapterTopics.js");
   const topic = {
     inputPath: "./_input/topics/example.md",
     url: "/topics/example/",
     data: {
       title: "Example",
       layout: "topic.njk",
-      verses: [
+      verses: [{ all_verses: [
         { ref: "Luke 19", targets: [{ ref: "Jeremiah 7:11" }] },
         { ref: "Matthew 8:4", targets: [{ ref: "Psalm 110:1" }] },
         { ref: "Matthew 8:5", targets: [{ ref: "Matthew 8:4" }] },
         "Leviticus 14:3",
-      ],
+      ] }],
     },
   };
   const pages = {
-    topic: [topic],
+    topic: [
+      { data: { layout: "topics.njk" } },
+      topic,
+      {
+        inputPath: "./_input/topics/second.md",
+        url: "/topics/second/",
+        data: { title: "Second", verses: [{ all_verses: ["Matthew 8:4"] }] },
+      },
+    ],
     jeremiah: [{ url: "/books/24-jeremiah/07/", data: { title: "07", layout: "chapter.njk" } }],
     matthew: [{ url: "/books/40-matthew/08/", data: { title: "08", layout: "chapter.njk" } }],
     leviticus: [{ url: "/books/03-leviticus/14/", data: { title: "14", layout: "chapter.njk" } }],
   };
-  const index = chapterTopics({ getFilteredByTag: tag => pages[tag] || [] });
+  const index = getChapterTopicsByUrl(getBooks(), pages);
   assert.deepEqual(Object.keys(index).sort(), [
     "/books/03-leviticus/14/",
     "/books/24-jeremiah/07/",
     "/books/40-matthew/08/",
   ]);
-  assert.equal(index["/books/24-jeremiah/07/"][0].verseUrl, "/books/24-jeremiah/07/#7:11");
+  assert.deepEqual(index["/books/24-jeremiah/07/"], [{
+    topicTitle: "Example",
+    topicUrl: topic.url,
+  }]);
   assert.equal(index["/books/40-matthew/08/"][0].topicUrl, topic.url);
-  assert.equal(index["/books/40-matthew/08/"].length, 1);
+  assert.deepEqual(index["/books/40-matthew/08/"].map(item => item.topicUrl), [
+    topic.url, "/topics/second/",
+  ]);
+  assert.strictEqual(getChapterTopicsByUrl(getBooks(), pages), index);
+  assert.equal(warnings.mock.callCount(), 2);
+  assert.match(warnings.mock.calls[0].arguments[0], /example\.md.*Luke 19/);
+  const nextBuild = { ...pages, topic: [] };
+  assert.deepEqual(getChapterTopicsByUrl(getBooks(), nextBuild), {});
 });
 
 test("chapter navigation places the book index at zero and chapters at their file numbers", async t => {
@@ -319,7 +432,6 @@ test("chapter navigation places the book index at zero and chapters at their fil
       } : callback);
     },
     addPassthroughCopy() {},
-    addCollection() {},
   });
 
   function navigation(folder, chapter) {

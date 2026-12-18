@@ -10,45 +10,44 @@ was run only on a temporary copy.
 
 ## Data structure
 
-- [ ] **Topic resources have no consumer.** All topic `resources:` entries now
-  reference records in [_input/resources/](_input/resources/) by UUID, including
-  [debt-indentured-servitude-slavery.md](_input/topics/debt-indentured-servitude-slavery.md).
-  No layout or script reads `resources`; resource rendering remains unimplemented.
+- [x] **Topic `verses:` uses one grouping format.** The resolver and sync script
+  accept only ordered lists of named groups, as documented in
+  [_input/legend.txt](_input/legend.txt). All 213 topics with `verses:` already
+  use this format. Optional targets, notes, bare-reference shorthand, custom
+  groups, and empty groups remain supported; invalid grouping formats are
+  rejected explicitly and covered by tests.
 
-- [ ] **Topic `verses:` supports three shapes, but the corpus uses one.** The
-  resolver accepts mapping, group-array, and flat-array forms
-  ([verseRefs.js](lib/verseRefs.js) `classifyVerses`). All 212 topics with `verses:`
-  are group arrays. Either document the single supported shape or keep the
-  others and test them.
-
-- [ ] **No documented or validated source schema.** Required keys, allowed
-  shapes, and the authored-versus-generated split (`file`, `fragment`, and chapter
-  `topics:`) exist only in code and conventions. Write the schema down and add
-  a validation step.
+- [x] **Canonical source schema documented and validated.**
+  [_input/legend.txt](_input/legend.txt) defines required/optional fields,
+  allowed shapes, source-type differences, and authored versus generated data.
+  `npm run validate:source` checks the corpus read-only, including UUID
+  uniqueness and resource references; `npm test` also exercises rejection cases.
+  Pending synchronization is checked separately by `npm run topics:check-links`.
 
 ## Sync and generated data
 
-- [ ] **Sync has no read-only check mode.** The script always writes. Drift can
-  only be found by running it, which edits files. Add a `--check` flag that exits
-  nonzero when generated `file`, `fragment`, or chapter `topics:` values are stale.
-  A copy-based run found zero drift across the rest of the corpus.
+- [x] **Sync has a read-only check mode.** `npm run topics:check-links` runs the
+  sync script with `--check`, reports pending topic/chapter metadata updates, and
+  exits nonzero for drift or processing errors without writing. It runs before
+  `npm run build`; local development startup remains unchanged.
 
 ## Information architecture
 
-- [ ] **Topic pages have no path back to a topics section.** Breadcrumbs skip
-  topics ([breadcrumbs.njk](_input/_includes/breadcrumbs.njk)). The only way back is
-  the "All topics" link at the bottom of [topic.njk](_input/_layouts/topic.njk).
-  Decide whether topics need breadcrumbs.
+- [x] **Topic pages link back to the topics section.**
+  [Breadcrumbs](_input/_includes/breadcrumbs.njk) include Home > Topics > current
+  topic; the bottom "All topics" link remains. Book indexes and chapters also
+  share a [chapter picker](_input/_includes/chapter-picker.njk) linking to the
+  book index and every chapter, with the current page identified.
 
 ## Eleventy
 
-- [ ] **`chapterTopics` is a plain object, not an array.**
-  [.eleventy.js](.eleventy.js) `addCollection("chapterTopics")` returns a keyed object,
-  and [chapter-topics.njk](_input/_includes/chapter-topics.njk) reads
-  `collections.chapterTopics[page.url]`. This works today, but it breaks Eleventy's
-  collection contract. It also calls `getBooks()` again instead of using the global
-  `books` data. Move it to computed global data, such as a `_data` file, and reuse
-  `books`.
+- [x] **Chapter-topic lookup moved to computed data.**
+  [_input/_data/eleventyComputed.js](_input/_data/eleventyComputed.js) exposes
+  `chapterTopicsByUrl`, reusing global `books` and populated collections.
+  [lib/chapterTopics.js](lib/chapterTopics.js) shares one lookup per build and
+  refreshes it for rebuilds; the template no longer reads a non-array collection.
+  Topic ordering, duplicate prevention, directed targets, and unresolved-reference
+  warnings are preserved.
 
 ## Verified as correct (no action)
 

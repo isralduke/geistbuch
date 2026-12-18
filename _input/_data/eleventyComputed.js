@@ -1,4 +1,9 @@
+const { getChapterTopicsByUrl } = require("../../lib/chapterTopics.js");
+
 module.exports = {
+  chapterTopicsByUrl(data) {
+    return getChapterTopicsByUrl(data.books, data.collections);
+  },
   chapterBook(data) {
     if (data.layout !== "chapter.njk") return null;
 

@@ -1,0 +1,163 @@
+import "design/tokens/colors.elyx" as colorTokens
+import "design/components/breadcrumbs.elyx" as breadcrumbs
+import "design/components/chapter-topics.elyx" as chapterTopics
+import "design/components/chapter-navigation.elyx" as chapterNavigation
+import "design/tokens/lengths.elyx" as lengthTokens
+
+// Chapter page, after _input/_layouts/chapter.njk and _base.njk. The header and
+// the main column are both the 55ch reading width (lengths.reading-width), as
+// the site CSS sets them; the page hugs them plus its side padding.
+chapter = frame {
+  left: 0px,
+  top: 0px,
+  width: .auto,
+  layout: {stack: {direction: .column, align-items: .stretch, item-gap: 24px}},
+  fill: colorTokens.colors.background,
+  padding: [48px, lengthTokens.lengths.page-padding],
+  children: [pageHeader, pageMain],
+
+  pageHeader = frame {
+    width: lengthTokens.lengths.reading-width,
+    layout: {stack: {direction: .column, align-items: .stretch, item-gap: 8px}},
+    children: pageCrumbs,
+
+    pageCrumbs = frame : breadcrumbs.breadcrumbs {}
+  }
+
+  pageMain = frame {
+    width: lengthTokens.lengths.reading-width,
+    layout: {stack: {direction: .column, align-items: .stretch, item-gap: 24px}},
+    children: [pageTitle, sectionsNav, bodyText, pageTopics, pageNavigation],
+
+    pageTitle = text {
+      width: 100%,
+      fill: colorTokens.colors.text,
+      contents: "Song of Songs 02",
+      font-size: 36,
+      font-family: "SF Pro Text",
+      font-style: "Regular",
+      font-features: .stylistic-set-6
+    }
+
+    sectionsNav = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [sectionsCaret, sectionsSummary],
+
+      sectionsSummary = text {
+        fill: colorTokens.colors.text,
+        contents: "8 sections in this chapter",
+        font-size: 16,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+    }
+
+    bodyText = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [
+        verseOne,
+        verseTwo,
+        verseThree,
+        sectionHeading,
+        verseFour,
+        verseFive
+      ],
+
+      verseOne = text {
+        width: 100%,
+        fill: colorTokens.colors.text,
+        contents: "2:1 I am a meadow flower from Sharon, a lily from the valleys.",
+        font-size: 18,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+
+      verseTwo = text {
+        width: 100%,
+        fill: colorTokens.colors.text,
+        contents: "2:2 Like a lily among the thorns, so is my darling among the maidens.",
+        font-size: 18,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+
+      verseThree = text {
+        width: 100%,
+        fill: colorTokens.colors.text,
+        subrange: {range: [0, 3], font-features: {ss01: 0, tnum: 1}},
+        contents: "2:3 Like an apple tree among the trees of the forest, so is my beloved among the young men. I delight to sit in his shade, and his fruit is sweet to my taste.",
+        font-size: 18,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+
+      sectionHeading = text {
+        width: 100%,
+        fill: colorTokens.colors.text,
+        contents: "The Banquet Hall for the Love-Sick",
+        font-size: 22,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+
+      verseFour = text {
+        width: 100%,
+        fill: colorTokens.colors.text,
+        contents: "2:4 He brought me into the banquet hall, and he looked at me lovingly.",
+        font-size: 18,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+
+      verseFive = text {
+        width: 100%,
+        fill: colorTokens.colors.text,
+        contents: "2:5 Sustain me with raisin cakes, refresh me with apples, for I am faint with love.",
+        font-size: 18,
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+    }
+
+    pageTopics = frame : chapterTopics.chapterTopics {
+      heading {
+        font-family: "SF Pro Text",
+        font-style: "Regular",
+        font-features: .stylistic-set-6
+      }
+    }
+
+    pageNavigation = frame : chapterNavigation.chapterNavigation {}
+  }
+
+  sectionsCaret = text {
+    fill: colorTokens.colors.text,
+    contents: "›",
+    font-size: 16,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+}
+
+// The same page in dark appearance.
+@with-context(appearance="dark")
+chapterDark = frame : chapter {
+  left: 780px,
+  top: 0px,
+
+  pageMain {
+    pageTitle {
+      font-features: .stylistic-set-6
+    }
+  }
+}

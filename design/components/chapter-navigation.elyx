@@ -1,0 +1,33 @@
+import "design/tokens/colors.elyx" as colorTokens
+
+export chapterNavigation = frame {
+  left: 0px,
+  top: 0px,
+  width: 100%,
+  layout: {
+    stack: {
+      justify-content: .space-between,
+      align-items: .center,
+      item-gap: 16px
+    }
+  },
+  children: [prevLink, nextLink],
+
+  prevLink = text {
+    fill: colorTokens.colors.link,
+    contents: "← Chapter 01",
+    font-size: 16,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+
+  nextLink = text {
+    fill: colorTokens.colors.link,
+    contents: "Chapter 03 →",
+    font-size: 16,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+}

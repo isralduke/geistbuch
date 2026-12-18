@@ -4,7 +4,7 @@ layout: _base.njk
 
 {{ content | safe }}
 
-{% set verseGroups = verses | groupVerses %}
+{% set verseGroups = verses | groupVerses(page.inputPath) %}
 {% set groupTitles = site.group_titles %}
 {% if verseGroups.length %}
 <nav class="navigation topic-verses" aria-label="Verses for this topic">

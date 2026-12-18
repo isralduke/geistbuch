@@ -1,0 +1,53 @@
+import "design/tokens/colors.elyx" as colorTokens
+
+export breadcrumbs = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  children: [homeLink, sepOne, bookLink, sepTwo, currentPage],
+
+  homeLink = text {
+    fill: colorTokens.colors.link,
+    contents: "Home",
+    font-size: 15,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+
+  sepOne = text {
+    fill: colorTokens.colors.text,
+    contents: "/",
+    font-size: 15,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+
+  bookLink = text {
+    fill: colorTokens.colors.link,
+    contents: "Song of Songs",
+    font-size: 15,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+
+  sepTwo = text {
+    fill: colorTokens.colors.text,
+    contents: "/",
+    font-size: 15,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+
+  currentPage = text {
+    fill: colorTokens.colors.text,
+    contents: "Chapter 02",
+    font-size: 15,
+    font-family: "SF Pro Text",
+    font-style: "Regular",
+    font-features: .stylistic-set-6
+  }
+}
