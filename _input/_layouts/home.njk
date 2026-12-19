@@ -11,48 +11,58 @@ layout: _base.njk
 {% endfor %}
 
 {% set sortedBooks = bookIndexes | sort(false, false, 'data.order') %}
+{% set chapterCount = collections.all | byLayout("chapter.njk") | length %}
+{% set topicCount = collections.topic | onlyTopics | length %}
 
+{# 1. Identifying information - UI typeface #}
+<header class="page-header">
+	<p class="page-eyebrow">Bible reading and topical study</p>
+	<h1 class="page-title">{{ title }}</h1>
+	{% if site.description %}<p class="page-lede">{{ site.description }}</p>{% endif %}
 
-<h2>Books of the Bible</h2>
-    
-<section class="testament old-testament">
-  <h3>Old Testament</h3>
-  <nav>
-    <ul>
-      {% for book in sortedBooks %}
-        {% if book.data.order and book.data.order <= 39 %}
-          <li>
-            <a href="{{ book.url }}">{{ book.data.title }}</a>
-          </li>
-        {% endif %}
-      {% endfor %}
-    </ul> 
-  </nav>
-</section>
+	<ul class="page-meta" role="list">
+		<li>{{ sortedBooks.length }} books</li>
+		{% if chapterCount %}<li>{{ chapterCount | thousands }} chapters</li>{% endif %}
+		{% if topicCount %}<li><a href="/topics/">{{ topicCount }} topics</a></li>{% endif %}
+	</ul>
+</header>
 
-<section class="testament new-testament">
-  <h3>New Testament</h3>
-  <nav>
-    <ul>
-      {% for book in sortedBooks %}
-        {% if book.data.order and book.data.order >= 40 %}
-          <li>
-            <a href="{{ book.url }}">{{ book.data.title }}</a>
-          </li>
-        {% endif %}
-      {% endfor %}
-    </ul>
-  </nav>
-</section>
+<hr class="page-divider">
 
-<section class="testament topics">
-  <h3>Topics</h3>
-  <nav>
-    <ul>
-      <li>
-        <a href="/topics/">Browse topics</a>
-      </li>
-    </ul>
-  </nav>
-</section>
+{# 2. Books #}
+<main class="page-main">
+	<h2 class="visually-hidden">Books of the Bible</h2>
 
+	{% for testament in [
+		{ name: "Old Testament", cls: "old-testament", from: 1, to: 39 },
+		{ name: "New Testament", cls: "new-testament", from: 40, to: 999 }
+	] %}
+	<section class="testament {{ testament.cls }}">
+		<h3>{{ testament.name }}</h3>
+		<nav aria-label="{{ testament.name }} books">
+			<ul class="book-grid" role="list">
+				{% for book in sortedBooks %}
+					{% if book.data.order and book.data.order >= testament.from and book.data.order <= testament.to %}
+					<li><a href="{{ book.url }}">{{ book.data.title }}</a></li>
+					{% endif %}
+				{% endfor %}
+			</ul>
+		</nav>
+	</section>
+	{% endfor %}
+</main>
+
+<hr class="page-divider">
+
+{# 3. Topics - UI typeface #}
+<footer class="page-footer">
+	<section class="testament topics home-topics">
+		<h3>Topics</h3>
+		<p>Follow a subject across the books of the Bible, with key verses and notes for each topic.</p>
+		<nav>
+			<ul role="list">
+				<li><a href="/topics/">Browse topics</a></li>
+			</ul>
+		</nav>
+	</section>
+</footer>

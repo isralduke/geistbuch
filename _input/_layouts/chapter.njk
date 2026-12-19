@@ -11,31 +11,31 @@ layout: _base.njk
 {% set bookChapters = collections[bookTag] | onlyChapters | sortByChapter %}
 
 {# 1. Identifying information - UI typeface #}
-<header class="chapter-header">
+<header class="page-header">
 	{% include "breadcrumbs.njk" %}
 
 	{% if chapterBook %}
-	<p class="chapter-eyebrow">
+	<p class="page-eyebrow">
 		{% if chapterBook.order %}{{ "Old Testament" if chapterBook.order <= 39 else "New Testament" }}{% if books %} · Book {{ chapterBook.order }} of {{ books.length }}{% endif %}{% endif %}
 	</p>
 	{% endif %}
 
-	<h1 class="chapter-title">
+	<h1 class="page-title">
 		{%- if chapterBook -%}
-		<span class="chapter-title-book">{{ chapterBook.title }}</span> <span class="chapter-title-number">{{ chapterNumber }}</span>
+		<span class="page-title-main">{{ chapterBook.title }}</span> <span class="page-title-muted">{{ chapterNumber }}</span>
 		{%- else -%}
 		{{ title }}
 		{%- endif -%}
 	</h1>
 
-	<ul class="chapter-meta" role="list">
+	<ul class="page-meta" role="list">
 		{% if bookChapters.length %}<li>Chapter {{ chapterNumber }} of {{ bookChapters.length }}</li>{% endif %}
 		{% if prose.verseCount %}<li>{{ prose.verseCount }} {{ "verse" if prose.verseCount == 1 else "verses" }}</li>{% endif %}
 		{% if headings.length %}<li>{{ headings.length }} {{ "section" if headings.length == 1 else "sections" }}</li>{% endif %}
 		{% if chapterTopics and chapterTopics.length %}<li><a href="#chapter-topics">{{ chapterTopics.length }} {{ "topic" if chapterTopics.length == 1 else "topics" }}</a></li>{% endif %}
 	</ul>
 
-	<div class="chapter-tools">
+	<div class="page-tools">
 		{% include "chapter-picker.njk" %}
 
 		{% if headings.length > 1 %}
@@ -53,17 +53,17 @@ layout: _base.njk
 	</div>
 </header>
 
-<hr class="chapter-divider">
+<hr class="page-divider">
 
 {# 2. Scripture text - serif typeface #}
-<main class="chapter-prose" id="chapter-text">
+<main class="page-main prose chapter-prose" id="chapter-text">
 	{{ prose.content | safe }}
 </main>
 
-<hr class="chapter-divider">
+<hr class="page-divider">
 
 {# 3. Topics and chapter navigation - UI typeface #}
-<footer class="chapter-footer">
+<footer class="page-footer">
 	{% include "chapter-topics.njk" %}
 	{% include "chapter-navigation.njk" %}
 </footer>

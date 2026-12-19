@@ -5,22 +5,12 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="{{ (description or site.description) | escape }}">
 	<title>{% if chapterBook and title %}{{ chapterBook.title }} {{ title | int }} | {{ site.title }}{% elif title and title != site.title %}{{ title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+	<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="/css/styles.css">
 </head>
-{% if chapterBook %}
-{# Chapter pages lay out their own header, prose and footer; see chapter.njk. #}
-<body class="chapter-page">
+{# Every layout draws its own header, main and footer bands; see
+   chapter.njk. The body class names the layout, e.g. page-chapter. #}
+<body class="site-page page-{{ (layout or 'page') | replace('.njk', '') }}">
 	{{ content | safe }}
 </body>
-{% else %}
-<body>
-	<header>
-		{% include "breadcrumbs.njk" %}
-	</header>
-	<main>
-		<h1>{{ title }}</h1>
-		{{ content | safe }}
-	</main>
-</body>
-{% endif %}
 </html>

@@ -61,6 +61,37 @@ module.exports = function(eleventyConfig) {
   // { ref, note, targets? } object - preserving optional directed targets.
   eleventyConfig.addFilter("normalizeVerseEntry", normalizeVerseEntry);
 
+  // Pages of one layout from a collection, e.g. every chapter in "all".
+  eleventyConfig.addFilter("byLayout", function(collection, layout) {
+    if (!collection || !Array.isArray(collection)) return [];
+    return collection.filter(item => item.data.layout === layout);
+  });
+
+  // Topic pages without the topics index, sorted by title.
+  eleventyConfig.addFilter("onlyTopics", function(collection) {
+    if (!collection || !Array.isArray(collection)) return [];
+    return collection
+      .filter(item => item.data.layout !== "topics.njk")
+      .sort((a, b) => String(a.data.title).localeCompare(String(b.data.title), "en", { numeric: true }));
+  });
+
+  // Groups pages by the first letter of their title: [{ letter, items }].
+  // Titles that start with a digit share the "#" group.
+  eleventyConfig.addFilter("groupByInitial", function(collection) {
+    const groups = [];
+    for (const item of collection || []) {
+      const first = String(item.data.title || "").trim().charAt(0).toUpperCase();
+      const letter = /[A-Z]/.test(first) ? first : "#";
+      let group = groups.find(g => g.letter === letter);
+      if (!group) groups.push(group = { letter, items: [] });
+      group.items.push(item);
+    }
+    return groups;
+  });
+
+  // 1189 -> "1,189"
+  eleventyConfig.addFilter("thousands", value => Number(value).toLocaleString("en-US"));
+
   eleventyConfig.addFilter("processHeadings", processHeadings);
   eleventyConfig.addFilter("typesetChapter", typesetChapter);
 

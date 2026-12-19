@@ -105,7 +105,13 @@ test("the homepage identifies book indexes by layout rather than filename or pat
   const nunjucks = require("nunjucks");
   const matter = require("gray-matter");
   const layout = matter(fs.readFileSync(path.resolve(__dirname, "../_input/_layouts/home.njk"), "utf8")).content;
-  const html = nunjucks.renderString(layout, {
+  const environment = new nunjucks.Environment();
+  configureEleventy({
+    addFilter(name, filter) { environment.addFilter(name, filter); },
+    addDataExtension() {},
+    addPassthroughCopy() {},
+  });
+  const html = environment.renderString(layout, {
     collections: { all: [
       {
         inputPath: "./elsewhere/matthew.md", url: "/books/matthew/",
@@ -185,12 +191,12 @@ test("chapter book data follows inherited tags and supplies headings and breadcr
     assert.match(html, /<title>Renamed Genesis 1 \| Mountain Tablets<\/title>/);
     // Chapter pages draw their own header, so the base layout adds no <h1>.
     assert.doesNotMatch(html, /<h1/);
-    assert.match(html, /<body class="chapter-page">/);
+    assert.match(html, /<body class="site-page page-chapter">/);
 
     const chapterHtml = environment.renderString(chapterLayout, {
       ...data, chapterBook: resolved, collections: {}, content: "",
     });
-    assert.match(chapterHtml, /<h1 class="chapter-title"><span class="chapter-title-book">Renamed Genesis<\/span> <span class="chapter-title-number">1<\/span><\/h1>/);
+    assert.match(chapterHtml, /<h1 class="page-title"><span class="page-title-main">Renamed Genesis<\/span> <span class="page-title-muted">1<\/span><\/h1>/);
     assert.match(chapterHtml, /href="\/books\/01-genesis\/">Renamed Genesis<\/a>/);
     assert.match(chapterHtml, /Chapter 1\s*<\/li>/);
   }
