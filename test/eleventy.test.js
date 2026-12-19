@@ -29,8 +29,8 @@ test("book pages count and link only chapters, with or without a book index", ()
     const chapterList = html.match(/<nav class="chapter-list"[\s\S]*?<\/nav>/)[0];
     assert.deepEqual([...chapterList.matchAll(/<a href="([^"]+)">\s*([^<]+?)\s*<\/a>/g)]
       .map(([, href, title]) => ({ href, title })), [
-      { href: "/book/01/", title: "01" },
-      { href: "/book/02/", title: "02" },
+      { href: "/book/01/", title: "1" },
+      { href: "/book/02/", title: "2" },
     ]);
   }
 });
@@ -55,7 +55,7 @@ test("topic breadcrumbs link to Topics without duplicating the topics index", ()
   }
 });
 
-test("book and chapter layouts share a picker with the index and numerically sorted padded chapter links", () => {
+test("book and chapter layouts share a picker with the index and numerically sorted, unpadded chapter links", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const nunjucks = require("nunjucks");
@@ -92,7 +92,7 @@ test("book and chapter layouts share a picker with the index and numerically sor
         .map(([, href, attrs, label]) => ({ href, label, current: attrs.includes('aria-current="page"') })), [
         { href: index.url, label: "Psalms index", current: current === index },
         ...[...chapters].reverse().map(chapter => ({
-          href: chapter.url, label: `Chapter ${chapter.fileSlug}`, current: chapter === current,
+          href: chapter.url, label: `Chapter ${Number(chapter.fileSlug)}`, current: chapter === current,
         })),
       ]);
     }
@@ -105,7 +105,13 @@ test("the homepage identifies book indexes by layout rather than filename or pat
   const nunjucks = require("nunjucks");
   const matter = require("gray-matter");
   const layout = matter(fs.readFileSync(path.resolve(__dirname, "../_input/_layouts/home.njk"), "utf8")).content;
-  const html = nunjucks.renderString(layout, {
+  const environment = new nunjucks.Environment();
+  configureEleventy({
+    addFilter(name, filter) { environment.addFilter(name, filter); },
+    addDataExtension() {},
+    addPassthroughCopy() {},
+  });
+  const html = environment.renderString(layout, {
     collections: { all: [
       {
         inputPath: "./elsewhere/matthew.md", url: "/books/matthew/",
@@ -156,10 +162,19 @@ test("chapter book data follows inherited tags and supplies headings and breadcr
   const nunjucks = require("nunjucks");
   const { chapterBook } = require("../_input/_data/eleventyComputed.js");
   const book = { title: "Renamed Genesis", folder: "01-genesis", tag: "genesis" };
+  const matter = require("gray-matter");
   const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader([
     path.resolve(__dirname, "../_input"),
     path.resolve(__dirname, "../_input/_includes"),
   ]));
+  configureEleventy({
+    addFilter(name, filter) { environment.addFilter(name, filter); },
+    addDataExtension() {},
+    addPassthroughCopy() {},
+  });
+  const chapterLayout = matter(fs.readFileSync(
+    path.resolve(__dirname, "../_input/_layouts/chapter.njk"), "utf8"
+  )).content;
 
   for (const tags of ["genesis", ["another-tag", "genesis"]]) {
     const data = {
@@ -173,10 +188,17 @@ test("chapter book data follows inherited tags and supplies headings and breadcr
     const resolved = chapterBook(data);
     assert.strictEqual(resolved, book);
     const html = environment.render("_layouts/_base.njk", { ...data, chapterBook: resolved });
-    assert.match(html, /<title>Renamed Genesis 01 \| Mountain Tablets<\/title>/);
-    assert.match(html, /<h1>Renamed Genesis 01<\/h1>/);
-    assert.match(html, /href="\/books\/01-genesis\/">Renamed Genesis<\/a>/);
-    assert.match(html, /Chapter 01/);
+    assert.match(html, /<title>Renamed Genesis 1 \| Mountain Tablets<\/title>/);
+    // Chapter pages draw their own header, so the base layout adds no <h1>.
+    assert.doesNotMatch(html, /<h1/);
+    assert.match(html, /<body class="site-page page-chapter">/);
+
+    const chapterHtml = environment.renderString(chapterLayout, {
+      ...data, chapterBook: resolved, collections: {}, content: "",
+    });
+    assert.match(chapterHtml, /<h1 class="page-title"><span class="page-title-main">Renamed Genesis<\/span> <span class="page-title-muted">1<\/span><\/h1>/);
+    assert.match(chapterHtml, /href="\/books\/01-genesis\/">Renamed Genesis<\/a>/);
+    assert.match(chapterHtml, /Chapter 1\s*<\/li>/);
   }
 
   assert.equal(chapterBook({ layout: "topic.njk" }), null);

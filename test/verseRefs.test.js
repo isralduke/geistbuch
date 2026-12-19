@@ -472,32 +472,32 @@ test("chapter navigation places the book index at zero and chapters at their fil
 
   await t.test("first chapter links back to its book index and forward to chapter 2", () => {
     assert.deepEqual(navigation("01-genesis", "01"), [
-      { href: "/books/01-genesis/", rel: "prev", label: "\u2190 Genesis" },
-      { href: "/books/01-genesis/02/", rel: "next", label: "Chapter 02 \u2192" },
+      { href: "/books/01-genesis/", rel: "prev", label: "Previous \u2190 Genesis index" },
+      { href: "/books/01-genesis/02/", rel: "next", label: "Next Chapter 2 \u2192" },
     ]);
   });
 
   await t.test("last chapter has only a previous-chapter link", () => {
     assert.deepEqual(navigation("01-genesis", "50"), [
-      { href: "/books/01-genesis/49/", rel: "prev", label: "\u2190 Chapter 49" },
+      { href: "/books/01-genesis/49/", rel: "prev", label: "Previous \u2190 Chapter 49" },
     ]);
   });
 
   await t.test("numeric book titles are excluded before sorting chapters", () => {
     assert.deepEqual(navigation("09-samuel-1", "01"), [
-      { href: "/books/09-samuel-1/", rel: "prev", label: "\u2190 1 Samuel" },
-      { href: "/books/09-samuel-1/02/", rel: "next", label: "Chapter 02 \u2192" },
+      { href: "/books/09-samuel-1/", rel: "prev", label: "Previous \u2190 1 Samuel index" },
+      { href: "/books/09-samuel-1/02/", rel: "next", label: "Next Chapter 2 \u2192" },
     ]);
     assert.deepEqual(navigation("09-samuel-1", "02"), [
-      { href: "/books/09-samuel-1/01/", rel: "prev", label: "\u2190 Chapter 01" },
-      { href: "/books/09-samuel-1/03/", rel: "next", label: "Chapter 03 \u2192" },
+      { href: "/books/09-samuel-1/01/", rel: "prev", label: "Previous \u2190 Chapter 1" },
+      { href: "/books/09-samuel-1/03/", rel: "next", label: "Next Chapter 3 \u2192" },
     ]);
   });
 
-  await t.test("three-digit chapter filenames retain their zero padding in link labels", () => {
+  await t.test("three-digit chapter filenames drop their zero padding in link labels", () => {
     assert.deepEqual(navigation("19-psalms", "002"), [
-      { href: "/books/19-psalms/001/", rel: "prev", label: "\u2190 Chapter 001" },
-      { href: "/books/19-psalms/003/", rel: "next", label: "Chapter 003 \u2192" },
+      { href: "/books/19-psalms/001/", rel: "prev", label: "Previous \u2190 Chapter 1" },
+      { href: "/books/19-psalms/003/", rel: "next", label: "Next Chapter 3 \u2192" },
     ]);
   });
 
@@ -514,7 +514,7 @@ test("chapter navigation places the book index at zero and chapters at their fil
       ["65-jude", "Jude"],
     ]) {
       assert.deepEqual(navigation(folder, "01"), [
-        { href: `/books/${folder}/`, rel: "prev", label: `\u2190 ${title}` },
+        { href: `/books/${folder}/`, rel: "prev", label: `Previous \u2190 ${title} index` },
       ], title);
     }
   });

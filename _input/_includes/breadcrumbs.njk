@@ -19,7 +19,7 @@
 		{# Current page - not a link #}
 		<li role="listitem" aria-current="page">
 		{% if chapterBook and title %}
-				Chapter {{ title }}
+				Chapter {{ title | int }}
 			{% else %}
 			{{ title }}
 		{% endif %}

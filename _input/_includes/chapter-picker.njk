@@ -12,7 +12,7 @@
 				</li>
 				{% for pickerChapter in pickerChapters %}
 				<li>
-					<a href="{{ pickerChapter.url | escape }}"{% if page.url == pickerChapter.url %} aria-current="page"{% endif %}>Chapter {{ pickerChapter.fileSlug | escape }}</a>
+					<a href="{{ pickerChapter.url | escape }}"{% if page.url == pickerChapter.url %} aria-current="page"{% endif %}>Chapter {{ pickerChapter.fileSlug | int }}</a>
 				</li>
 				{% endfor %}
 			</ul>
